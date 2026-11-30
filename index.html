@@ -300,53 +300,19 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
 </div>
 
 <script>
-/* ===== CORRECTIF CRUCIAL : $ EN PREMIER ===== */
+/* ============================================================
+   CORRECTIF CRUCIAL : ORDRE DES VARIABLES
+   Les traductions et fonctions de base DOIVENT être tout en haut.
+   ============================================================ */
 const $ = id => document.getElementById(id);
 
-/* ============================================================
-   GESTION DU BOUTON "NOUVELLE VERSION"
-   ============================================================ */
-let newWorker;
+const translations = { 
+    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", speedLabel: "Vitesse : ", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", empty: "Entrez du texte.", noVoice: "Aucune voix", save: "Sauver", import: "Importer", courses: "Cours", share: "Partager", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut Boss ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours sauvegardés", instBtn: "📲 Installer l'application" }, 
+    en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", speedLabel: "Speed : ", pitchLabel: "Pitch : ", textLabel: "Type or paste text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", empty: "Enter text.", noVoice: "No voice", save: "Save", import: "Import", courses: "Courses", share: "Share", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi Boss! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My saved courses", instBtn: "📲 Install App" } 
+};
+const language = () => $("language").value;
+const t = key => translations[language()][key];
 
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then(reg => {
-            reg.addEventListener('updatefound', () => {
-                newWorker = reg.installing;
-                newWorker.addEventListener('statechange', () => {
-                    // La nouvelle version est installée et en attente
-                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                        $('updateAppBtn').style.display = 'block'; // Affiche le bouton
-                    }
-                });
-            });
-        });
-
-        let refreshing = false;
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (refreshing) return;
-            refreshing = true;
-            window.location.reload(); // Recharge la page avec la nouvelle version
-        });
-    });
-}
-
-$('updateAppBtn').addEventListener('click', () => {
-    vibrate();
-    if (!navigator.onLine) {
-        alert(language() === "fr" ? "Veuillez vous connecter à internet pour télécharger la mise à jour." : "Please connect to the internet to download the update.");
-        return;
-    }
-    if (newWorker) {
-        newWorker.postMessage({ action: 'skipWaiting' }); // Demande au SW de prendre le relais
-    } else {
-        window.location.reload(); // Fallback
-    }
-});
-
-/* ============================================================
-   1. MESSAGE DE MOTIVATION DYNAMIQUE (BILINGUE)
-   ============================================================ */
 const motivationalMessages = {
     fr: [
         { text: "Ne compare pas ton chapitre 1 à leur chapitre 10. Avance à ton rythme.", color: "#22c55e" },
@@ -395,9 +361,44 @@ function updateMotivationMessage() {
 updateMotivationMessage();
 setInterval(updateMotivationMessage, 6000);
 
-/* ============================================================
-   2. COMPTEUR DE SÉRIE (STREAK)
-   ============================================================ */
+/* GESTION DU BOUTON "NOUVELLE VERSION" */
+let newWorker;
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+            reg.addEventListener('updatefound', () => {
+                newWorker = reg.installing;
+                newWorker.addEventListener('statechange', () => {
+                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                        $('updateAppBtn').style.display = 'block';
+                    }
+                });
+            });
+        });
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (refreshing) return;
+            refreshing = true;
+            window.location.reload();
+        });
+    });
+}
+
+$('updateAppBtn').addEventListener('click', () => {
+    vibrate();
+    if (!navigator.onLine) {
+        alert(language() === "fr" ? "Veuillez vous connecter à internet pour télécharger la mise à jour." : "Please connect to the internet to download the update.");
+        return;
+    }
+    if (newWorker) {
+        newWorker.postMessage({ action: 'skipWaiting' });
+    } else {
+        window.location.reload();
+    }
+});
+
+/* COMPTEUR DE SÉRIE (STREAK) */
 function updateStreak() {
     const today = new Date().toLocaleDateString('fr-FR');
     let lastVisit = localStorage.getItem('junior_savvy_last_visit');
@@ -428,16 +429,12 @@ function updateStreak() {
 }
 updateStreak();
 
-/* ============================================================
-   3. VIBRATIONS (HAPTIQUE)
-   ============================================================ */
+/* VIBRATIONS */
 function vibrate() {
     if (navigator.vibrate) navigator.vibrate(40);
 }
 
-/* ============================================================
-   4. ESTIMATION DU TEMPS DE LECTURE
-   ============================================================ */
+/* ESTIMATION DU TEMPS DE LECTURE */
 function updateEstimatedTime() {
     const text = $("textInput").value.trim();
     const estEl = $("estimatedTime");
@@ -464,13 +461,7 @@ function updateEstimatedTime() {
     }
 }
 
-/* MODE ÉCO */
-$("ecoBtn").addEventListener("click", () => {
-    vibrate();
-    document.body.classList.toggle("eco-mode");
-});
-
-/* ACCUEIL BOSS */
+/* ACCUEIL BOSS & BIBLIOTHEQUE */
 let library = JSON.parse(localStorage.getItem('junior_savvy_library') || '[]');
 
 function renderBossResume() {
@@ -498,6 +489,12 @@ function renderBossResume() {
     }
 }
 renderBossResume();
+
+/* MODE ÉCO */
+$("ecoBtn").addEventListener("click", () => {
+    vibrate();
+    document.body.classList.toggle("eco-mode");
+});
 
 /* BOUTONS DE VITESSE */
 let currentSpeed = 1.0;
@@ -763,14 +760,7 @@ $("translateBtn").addEventListener("click", async () => {
     finally { $("translateBtn").style.opacity = "1"; $("translateBtn").disabled = false; }
 });
 
-/* LECTURE */
-const translations = { 
-    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", speedLabel: "Vitesse : ", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", empty: "Entrez du texte.", noVoice: "Aucune voix", save: "Sauver", import: "Importer", courses: "Cours", share: "Partager", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut Boss ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours sauvegardés", instBtn: "📲 Installer l'application" }, 
-    en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", speedLabel: "Speed : ", pitchLabel: "Pitch : ", textLabel: "Type or paste text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", empty: "Enter text.", noVoice: "No voice", save: "Save", import: "Import", courses: "Courses", share: "Share", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi Boss! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My saved courses", instBtn: "📲 Install App" } 
-};
-const language = () => $("language").value;
-const t = key => translations[language()][key];
-
+/* LECTURE FONCTIONS */
 function loadVoices() {
     if (!("speechSynthesis" in window)) return;
     const previous = $("voice").value;
@@ -781,7 +771,6 @@ function loadVoices() {
     if (filtered.length === 0) { const opt = document.createElement("option"); opt.value = ""; opt.textContent = t("noVoice"); $("voice").appendChild(opt); }
     else if (previous && filtered.some(v => v.voiceURI === previous)) $("voice").value = previous;
 }
-
 function splitIntoChunks(text) {
     const clean = text.replace(/\s+/g, " ").trim();
     const sentences = clean.match(/[^.!?…;:]+[.!?…;:]*\s*/g) || [clean];
@@ -1044,9 +1033,7 @@ textarea.addEventListener("input", () => {
     clearHighlight(); setProgress(0); updateUI(); autoSave();
 });
 
-/* ============================================================
-   SUIVI DES NOUVEAUX UTILISATEURS PAR PAYS
-   ============================================================ */
+/* SUIVI DES NOUVEAUX UTILISATEURS PAR PAYS */
 async function trackNewUser() {
     let userId = localStorage.getItem('assistant_junior_id');
     if (userId) return;
@@ -1079,9 +1066,7 @@ async function trackNewUser() {
 }
 window.addEventListener('load', trackNewUser);
 
-/* ============================================================
-   INITIALISATION
-   ============================================================ */
+/* INITIALISATION FINALE */
 if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
 updateLanguage(); setProgress(0); loadAutoSave(); restoreReadingPosition(); updateEstimatedTime();
 
@@ -1095,4 +1080,4 @@ if ("serviceWorker" in navigator) {
 <script data-goatcounter="https://juniorjsk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 </body>
-                                                                                                    </html>
+        </html>
