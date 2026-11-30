@@ -1,4 +1,5 @@
-const CACHE_NAME = "assistant-junior-v30";
+const CACHE_NAME = "assistant-junior-v33";
+
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
@@ -31,6 +32,13 @@ self.addEventListener("activate", event => {
     );
     await self.clients.claim();
   })());
+});
+
+// L'ÉCOUTEUR QUI PERMET AU BOUTON DE FORCER LA MISE À JOUR
+self.addEventListener("message", event => {
+  if (event.data && event.data.action === "skipWaiting") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("fetch", event => {
