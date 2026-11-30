@@ -21,6 +21,21 @@
 body { margin: 0; padding: 15px; background: #0b1220; color: white; font-family: Arial, sans-serif; color-scheme: dark; transition: background 0.3s ease, color 0.3s ease; }
 .container { max-width: 650px; margin: auto; position: relative; }
 
+/* BOUTON NOUVELLE VERSION */
+.update-btn {
+    display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(145deg, #22c55e, #16a34a); color: white;
+    padding: 12px 20px; border: none; border-radius: 30px; font-weight: bold; font-size: 14px;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.5); cursor: pointer; z-index: 9999;
+    animation: pulse-update 2s infinite; text-align: center;
+}
+.update-btn:active { transform: translateX(-50%) scale(0.95); }
+@keyframes pulse-update {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
 /* MODE ÉCO */
 body.eco-mode { background: #000000; }
 body.eco-mode .panel, body.eco-mode .player-container { background: #000000; border-color: #111; }
@@ -91,6 +106,9 @@ input[type="range"] { padding: 5px 0; accent-color: #22c55e; }
 .highlight-layer { position: absolute; inset: 0; z-index: 1; padding: 16px; color: transparent; white-space: pre-wrap; word-wrap: break-word; word-break: break-word; overflow-y: auto; pointer-events: none; font-family: inherit; font-size: 15px; line-height: 1.5; }
 .highlight-layer mark { background: #22c55e; color: transparent; padding: 0; margin: 0; border-radius: 3px; }
 
+/* ESTIMATION DURÉE */
+.estimated-time { display: none; margin: 12px auto; padding: 6px 16px; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 20px; color: #22c55e; font-size: 13px; font-weight: bold; text-align: center; width: fit-content; }
+
 /* LECTEUR AUDIO */
 .player-container { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; padding: 15px; border: 2px solid transparent; background: linear-gradient(#0b1220, #0b1220) padding-box, linear-gradient(90deg, #7c3aed, #22c55e, #3b82f6, #ef4444) border-box; border-radius: 20px; }
 .row-play { display: flex; align-items: center; gap: 10px; background: #0b1220; border: 1px solid #293951; border-radius: 999px; padding: 6px 10px; width: 100%; }
@@ -101,9 +119,6 @@ input[type="range"] { padding: 5px 0; accent-color: #22c55e; }
 .progress-knob { position: absolute; top: 50%; left: 0%; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #22c55e; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; }
 .progress:hover .progress-knob, .progress.dragging .progress-knob { opacity: 1; }
 .time { display: flex; justify-content: space-between; font-size: 11px; color: #8aa0bd; font-variant-numeric: tabular-nums; margin-top: 4px; padding: 0 2px; }
-
-/* ESTIMATION DURÉE */
-.estimated-time { text-align: center; font-size: 12px; color: #22c55e; font-weight: bold; margin-top: -5px; margin-bottom: 5px; display: none; }
 
 /* BOUTONS RAPIDES DE VITESSE */
 .speed-controls { display: flex; justify-content: center; gap: 10px; margin-top: 5px; }
@@ -168,6 +183,8 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
 
 <body>
 
+<button class="update-btn" id="updateAppBtn">🔄 Nouvelle version disponible ! Cliquez pour mettre à jour</button>
+
 <div class="container">
 
 <header>
@@ -190,7 +207,7 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
 </div>
 
 <div class="boss-resume" id="bossResume">
-    <div class="boss-title">👋 Salut Boss ! On reprend où on s'est arrêté ?</div>
+    <div class="boss-title" id="bossTitle">👋 Salut Boss ! On reprend où on s'est arrêté ?</div>
     <div class="boss-list" id="bossList"></div>
 </div>
 
@@ -201,8 +218,6 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
     <select id="voice"></select>
     <label id="timerLabel" for="pauseTimer">Minuteur de pause</label>
     <select id="pauseTimer"><option value="0">Désactivé</option><option value="1">Toutes les 1 minute</option><option value="2">Toutes les 2 minutes</option><option value="5">Toutes les 5 minutes</option><option value="10">Toutes les 10 minutes</option></select>
-    <label for="speed"><span id="speedLabel">Vitesse : </span><span id="speedValue">1.0</span></label>
-    <input type="range" id="speed" min="0.5" max="2" step="0.1" value="1">
     <label for="pitch"><span id="pitchLabel">Tonalité : </span><span id="pitchValue">1.0</span></label>
     <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
 </div>
@@ -267,7 +282,7 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
 
 <div class="modal-overlay" id="libraryModal">
     <div class="modal-content">
-        <h2>📂 Mes cours sauvegardés</h2>
+        <h2 id="libraryTitle">📂 Mes cours sauvegardés</h2>
         <div class="library-list" id="libraryList"></div>
         <button class="modal-close" id="closeLibraryBtn">Fermer</button>
     </div>
@@ -275,8 +290,8 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
 
 <div class="modal-overlay" id="pauseModal">
     <div class="pause-modal">
-        <h3>☕ C'est l'heure de la pause !</h3>
-        <p>Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?</p>
+        <h3 id="pauseModalTitle">☕ C'est l'heure de la pause !</h3>
+        <p id="pauseModalDesc">Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?</p>
         <div class="pause-actions">
             <button class="btn-rest" id="btnRest">Faire une pause</button>
             <button class="btn-continue" id="btnContinue">Continuer</button>
@@ -289,36 +304,93 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
 const $ = id => document.getElementById(id);
 
 /* ============================================================
-   1. MESSAGE DE MOTIVATION DYNAMIQUE (10 PHRASES)
+   GESTION DU BOUTON "NOUVELLE VERSION"
    ============================================================ */
-const motivationalMessages = [
-    { text: "Ne compare pas ton chapitre 1 à leur chapitre 10. Avance à ton rythme.", color: "#22c55e" },
-    { text: "La fatigue est temporaire, la fierté est éternelle.", color: "#a855f7" },
-    { text: "Chaque page lue aujourd'hui est une note en plus demain.", color: "#38bdf8" },
-    { text: "Le succès est la somme de petits efforts répétés chaque jour.", color: "#f59e0b" },
-    { text: "Le succès n'est pas une destination, c'est un voyage. Continue.", color: "#ef4444" },
-    { text: "Ton cerveau est une éponge. Plus tu lis, plus il absorbe.", color: "#06b6d4" },
-    { text: "15 minutes par jour aujourd'hui valent mieux que 5 heures la veille de l'examen.", color: "#84cc16" },
-    { text: "Sois plus fort que ta meilleure excuse.", color: "#6366f1" },
-    { text: "La discipline est le pont entre tes objectifs et tes résultats.", color: "#eab308" },
-    { text: "Chaque effort compte. Tu construis ton futur, un mot à la fois.", color: "#d946ef" }
-];
+let newWorker;
+
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+            reg.addEventListener('updatefound', () => {
+                newWorker = reg.installing;
+                newWorker.addEventListener('statechange', () => {
+                    // La nouvelle version est installée et en attente
+                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                        $('updateAppBtn').style.display = 'block'; // Affiche le bouton
+                    }
+                });
+            });
+        });
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (refreshing) return;
+            refreshing = true;
+            window.location.reload(); // Recharge la page avec la nouvelle version
+        });
+    });
+}
+
+$('updateAppBtn').addEventListener('click', () => {
+    vibrate();
+    if (!navigator.onLine) {
+        alert(language() === "fr" ? "Veuillez vous connecter à internet pour télécharger la mise à jour." : "Please connect to the internet to download the update.");
+        return;
+    }
+    if (newWorker) {
+        newWorker.postMessage({ action: 'skipWaiting' }); // Demande au SW de prendre le relais
+    } else {
+        window.location.reload(); // Fallback
+    }
+});
+
+/* ============================================================
+   1. MESSAGE DE MOTIVATION DYNAMIQUE (BILINGUE)
+   ============================================================ */
+const motivationalMessages = {
+    fr: [
+        { text: "Ne compare pas ton chapitre 1 à leur chapitre 10. Avance à ton rythme.", color: "#22c55e" },
+        { text: "La fatigue est temporaire, la fierté est éternelle.", color: "#a855f7" },
+        { text: "Chaque page lue aujourd'hui est une note en plus demain.", color: "#38bdf8" },
+        { text: "Le succès est la somme de petits efforts répétés chaque jour.", color: "#f59e0b" },
+        { text: "Le succès n'est pas une destination, c'est un voyage. Continue.", color: "#ef4444" },
+        { text: "Ton cerveau est une éponge. Plus tu lis, plus il absorbe.", color: "#06b6d4" },
+        { text: "15 minutes par jour aujourd'hui valent mieux que 5 heures la veille de l'examen.", color: "#84cc16" },
+        { text: "Sois plus fort que ta meilleure excuse.", color: "#6366f1" },
+        { text: "La discipline est le pont entre tes objectifs et tes résultats.", color: "#eab308" },
+        { text: "Chaque effort compte. Tu construis ton futur, un mot à la fois.", color: "#d946ef" }
+    ],
+    en: [
+        { text: "Don't compare your chapter 1 to their chapter 10. Move at your own pace.", color: "#22c55e" },
+        { text: "Fatigue is temporary, pride is eternal.", color: "#a855f7" },
+        { text: "Every page read today is a better grade tomorrow.", color: "#38bdf8" },
+        { text: "Success is the sum of small efforts repeated day in and day out.", color: "#f59e0b" },
+        { text: "Success is not a destination, it's a journey. Keep going.", color: "#ef4444" },
+        { text: "Your brain is a sponge. The more you read, the more it absorbs.", color: "#06b6d4" },
+        { text: "15 minutes a day today is better than 5 hours the night before the exam.", color: "#84cc16" },
+        { text: "Be stronger than your best excuse.", color: "#6366f1" },
+        { text: "Discipline is the bridge between your goals and your results.", color: "#eab308" },
+        { text: "Every effort counts. You are building your future, one word at a time.", color: "#d946ef" }
+    ]
+};
 let currentMsgIndex = 0;
 
 function updateMotivationMessage() {
+    const lang = language();
+    const msgs = motivationalMessages[lang] || motivationalMessages['fr'];
+    const msg = msgs[currentMsgIndex % msgs.length];
     const msgEl = $("motivationMsg");
-    const msg = motivationalMessages[currentMsgIndex];
     
     msgEl.style.opacity = 0;
     setTimeout(() => {
         msgEl.textContent = msg.text;
         msgEl.style.color = msg.color;
         msgEl.style.borderColor = msg.color;
-        msgEl.style.background = msg.color + "1A"; // 10% d'opacité
+        msgEl.style.background = msg.color + "1A";
         msgEl.style.opacity = 1;
     }, 500);
 
-    currentMsgIndex = (currentMsgIndex + 1) % motivationalMessages.length;
+    currentMsgIndex++;
 }
 updateMotivationMessage();
 setInterval(updateMotivationMessage, 6000);
@@ -370,7 +442,7 @@ function updateEstimatedTime() {
     const text = $("textInput").value.trim();
     const estEl = $("estimatedTime");
     
-    if (!text || text.includes("Bienvenue sur JUNIOR SAVY")) {
+    if (!text || text.includes("Bienvenue sur JUNIOR SAVY") || text.includes("Welcome to JUNIOR SAVY")) {
         estEl.style.display = "none";
         return;
     }
@@ -380,7 +452,12 @@ function updateEstimatedTime() {
     const estMinutes = Math.ceil(words / wpm);
     
     if (estMinutes > 0) {
-        estEl.textContent = `⏱️ Environ ${estMinutes} minute${estMinutes > 1 ? 's' : ''} de lecture`;
+        const lang = language();
+        if (lang === 'fr') {
+            estEl.textContent = `⏱️ Environ ${estMinutes} minute${estMinutes > 1 ? 's' : ''} de lecture`;
+        } else {
+            estEl.textContent = `⏱️ About ${estMinutes} minute${estMinutes > 1 ? 's' : ''} of reading`;
+        }
         estEl.style.display = "block";
     } else {
         estEl.style.display = "none";
@@ -406,7 +483,7 @@ function renderBossResume() {
         recent.forEach((item) => {
             const div = document.createElement("div");
             div.className = "boss-item";
-            div.innerHTML = `<div><div class="boss-item-title">${item.title}</div><div class="boss-item-date">${item.date}</div></div><span style="color:#22c55e;">▶ Reprendre</span>`;
+            div.innerHTML = `<div><div class="boss-item-title">${item.title}</div><div class="boss-item-date">${item.date}</div></div><span style="color:#22c55e;">${t("resumeBtn")}</span>`;
             div.onclick = () => {
                 vibrate();
                 textarea.value = item.text;
@@ -423,16 +500,15 @@ function renderBossResume() {
 renderBossResume();
 
 /* BOUTONS DE VITESSE */
+let currentSpeed = 1.0;
 document.querySelectorAll('.speed-btn').forEach(btn => {
     btn.addEventListener('click', () => {
         vibrate();
-        const newSpeed = parseFloat(btn.getAttribute('data-speed'));
-        $("speed").value = newSpeed;
-        $("speedValue").textContent = newSpeed.toFixed(1);
+        currentSpeed = parseFloat(btn.getAttribute('data-speed'));
         document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         if (!isReading && preparedText) {
-            estDuration = estimateDuration(preparedText, newSpeed);
+            estDuration = estimateDuration(preparedText, currentSpeed);
             setProgress(progress);
         }
     });
@@ -564,11 +640,11 @@ $("saveBtn").addEventListener("click", () => {
     vibrate();
     const text = textarea.value.trim();
     if (!text) { alert("Le texte est vide !"); return; }
-    const title = prompt("Donne un nom à ce cours :");
+    const title = prompt(language() === "fr" ? "Donne un nom à ce cours :" : "Give a name to this course:");
     if (title) {
         library.unshift({ title, text, date: new Date().toLocaleDateString() });
         localStorage.setItem('junior_savvy_library', JSON.stringify(library));
-        alert("Cours sauvegardé ! ✅");
+        alert(language() === "fr" ? "Cours sauvegardé ! ✅" : "Course saved! ✅");
         renderBossResume();
     }
 });
@@ -576,7 +652,7 @@ $("libraryBtn").addEventListener("click", () => {
     vibrate();
     const list = $("libraryList");
     list.innerHTML = "";
-    if (library.length === 0) list.innerHTML = "<p style='text-align:center; color:#8aa0bd;'>Aucun cours sauvegardé.</p>";
+    if (library.length === 0) list.innerHTML = `<p style='text-align:center; color:#8aa0bd;'>${language() === "fr" ? "Aucun cours sauvegardé." : "No courses saved yet."}</p>`;
     else library.forEach((item, index) => {
         const div = document.createElement("div");
         div.className = "lib-item";
@@ -594,7 +670,7 @@ window.loadCourse = (index) => {
 };
 window.deleteCourse = (index) => {
     vibrate();
-    if (confirm("Supprimer ce cours ?")) {
+    if (confirm(language() === "fr" ? "Supprimer ce cours ?" : "Delete this course?")) {
         library.splice(index, 1);
         localStorage.setItem('junior_savvy_library', JSON.stringify(library));
         $("libraryBtn").click(); renderBossResume();
@@ -603,7 +679,7 @@ window.deleteCourse = (index) => {
 window.shareCourse = async (index) => {
     vibrate();
     const item = library[index];
-    try { if (navigator.share) await navigator.share({ title: item.title, text: item.text }); else { await navigator.clipboard.writeText(item.text); alert("Texte copié !"); } } catch (err) {}
+    try { if (navigator.share) await navigator.share({ title: item.title, text: item.text }); else { await navigator.clipboard.writeText(item.text); alert(language() === "fr" ? "Texte copié !" : "Text copied!"); } } catch (err) {}
 };
 
 /* IMPORT */
@@ -615,7 +691,7 @@ $("fileInput").addEventListener("change", (e) => {
     reader.onload = (event) => {
         textarea.value = event.target.result; hasClearedWelcome = true;
         prepareText(); setProgress(0); updateUI(); autoSave();
-        $("status").textContent = "● Fichier importé !";
+        $("status").textContent = language() === "fr" ? "● Fichier importé !" : "● File imported!";
     };
     reader.readAsText(file); e.target.value = "";
 });
@@ -634,7 +710,7 @@ if (SpeechRecognition) {
     recognition = new SpeechRecognition();
     recognition.continuous = false;
     recognition.interimResults = true;
-    recognition.onstart = () => { isDictating = true; dictateBtn.classList.add("recording"); $("status").textContent = "● Micro actif..."; dictationBase = textarea.value; dictationFinal = ""; resetSilenceTimer(); };
+    recognition.onstart = () => { isDictating = true; dictateBtn.classList.add("recording"); $("status").textContent = language() === "fr" ? "● Micro actif..." : "● Mic active..."; dictationBase = textarea.value; dictationFinal = ""; resetSilenceTimer(); };
     recognition.onresult = (event) => {
         resetSilenceTimer();
         let interim = '';
@@ -648,16 +724,16 @@ if (SpeechRecognition) {
         if (!isReading) { preparedText = ""; setProgress(0); }
         autoSave();
     };
-    recognition.onerror = (event) => { if (event.error === 'no-speech') return; if (event.error === 'not-allowed') alert("Veuillez autoriser le microphone."); stopDictation(); };
+    recognition.onerror = (event) => { if (event.error === 'no-speech') return; if (event.error === 'not-allowed') alert(language() === "fr" ? "Veuillez autoriser le microphone." : "Please allow microphone access."); stopDictation(); };
     recognition.onend = () => { if (isDictating) { try { recognition.start(); } catch (e) { setTimeout(() => { if (isDictating) recognition.start(); }, 100); } } else { stopDictation(); } };
 }
 function resetSilenceTimer() {
     clearTimeout(silenceTimer);
-    if (isDictating) silenceTimer = setTimeout(() => { if (isDictating) { isDictating = false; recognition.stop(); $("status").textContent = "● Micro arrêté (silence)"; dictateBtn.classList.remove("recording"); } }, 10000);
+    if (isDictating) silenceTimer = setTimeout(() => { if (isDictating) { isDictating = false; recognition.stop(); $("status").textContent = language() === "fr" ? "● Micro arrêté (silence)" : "● Mic stopped (silence)"; dictateBtn.classList.remove("recording"); } }, 10000);
 }
 function toggleDictation() {
-    if (!navigator.onLine) { alert("La dictée nécessite internet."); return; }
-    if (!recognition) { alert("Utilisez Chrome."); return; }
+    if (!navigator.onLine) { alert(language() === "fr" ? "La dictée nécessite internet." : "Dictation requires internet."); return; }
+    if (!recognition) { alert(language() === "fr" ? "Utilisez Chrome." : "Please use Chrome."); return; }
     if (isDictating) { isDictating = false; recognition.stop(); }
     else { if (isReading) pauseReading(); recognition.lang = language() === "fr" ? "fr-FR" : "en-US"; dictationBase = textarea.value; dictationFinal = ""; isDictating = true; try { recognition.start(); } catch (e) { setTimeout(() => recognition.start(), 100); } }
 }
@@ -666,15 +742,15 @@ function stopDictation() { isDictating = false; dictateBtn.classList.remove("rec
 /* TRADUCTION */
 $("translateBtn").addEventListener("click", async () => {
     vibrate();
-    if (!navigator.onLine) { alert("La traduction nécessite internet."); return; }
+    if (!navigator.onLine) { alert(language() === "fr" ? "La traduction nécessite internet." : "Translation requires internet."); return; }
     if (isDictating) toggleDictation();
     const start = textarea.selectionStart, end = textarea.selectionEnd;
     const hasSelection = start !== end;
     let textToTranslate = hasSelection ? textarea.value.substring(start, end) : textarea.value.trim();
-    if (!textToTranslate) { alert("Veuillez écrire du texte."); return; }
-    const toEnglish = confirm("Traduire vers l'Anglais ?\n(Annuler = vers le Français)");
-    const targetLang = toEnglish ? "en" : "fr";
-    $("status").textContent = "● Traduction...";
+    if (!textToTranslate) { alert(language() === "fr" ? "Veuillez écrire du texte." : "Please write some text."); return; }
+    const toEnglish = confirm(language() === "fr" ? "Traduire vers l'Anglais ?\n(Annuler = vers le Français)" : "Translate to French?\n(Cancel = to English)");
+    const targetLang = language() === "fr" ? (toEnglish ? "en" : "fr") : (toEnglish ? "fr" : "en");
+    $("status").textContent = language() === "fr" ? "● Traduction..." : "● Translating...";
     $("translateBtn").style.opacity = "0.5"; $("translateBtn").disabled = true;
     try {
         const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(textToTranslate)}`);
@@ -683,12 +759,15 @@ $("translateBtn").addEventListener("click", async () => {
         if (hasSelection) textarea.value = textarea.value.substring(0, start) + translatedText + textarea.value.substring(end);
         else { textarea.value = translatedText; hasClearedWelcome = true; }
         prepareText(); setProgress(0); updateUI(); autoSave();
-    } catch (err) { alert("Erreur de connexion."); updateUI(); }
+    } catch (err) { alert(language() === "fr" ? "Erreur de connexion." : "Connection error."); updateUI(); }
     finally { $("translateBtn").style.opacity = "1"; $("translateBtn").disabled = false; }
 });
 
 /* LECTURE */
-const translations = { fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", speedLabel: "Vitesse : ", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", empty: "Entrez du texte.", noVoice: "Aucune voix" }, en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", speedLabel: "Speed : ", pitchLabel: "Pitch : ", textLabel: "Type text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", empty: "Enter text.", noVoice: "No voice" } };
+const translations = { 
+    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", speedLabel: "Vitesse : ", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", empty: "Entrez du texte.", noVoice: "Aucune voix", save: "Sauver", import: "Importer", courses: "Cours", share: "Partager", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut Boss ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours sauvegardés", instBtn: "📲 Installer l'application" }, 
+    en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", speedLabel: "Speed : ", pitchLabel: "Pitch : ", textLabel: "Type or paste text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", empty: "Enter text.", noVoice: "No voice", save: "Save", import: "Import", courses: "Courses", share: "Share", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi Boss! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My saved courses", instBtn: "📲 Install App" } 
+};
 const language = () => $("language").value;
 const t = key => translations[language()][key];
 
@@ -720,7 +799,7 @@ function prepareText() {
     chunks = splitIntoChunks(text); chunkStarts = []; let acc = 0;
     for (const c of chunks) { chunkStarts.push(acc); acc += c.length; }
     totalChars = acc; chunkIndex = 0; chunkOffset = 0; lastBoundary = 0;
-    estDuration = estimateDuration(text, Number($("speed").value));
+    estDuration = estimateDuration(text, currentSpeed);
     return true;
 }
 function getWordBoundsAt(text, pos) {
@@ -797,7 +876,7 @@ function speakChunk(i, token) {
     const voice = voices.find(v => v.voiceURI === $("voice").value);
     if (voice) utterance.voice = voice;
     utterance.lang = language() === "fr" ? "fr-FR" : "en-US";
-    utterance.rate = Number($("speed").value);
+    utterance.rate = currentSpeed;
     utterance.pitch = Number($("pitch").value);
     const chunkLen = chunks[i].length;
     utterance.onstart = () => { if (token !== session) return; chunkStartTs = performance.now(); startProgressLoop(); };
@@ -817,14 +896,14 @@ function speakChunk(i, token) {
 }
 
 function startReading() {
-    if (!("speechSynthesis" in window)) { alert("Non supporté."); return; }
-    if (!prepareText()) { alert("Entrez du texte."); return; }
+    if (!("speechSynthesis" in window)) { alert(language() === "fr" ? "Non supporté." : "Not supported."); return; }
+    if (!prepareText()) { alert(language() === "fr" ? "Entrez du texte." : "Enter text."); return; }
     if (chunkIndex >= chunks.length) { chunkIndex = 0; chunkOffset = 0; }
     if (isDictating) toggleDictation();
     session++;
     stopProgressLoop();
     isReading = true; isPaused = false; chunkOffset = 0; lastBoundary = 0;
-    estDuration = estimateDuration(preparedText, Number($("speed").value));
+    estDuration = estimateDuration(preparedText, currentSpeed);
     const abs = chunkStarts[chunkIndex];
     setProgress(abs / totalChars); renderHighlight(abs); updateUI(); requestWakeLock();
     startPauseTimer(true);
@@ -922,11 +1001,26 @@ function updateLanguage() {
     $("languageLabel").textContent = t("languageLabel");
     $("voiceLabel").textContent = t("voiceLabel");
     $("timerLabel").textContent = t("timerLabel");
-    $("speedLabel").textContent = t("speedLabel");
     $("pitchLabel").textContent = t("pitchLabel");
     $("textLabel").textContent = t("textLabel");
+    $("saveBtn").innerHTML = `💾 ${t("save")}`;
+    $("importBtn").innerHTML = `📥 ${t("import")}`;
+    $("libraryBtn").innerHTML = `📂 ${t("courses")}`;
+    $("shareAppBtn").innerHTML = `📤 ${t("share")}`;
+    $("closeLibraryBtn").textContent = t("close");
+    $("pauseModalTitle").textContent = t("pauseTitle");
+    $("pauseModalDesc").textContent = t("pauseDesc");
+    $("btnRest").textContent = t("breakBtn");
+    $("btnContinue").textContent = t("continueBtn");
+    $("bossTitle").textContent = t("bossTitle");
+    $("libraryTitle").textContent = t("libTitle");
+    $("installBtn").textContent = t("instBtn");
+    
     if (recognition) recognition.lang = language() === "fr" ? "fr-FR" : "en-US";
-    loadVoices(); updateUI();
+    loadVoices(); updateUI(); updateEstimatedTime(); renderBossResume();
+    
+    currentMsgIndex = 0;
+    updateMotivationMessage();
 }
 
 playBtn.addEventListener("click", togglePlay);
@@ -941,15 +1035,6 @@ textarea.addEventListener("focus", () => {
     }
 });
 
-$("speed").addEventListener("input", () => {
-    const val = Number($("speed").value);
-    $("speedValue").textContent = val.toFixed(1);
-    document.querySelectorAll('.speed-btn').forEach(b => {
-        if (parseFloat(b.getAttribute('data-speed')) === val) b.classList.add('active');
-        else b.classList.remove('active');
-    });
-    if (!isReading && preparedText) { estDuration = estimateDuration(preparedText, val); setProgress(progress); }
-});
 $("pitch").addEventListener("input", () => { $("pitchValue").textContent = Number($("pitch").value).toFixed(1); });
 
 textarea.addEventListener("input", () => {
@@ -959,6 +1044,44 @@ textarea.addEventListener("input", () => {
     clearHighlight(); setProgress(0); updateUI(); autoSave();
 });
 
+/* ============================================================
+   SUIVI DES NOUVEAUX UTILISATEURS PAR PAYS
+   ============================================================ */
+async function trackNewUser() {
+    let userId = localStorage.getItem('assistant_junior_id');
+    if (userId) return;
+
+    userId = 'user-' + Math.random().toString(36).slice(2, 9);
+    localStorage.setItem('assistant_junior_id', userId);
+
+    let pays = 'Inconnu';
+    try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2500);
+        const res = await fetch('https://ipapi.co/json/', { signal: controller.signal });
+        clearTimeout(timeoutId);
+        
+        if (res.ok) {
+            const data = await res.json();
+            pays = data.country_name || 'Inconnu';
+        }
+    } catch (e) {
+        console.log("API Pays bloquée ou lente, on continue.");
+    }
+
+    if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({
+            path: 'nouvel-utilisateur-' + pays,
+            title: 'Nouvel appareil - ' + pays,
+            event: true
+        });
+    }
+}
+window.addEventListener('load', trackNewUser);
+
+/* ============================================================
+   INITIALISATION
+   ============================================================ */
 if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
 updateLanguage(); setProgress(0); loadAutoSave(); restoreReadingPosition(); updateEstimatedTime();
 
@@ -970,18 +1093,6 @@ if ("serviceWorker" in navigator) {
 </script>
 
 <script data-goatcounter="https://juniorjsk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>
-  let userId = localStorage.getItem('assistant_junior_id');
-  if (!userId) {
-    userId = 'user-' + Math.random().toString(36).slice(2, 9);
-    localStorage.setItem('assistant_junior_id', userId);
-    window.addEventListener('load', function() {
-      if (window.goatcounter && window.goatcounter.count) {
-        window.goatcounter.count({ path: 'nouvel-utilisateur', title: 'Nouvel appareil', event: true });
-      }
-    });
-  }
-</script>
 
 </body>
-    </html>
+                                                                                                    </html>
