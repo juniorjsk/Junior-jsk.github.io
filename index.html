@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1220">
-<meta name="description" content="JUNIOR SAVY, ton assistant de lecture vocale.">
+<meta name="description" content="JUNIOR, ton assistant de lecture vocale.">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-512.png">
-<meta property="og:title" content="ASSISTANT JUNIOR">
+<meta property="og:title" content="JUNIOR">
 <meta property="og:description" content="Ton assistant de lecture vocale.">
 <meta property="og:image" content="https://juniorjsk.github.io/Junior-jsk.github.io/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:type" content="website">
-<title>ASSISTANT JUNIOR</title>
+<title>JUNIOR</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -195,8 +195,8 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
         <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
         <svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
     </button>
-    <div class="assistant-avatar" id="avatar" title="JUNIOR SAVY">🎙️</div>
-    <h1>JUNIOR SAVY <span id="streakBadge" class="streak-badge" style="display:none;">🔥 1</span></h1>
+    <div class="assistant-avatar" id="avatar" title="JUNIOR">🎙️</div>
+    <h1>JUNIOR <span id="streakBadge" class="streak-badge" style="display:none;">🔥 1</span></h1>
     <p id="subtitle">Ton assistant de lecture vocale</p>
 </header>
 
@@ -236,7 +236,7 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
     <input type="file" id="fileInput" accept=".txt" style="display:none">
     <div class="textarea-wrap">
         <div class="highlight-layer" id="highlightLayer" aria-hidden="true"></div>
-        <textarea id="textInput" maxlength="20000" placeholder="Tape ton texte...">Bienvenue sur JUNIOR SAVY ! 🎙️ Je suis ton assistant. Écris ou colle ton cours ci-dessous, puis clique sur ▶️ pour que je te le lise à voix haute (même sans internet). Tu peux aussi me parler en cliquant sur le micro 🎤. Bon courage pour tes révisions !</textarea>
+        <textarea id="textInput" maxlength="20000" placeholder="Tape ton texte...">Salut collègue ! 👋 Je suis JUNIOR, ton ASSISTANT. Installe-toi, tu es ici chez toi. 🏡 Je suis là pour t'accompagner à ton rythme, sans pression. Colle ou écris ton cours ci-dessous, puis clique sur ▶️ et je te le lis à voix haute (même sans internet). Tu peux aussi me parler avec le micro 🎤. Je crois en toi, ensemble on va y arriver ! 💪</textarea>
     </div>
 
     <div class="estimated-time" id="estimatedTime"></div>
@@ -277,7 +277,7 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
     <div class="status" id="status" role="status" aria-live="polite">● Prêt</div>
 </div>
 
-<footer>ASSISTANT JUNIOR © 2026<br>Assistant personnel</footer>
+<footer>JUNIOR © 2026<br>Assistant personnel</footer>
 </div>
 
 <div class="modal-overlay" id="libraryModal">
@@ -300,68 +300,12 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
 </div>
 
 <script>
-/* ============================================================
-   CORRECTIF CRUCIAL : ORDRE DES VARIABLES
-   Les traductions et fonctions de base DOIVENT être tout en haut.
-   ============================================================ */
+/* ===== CORRECTIF CRUCIAL : $ EN PREMIER ===== */
 const $ = id => document.getElementById(id);
 
-const translations = { 
-    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", speedLabel: "Vitesse : ", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", empty: "Entrez du texte.", noVoice: "Aucune voix", save: "Sauver", import: "Importer", courses: "Cours", share: "Partager", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut Boss ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours sauvegardés", instBtn: "📲 Installer l'application" }, 
-    en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", speedLabel: "Speed : ", pitchLabel: "Pitch : ", textLabel: "Type or paste text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", empty: "Enter text.", noVoice: "No voice", save: "Save", import: "Import", courses: "Courses", share: "Share", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi Boss! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My saved courses", instBtn: "📲 Install App" } 
-};
-const language = () => $("language").value;
-const t = key => translations[language()][key];
-
-const motivationalMessages = {
-    fr: [
-        { text: "Ne compare pas ton chapitre 1 à leur chapitre 10. Avance à ton rythme.", color: "#22c55e" },
-        { text: "La fatigue est temporaire, la fierté est éternelle.", color: "#a855f7" },
-        { text: "Chaque page lue aujourd'hui est une note en plus demain.", color: "#38bdf8" },
-        { text: "Le succès est la somme de petits efforts répétés chaque jour.", color: "#f59e0b" },
-        { text: "Le succès n'est pas une destination, c'est un voyage. Continue.", color: "#ef4444" },
-        { text: "Ton cerveau est une éponge. Plus tu lis, plus il absorbe.", color: "#06b6d4" },
-        { text: "15 minutes par jour aujourd'hui valent mieux que 5 heures la veille de l'examen.", color: "#84cc16" },
-        { text: "Sois plus fort que ta meilleure excuse.", color: "#6366f1" },
-        { text: "La discipline est le pont entre tes objectifs et tes résultats.", color: "#eab308" },
-        { text: "Chaque effort compte. Tu construis ton futur, un mot à la fois.", color: "#d946ef" }
-    ],
-    en: [
-        { text: "Don't compare your chapter 1 to their chapter 10. Move at your own pace.", color: "#22c55e" },
-        { text: "Fatigue is temporary, pride is eternal.", color: "#a855f7" },
-        { text: "Every page read today is a better grade tomorrow.", color: "#38bdf8" },
-        { text: "Success is the sum of small efforts repeated day in and day out.", color: "#f59e0b" },
-        { text: "Success is not a destination, it's a journey. Keep going.", color: "#ef4444" },
-        { text: "Your brain is a sponge. The more you read, the more it absorbs.", color: "#06b6d4" },
-        { text: "15 minutes a day today is better than 5 hours the night before the exam.", color: "#84cc16" },
-        { text: "Be stronger than your best excuse.", color: "#6366f1" },
-        { text: "Discipline is the bridge between your goals and your results.", color: "#eab308" },
-        { text: "Every effort counts. You are building your future, one word at a time.", color: "#d946ef" }
-    ]
-};
-let currentMsgIndex = 0;
-
-function updateMotivationMessage() {
-    const lang = language();
-    const msgs = motivationalMessages[lang] || motivationalMessages['fr'];
-    const msg = msgs[currentMsgIndex % msgs.length];
-    const msgEl = $("motivationMsg");
-    
-    msgEl.style.opacity = 0;
-    setTimeout(() => {
-        msgEl.textContent = msg.text;
-        msgEl.style.color = msg.color;
-        msgEl.style.borderColor = msg.color;
-        msgEl.style.background = msg.color + "1A";
-        msgEl.style.opacity = 1;
-    }, 500);
-
-    currentMsgIndex++;
-}
-updateMotivationMessage();
-setInterval(updateMotivationMessage, 6000);
-
-/* GESTION DU BOUTON "NOUVELLE VERSION" */
+/* ============================================================
+   GESTION DU BOUTON "NOUVELLE VERSION"
+   ============================================================ */
 let newWorker;
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -398,17 +342,94 @@ $('updateAppBtn').addEventListener('click', () => {
     }
 });
 
-/* COMPTEUR DE SÉRIE (STREAK) */
+/* ============================================================
+   TRADUCTIONS (DOIVENT ETRE EN HAUT)
+   ============================================================ */
+const translations = { 
+    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", speedLabel: "Vitesse : ", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", empty: "Entrez du texte.", noVoice: "Aucune voix", save: "Sauver", import: "Importer", courses: "Cours", share: "Partager", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut Boss ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours sauvegardés", instBtn: "📲 Installer l'application" }, 
+    en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", speedLabel: "Speed : ", pitchLabel: "Pitch : ", textLabel: "Type or paste text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", empty: "Enter text.", noVoice: "No voice", save: "Save", import: "Import", courses: "Courses", share: "Share", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi Boss! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My saved courses", instBtn: "📲 Install App" } 
+};
+const language = () => $("language").value;
+const t = key => translations[language()][key];
+
+const welcomeTextFR = "Salut collègue ! 👋 Je suis JUNIOR, ton ASSISTANT. Installe-toi, tu es ici chez toi. 🏡 Je suis là pour t'accompagner à ton rythme, sans pression. Colle ou écris ton cours ci-dessous, puis clique sur ▶️ et je te le lis à voix haute (même sans internet). Tu peux aussi me parler avec le micro 🎤. Je crois en toi, ensemble on va y arriver ! 💪";
+const welcomeTextEN = "Hey colleague! 👋 I'm JUNIOR, your ASSISTANT. Make yourself at home. 🏡 I'm here to support you at your own pace, without pressure. Paste or type your course below, then click ▶️ and I'll read it aloud (even without internet). You can also talk to me using the mic 🎤. I believe in you, together we'll make it! 💪";
+
+/* ============================================================
+   1. MESSAGE DE MOTIVATION DYNAMIQUE (BILINGUE)
+   ============================================================ */
+const motivationalMessages = {
+    fr: [
+        { text: "Ne compare pas ton chapitre 1 à leur chapitre 10. Avance à ton rythme.", color: "#22c55e" },
+        { text: "La fatigue est temporaire, la fierté est éternelle.", color: "#a855f7" },
+        { text: "Chaque page lue aujourd'hui est une note en plus demain.", color: "#38bdf8" },
+        { text: "Le succès est la somme de petits efforts répétés chaque jour.", color: "#f59e0b" },
+        { text: "Le succès n'est pas une destination, c'est un voyage. Continue.", color: "#ef4444" },
+        { text: "Ton cerveau est une éponge. Plus tu lis, plus il absorbe.", color: "#06b6d4" },
+        { text: "15 minutes par jour aujourd'hui valent mieux que 5 heures la veille de l'examen.", color: "#84cc16" },
+        { text: "Sois plus fort que ta meilleure excuse.", color: "#6366f1" },
+        { text: "La discipline est le pont entre tes objectifs et tes résultats.", color: "#eab308" },
+        { text: "Chaque effort compte. Tu construis ton futur, un mot à la fois.", color: "#d946ef" }
+    ],
+    en: [
+        { text: "Don't compare your chapter 1 to their chapter 10. Move at your own pace.", color: "#22c55e" },
+        { text: "Fatigue is temporary, pride is eternal.", color: "#a855f7" },
+        { text: "Every page read today is a better grade tomorrow.", color: "#38bdf8" },
+        { text: "Success is the sum of small efforts repeated day in and day out.", color: "#f59e0b" },
+        { text: "Success is not a destination, it's a journey. Keep going.", color: "#ef4444" },
+        { text: "Your brain is a sponge. The more you read, the more it absorbs.", color: "#06b6d4" },
+        { text: "15 minutes a day today is better than 5 hours the night before the exam.", color: "#84cc16" },
+        { text: "Be stronger than your best excuse.", color: "#6366f1" },
+        { text: "Discipline is the bridge between your goals and your results.", color: "#eab308" },
+        { text: "Every effort counts. You are building your future, one word at a time.", color: "#d946ef" }
+    ]
+};
+let currentMsgIndex = 0;
+let motivationInterval = null;
+
+function updateMotivationMessage() {
+    const lang = language();
+    const msgs = motivationalMessages[lang] || motivationalMessages['fr'];
+    const msg = msgs[currentMsgIndex % msgs.length];
+    const msgEl = $("motivationMsg");
+    
+    msgEl.style.opacity = 0;
+    setTimeout(() => {
+        msgEl.textContent = msg.text;
+        msgEl.style.color = msg.color;
+        msgEl.style.borderColor = msg.color;
+        msgEl.style.background = msg.color + "1A";
+        msgEl.style.opacity = 1;
+    }, 500);
+
+    currentMsgIndex++;
+}
+updateMotivationMessage();
+motivationInterval = setInterval(updateMotivationMessage, 6000);
+
+// Pause le message quand on quitte l'app pour économiser la batterie
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        clearInterval(motivationInterval);
+    } else {
+        clearInterval(motivationInterval);
+        motivationInterval = setInterval(updateMotivationMessage, 6000);
+    }
+});
+
+/* ============================================================
+   2. COMPTEUR DE SÉRIE (STREAK) - CORRIGÉ
+   ============================================================ */
 function updateStreak() {
-    const today = new Date().toLocaleDateString('fr-FR');
+    const todayStr = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
     let lastVisit = localStorage.getItem('junior_savvy_last_visit');
     let streak = parseInt(localStorage.getItem('junior_savvy_streak') || "0");
 
     if (lastVisit) {
-        const todayDate = new Date();
-        const lastDate = new Date(lastVisit.split('/').reverse().join('-'));
+        const todayDate = new Date(todayStr);
+        const lastDate = new Date(lastVisit);
         const diffTime = Math.abs(todayDate - lastDate);
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
 
         if (diffDays === 1) streak++;
         else if (diffDays > 1) streak = 1;
@@ -416,7 +437,7 @@ function updateStreak() {
         streak = 1;
     }
 
-    localStorage.setItem('junior_savvy_last_visit', today);
+    localStorage.setItem('junior_savvy_last_visit', todayStr);
     localStorage.setItem('junior_savvy_streak', streak);
 
     const badge = $("streakBadge");
@@ -429,17 +450,21 @@ function updateStreak() {
 }
 updateStreak();
 
-/* VIBRATIONS */
+/* ============================================================
+   3. VIBRATIONS (HAPTIQUE)
+   ============================================================ */
 function vibrate() {
     if (navigator.vibrate) navigator.vibrate(40);
 }
 
-/* ESTIMATION DU TEMPS DE LECTURE */
+/* ============================================================
+   4. ESTIMATION DU TEMPS DE LECTURE
+   ============================================================ */
 function updateEstimatedTime() {
     const text = $("textInput").value.trim();
     const estEl = $("estimatedTime");
     
-    if (!text || text.includes("Bienvenue sur JUNIOR SAVY") || text.includes("Welcome to JUNIOR SAVY")) {
+    if (!text || text === welcomeTextFR || text === welcomeTextEN) {
         estEl.style.display = "none";
         return;
     }
@@ -461,7 +486,13 @@ function updateEstimatedTime() {
     }
 }
 
-/* ACCUEIL BOSS & BIBLIOTHEQUE */
+/* MODE ÉCO */
+$("ecoBtn").addEventListener("click", () => {
+    vibrate();
+    document.body.classList.toggle("eco-mode");
+});
+
+/* ACCUEIL BOSS & BIBLIOTHEQUE (SÉCURISÉ XSS) */
 let library = JSON.parse(localStorage.getItem('junior_savvy_library') || '[]');
 
 function renderBossResume() {
@@ -474,7 +505,24 @@ function renderBossResume() {
         recent.forEach((item) => {
             const div = document.createElement("div");
             div.className = "boss-item";
-            div.innerHTML = `<div><div class="boss-item-title">${item.title}</div><div class="boss-item-date">${item.date}</div></div><span style="color:#22c55e;">${t("resumeBtn")}</span>`;
+            
+            const textDiv = document.createElement("div");
+            const titleDiv = document.createElement("div");
+            titleDiv.className = "boss-item-title";
+            titleDiv.textContent = item.title; // PROTECTION XSS
+            const dateDiv = document.createElement("div");
+            dateDiv.className = "boss-item-date";
+            dateDiv.textContent = item.date;
+            textDiv.appendChild(titleDiv);
+            textDiv.appendChild(dateDiv);
+            
+            const span = document.createElement("span");
+            span.style.color = "#22c55e";
+            span.textContent = t("resumeBtn");
+            
+            div.appendChild(textDiv);
+            div.appendChild(span);
+
             div.onclick = () => {
                 vibrate();
                 textarea.value = item.text;
@@ -489,12 +537,6 @@ function renderBossResume() {
     }
 }
 renderBossResume();
-
-/* MODE ÉCO */
-$("ecoBtn").addEventListener("click", () => {
-    vibrate();
-    document.body.classList.toggle("eco-mode");
-});
 
 /* BOUTONS DE VITESSE */
 let currentSpeed = 1.0;
@@ -554,7 +596,7 @@ document.addEventListener('visibilitychange', async () => { if (wakeLock !== nul
 /* PARTAGE */
 $("shareAppBtn").addEventListener("click", async () => {
     vibrate();
-    const shareData = { title: 'ASSISTANT JUNIOR', text: 'Découvre ASSISTANT JUNIOR !', url: 'https://juniorjsk.github.io/Junior-jsk.github.io/' };
+    const shareData = { title: 'JUNIOR', text: 'Découvre JUNIOR !', url: 'https://juniorjsk.github.io/Junior-jsk.github.io/' };
     try { if (navigator.share) await navigator.share(shareData); else { await navigator.clipboard.writeText(shareData.url); alert("Lien copié !"); } } catch (err) { console.log("Partage annulé"); }
 });
 
@@ -584,7 +626,8 @@ function triggerPauseModal() {
     isPauseModalActive = true;
     $("pauseModal").classList.add("active");
     speechSynthesis.cancel();
-    const utt = new SpeechSynthesisUtterance("Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?");
+    const msg = language() === "fr" ? "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?" : "Dear colleague, it's break time! Do you want to take a break or continue?";
+    const utt = new SpeechSynthesisUtterance(msg);
     utt.lang = language() === "fr" ? "fr-FR" : "en-US";
     const voice = voices.find(v => v.voiceURI === $("voice").value);
     if (voice) utt.voice = voice;
@@ -607,7 +650,7 @@ $("btnRest").addEventListener("click", () => {
 
 /* SAUVEGARDE */
 function autoSave() {
-    if (textarea.value !== "Bienvenue sur JUNIOR SAVY ! 🎙️ Je suis ton assistant. Écris ou colle ton cours ci-dessous, puis clique sur ▶️ pour que je te le lise à voix haute (même sans internet). Tu peux aussi me parler en cliquant sur le micro 🎤. Bon courage pour tes révisions !") {
+    if (textarea.value !== welcomeTextFR && textarea.value !== welcomeTextEN) {
         localStorage.setItem('junior_savvy_autosave', textarea.value);
     }
     updateEstimatedTime();
@@ -636,7 +679,7 @@ setInterval(() => { if (isReading && !isPaused) saveReadingPosition(); }, 3000);
 $("saveBtn").addEventListener("click", () => {
     vibrate();
     const text = textarea.value.trim();
-    if (!text) { alert("Le texte est vide !"); return; }
+    if (!text) { alert(language() === "fr" ? "Le texte est vide !" : "The text is empty!"); return; }
     const title = prompt(language() === "fr" ? "Donne un nom à ce cours :" : "Give a name to this course:");
     if (title) {
         library.unshift({ title, text, date: new Date().toLocaleDateString() });
@@ -653,7 +696,34 @@ $("libraryBtn").addEventListener("click", () => {
     else library.forEach((item, index) => {
         const div = document.createElement("div");
         div.className = "lib-item";
-        div.innerHTML = `<div class="lib-item-text" onclick="loadCourse(${index})"><span class="lib-item-title">${item.title}</span><span class="lib-item-date">${item.date}</span></div><div class="lib-actions"><button class="lib-btn" onclick="shareCourse(${index})" title="Partager">📤</button><button class="lib-btn" onclick="deleteCourse(${index})" title="Supprimer">🗑️</button></div>`;
+        
+        const textDiv = document.createElement("div");
+        textDiv.className = "lib-item-text";
+        textDiv.onclick = () => loadCourse(index);
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "lib-item-title";
+        titleSpan.textContent = item.title; // PROTECTION XSS
+        const dateSpan = document.createElement("span");
+        dateSpan.className = "lib-item-date";
+        dateSpan.textContent = item.date;
+        textDiv.appendChild(titleSpan);
+        textDiv.appendChild(dateSpan);
+        
+        const actionsDiv = document.createElement("div");
+        actionsDiv.className = "lib-actions";
+        const shareBtn = document.createElement("button");
+        shareBtn.className = "lib-btn";
+        shareBtn.innerHTML = "📤";
+        shareBtn.onclick = () => shareCourse(index);
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "lib-btn";
+        deleteBtn.innerHTML = "🗑️";
+        deleteBtn.onclick = () => deleteCourse(index);
+        actionsDiv.appendChild(shareBtn);
+        actionsDiv.appendChild(deleteBtn);
+
+        div.appendChild(textDiv);
+        div.appendChild(actionsDiv);
         list.appendChild(div);
     });
     $("libraryModal").classList.add("active");
@@ -972,6 +1042,9 @@ bar.addEventListener("pointercancel", () => { dragging = false; bar.classList.re
 
 function clearText() {
     vibrate();
+    // CONFIRMATION AVANT EFFACEMENT
+    if (!confirm(language() === "fr" ? "Es-tu sûr de vouloir tout effacer ?" : "Are you sure you want to clear everything?")) return;
+    
     session++;
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     stopProgressLoop();
@@ -1019,7 +1092,7 @@ $("language").addEventListener("change", updateLanguage);
 
 let hasClearedWelcome = false;
 textarea.addEventListener("focus", () => {
-    if (!hasClearedWelcome && textarea.value.includes("Bienvenue sur JUNIOR SAVY")) {
+    if (!hasClearedWelcome && (textarea.value === welcomeTextFR || textarea.value === welcomeTextEN)) {
         textarea.value = ""; hasClearedWelcome = true; preparedText = ""; setProgress(0);
     }
 });
@@ -1033,51 +1106,30 @@ textarea.addEventListener("input", () => {
     clearHighlight(); setProgress(0); updateUI(); autoSave();
 });
 
-/* SUIVI DES NOUVEAUX UTILISATEURS PAR PAYS */
-async function trackNewUser() {
+/* SUIVI DES NOUVEAUX UTILISATEURS (RETIRÉ IPAPI POUR CONFIDENTIALITÉ, GOATCOUNTER GÈRE LE PAYS TOUT SEUL) */
+function trackNewUser() {
     let userId = localStorage.getItem('assistant_junior_id');
     if (userId) return;
 
     userId = 'user-' + Math.random().toString(36).slice(2, 9);
     localStorage.setItem('assistant_junior_id', userId);
 
-    let pays = 'Inconnu';
-    try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 2500);
-        const res = await fetch('https://ipapi.co/json/', { signal: controller.signal });
-        clearTimeout(timeoutId);
-        
-        if (res.ok) {
-            const data = await res.json();
-            pays = data.country_name || 'Inconnu';
-        }
-    } catch (e) {
-        console.log("API Pays bloquée ou lente, on continue.");
-    }
-
     if (window.goatcounter && window.goatcounter.count) {
         window.goatcounter.count({
-            path: 'nouvel-utilisateur-' + pays,
-            title: 'Nouvel appareil - ' + pays,
+            path: 'nouvel-utilisateur',
+            title: 'Nouvel appareil',
             event: true
         });
     }
 }
 window.addEventListener('load', trackNewUser);
 
-/* INITIALISATION FINALE */
+/* INITIALISATION FINALE (UN SEUL ENREGISTREMENT DU SERVICE WORKER) */
 if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
 updateLanguage(); setProgress(0); loadAutoSave(); restoreReadingPosition(); updateEstimatedTime();
-
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(error => console.error("SW Error:", error));
-    });
-}
 </script>
 
 <script data-goatcounter="https://juniorjsk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 </body>
-        </html>
+</html>
