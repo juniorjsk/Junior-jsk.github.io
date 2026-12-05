@@ -15,172 +15,141 @@
 <meta property="og:image:height" content="512">
 <meta property="og:type" content="website">
 <title>JUNIOR</title>
-
 <style>
-* { box-sizing: border-box; }
-body { margin: 0; padding: 15px; background: #0b1220; color: white; font-family: Arial, sans-serif; color-scheme: dark; transition: background 0.3s ease, color 0.3s ease; }
-.container { max-width: 650px; margin: auto; position: relative; }
+*{box-sizing:border-box}
+body{margin:0;padding:15px;background:#0b1220;color:#fff;font-family:Arial,sans-serif;color-scheme:dark;transition:background .3s,color .3s}
+.container{max-width:650px;margin:auto;position:relative}
+button:focus-visible,.progress:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
 
-/* BOUTON NOUVELLE VERSION */
-.update-btn {
-    display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: linear-gradient(145deg, #22c55e, #16a34a); color: white;
-    padding: 12px 20px; border: none; border-radius: 30px; font-weight: bold; font-size: 14px;
-    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.5); cursor: pointer; z-index: 9999;
-    animation: pulse-update 2s infinite; text-align: center;
-}
-.update-btn:active { transform: translateX(-50%) scale(0.95); }
-@keyframes pulse-update {
-    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-    70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
-}
+/* MISE À JOUR */
+.update-btn{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:linear-gradient(145deg,#22c55e,#16a34a);color:#fff;padding:12px 20px;border:none;border-radius:30px;font-weight:bold;font-size:14px;box-shadow:0 4px 15px rgba(34,197,94,.5);cursor:pointer;z-index:9999;animation:pulse-update 2s infinite;text-align:center}
+.update-btn:active{transform:translateX(-50%) scale(.95)}
+@keyframes pulse-update{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{box-shadow:0 0 0 15px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 
 /* MODE ÉCO */
-body.eco-mode { background: #000000; }
-body.eco-mode .panel, body.eco-mode .player-container { background: #000000; border-color: #111; }
-body.eco-mode .textarea-wrap { background: #000000; border-color: #222; box-shadow: none; }
-body.eco-mode .textarea-wrap textarea { color: #888; }
-body.eco-mode .btn-neon { background: #000; box-shadow: none; border-color: #333; color: #555; }
-body.eco-mode .btn-neon svg { stroke: #555; }
-body.eco-mode .btn-neon.purple { border-color: #111; }
-body.eco-mode .btn-neon.purple svg { stroke: #444; }
-body.eco-mode .progress-track { background: #111; }
-body.eco-mode .progress-fill { background: #333; }
-body.eco-mode .time { color: #444; }
-body.eco-mode header, body.eco-mode footer, body.eco-mode .text-toolbar { opacity: 0.3; }
-body.eco-mode .player-container { background: linear-gradient(#000, #000) padding-box, linear-gradient(90deg, #111, #222) border-box; }
+body.eco-mode{background:#000}
+body.eco-mode .panel,body.eco-mode .player-container{background:#000;border-color:#111}
+body.eco-mode .textarea-wrap{background:#000;border-color:#222;box-shadow:none}
+body.eco-mode .textarea-wrap textarea{color:#999}
+body.eco-mode .btn-neon{background:#000;box-shadow:none;border-color:#333;color:#666}
+body.eco-mode .btn-neon svg{stroke:#666}
+body.eco-mode .btn-neon.purple{border-color:#111}
+body.eco-mode .btn-neon.purple svg{stroke:#555}
+body.eco-mode .progress-track{background:#111}
+body.eco-mode .progress-fill{background:#333}
+body.eco-mode .time{color:#555}
+body.eco-mode header,body.eco-mode footer,body.eco-mode .text-toolbar{opacity:.4}
+body.eco-mode .player-container{background:linear-gradient(#000,#000) padding-box,linear-gradient(90deg,#111,#222) border-box}
+body.eco-mode .motivation-msg{opacity:.3}
 
-/* BOUTON INSTALLER */
-.install-container { text-align: center; margin-bottom: 15px; display: none; }
-.install-btn { background: linear-gradient(145deg, #7c3aed, #5b21b6); color: white; padding: 12px 20px; border: none; border-radius: 12px; font-weight: bold; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4); display: inline-flex; align-items: center; gap: 8px; animation: pulse-purple 2s infinite; }
-.install-btn:active { transform: scale(0.95); }
-@keyframes pulse-purple { 0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(124, 58, 237, 0); } 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); } }
+/* INSTALLER */
+.install-container{text-align:center;margin-bottom:15px;display:none}
+.install-btn{background:linear-gradient(145deg,#7c3aed,#5b21b6);color:#fff;padding:12px 20px;border:none;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(124,58,237,.4);display:inline-flex;align-items:center;gap:8px;animation:pulse-purple 2s infinite}
+.install-btn:active{transform:scale(.95)}
+@keyframes pulse-purple{0%{box-shadow:0 0 0 0 rgba(124,58,237,.7)}70%{box-shadow:0 0 0 10px rgba(124,58,237,0)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}}
 
 /* HEADER */
-header { text-align: center; padding: 10px 0 20px; position: relative; }
-.focus-btn { position: absolute; top: 15px; right: 0; background: transparent; border: none; color: #9ca3af; cursor: pointer; }
-.focus-btn svg { width: 24px; height: 24px; }
-.eco-btn { position: absolute; top: 15px; left: 0; background: transparent; border: none; color: #9ca3af; cursor: pointer; }
-.eco-btn svg { width: 24px; height: 24px; }
-.assistant-avatar { position: relative; width: 60px; height: 60px; margin: 0 auto 10px; background: #172337; border: 2px solid #7c3aed; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 0 15px rgba(124, 58, 237, 0.4); }
-.assistant-avatar::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #22c55e; opacity: 0; animation: none; }
-.assistant-avatar.speaking::after { animation: pulse 2s infinite; }
-@keyframes pulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.35); opacity: 0; } }
-h1 { color: #22c55e; margin: 8px 0; font-size: 28px; display: inline-flex; align-items: center; gap: 8px; justify-content: center; }
-.streak-badge { background: #f59e0b; color: #000; padding: 2px 8px; border-radius: 12px; font-size: 14px; font-weight: bold; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 0 10px rgba(245, 158, 11, 0.5); }
-header p { color: #9ca3af; margin: 0; font-size: 14px; }
+header{text-align:center;padding:10px 0 20px;position:relative}
+.focus-btn,.eco-btn{position:absolute;top:15px;background:transparent;border:none;color:#9ca3af;cursor:pointer;padding:4px}
+.focus-btn{right:0}.eco-btn{left:0}
+.focus-btn svg,.eco-btn svg{width:24px;height:24px}
+.assistant-avatar{position:relative;width:60px;height:60px;margin:0 auto 10px;background:#172337;border:2px solid #7c3aed;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 15px rgba(124,58,237,.4)}
+.assistant-avatar::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #22c55e;opacity:0}
+.assistant-avatar.speaking::after{animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+h1{color:#22c55e;margin:8px 0;font-size:28px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.streak-badge{background:#f59e0b;color:#000;padding:2px 8px;border-radius:12px;font-size:14px;font-weight:bold;display:inline-flex;align-items:center;gap:4px;box-shadow:0 0 10px rgba(245,158,11,.5)}
+header p{color:#9ca3af;margin:0;font-size:14px}
+.motivation-msg{text-align:center;font-size:13px;font-weight:bold;font-style:italic;margin-bottom:15px;padding:10px;border-radius:10px;transition:all .8s ease;border:1px dashed}
 
-/* MESSAGE DU JOUR DYNAMIQUE */
-.motivation-msg { text-align: center; font-size: 13px; font-weight: bold; font-style: italic; margin-bottom: 15px; padding: 10px; border-radius: 10px; transition: all 0.8s ease; border: 1px dashed; }
+/* REPRISE */
+.boss-resume{display:none;margin-bottom:15px}
+.boss-resume.active{display:block}
+.boss-title{font-size:14px;color:#9ca3af;margin-bottom:8px}
+.boss-list{display:flex;flex-direction:column;gap:8px}
+.boss-item{background:#172337;border:1px solid #293951;padding:10px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.boss-item:hover{border-color:#7c3aed}
+.boss-item-title{font-weight:bold;color:#fff;font-size:14px}
+.boss-item-date{font-size:11px;color:#8aa0bd}
 
-/* ACCUEIL BOSS */
-.boss-resume { display: none; margin-bottom: 15px; }
-.boss-resume.active { display: block; }
-.boss-title { font-size: 14px; color: #9ca3af; margin-bottom: 8px; }
-.boss-list { display: flex; flex-direction: column; gap: 8px; }
-.boss-item { background: #172337; border: 1px solid #293951; padding: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-.boss-item:hover { border-color: #7c3aed; }
-.boss-item-title { font-weight: bold; color: #fff; font-size: 14px; }
-.boss-item-date { font-size: 11px; color: #8aa0bd; }
+/* RÉGLAGES */
+.panel{background:#172337;padding:16px;border-radius:16px;margin-bottom:15px;border:1px solid #293951;transition:all .3s ease}
+.panel.hidden{display:none}
+label{display:block;margin:12px 0 6px;color:#cbd5e1;font-size:14px}
+select,input{width:100%;padding:12px;background:#0b1220;border:1px solid #37465e;border-radius:10px;color:#fff;font-size:15px;font-family:inherit}
+input[type=range]{padding:5px 0;accent-color:#22c55e}
 
-/* PANNEAU RÉGLAGES */
-.panel { background: #172337; padding: 16px; border-radius: 16px; margin-bottom: 15px; border: 1px solid #293951; transition: all 0.3s ease; }
-.panel.hidden { display: none; }
-label { display: block; margin: 12px 0 6px; color: #cbd5e1; font-size: 14px; }
-select, input { width: 100%; padding: 12px; background: #0b1220; border: 1px solid #37465e; border-radius: 10px; color: white; font-size: 15px; font-family: inherit; }
-input[type="range"] { padding: 5px 0; accent-color: #22c55e; }
+/* BARRE D'OUTILS */
+.text-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:5px}
+.text-toolbar-label{color:#cbd5e1;font-size:14px}
+.toolbar-actions{display:flex;gap:6px;flex-wrap:wrap}
+.tool-btn{background:#1e2a3d;border:1px solid #37465e;color:#cbd5e1;padding:6px 10px;border-radius:8px;font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer}
+.tool-btn:hover{background:#293951}
 
-/* BARRE D'OUTILS TEXTE */
-.text-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 5px; }
-.text-toolbar-label { color: #cbd5e1; font-size: 14px; }
-.toolbar-actions { display: flex; gap: 6px; }
-.tool-btn { background: #1e2a3d; border: 1px solid #37465e; color: #cbd5e1; padding: 6px 10px; border-radius: 8px; font-size: 12px; display: flex; align-items: center; gap: 4px; cursor: pointer; }
-.tool-btn:hover { background: #293951; }
-.tool-btn svg { width: 14px; height: 14px; }
+/* TEXTE */
+.textarea-wrap{position:relative;background:#0b1220;border:2px solid #7c3aed;border-radius:16px;box-shadow:0 0 15px rgba(124,58,237,.4),inset 0 0 10px rgba(124,58,237,.1);transition:all .2s ease}
+.textarea-wrap:focus-within{border-color:#a78bfa;box-shadow:0 0 20px rgba(124,58,237,.7)}
+.textarea-wrap textarea{position:relative;z-index:2;display:block;width:100%;min-height:250px;padding:16px;border:none;border-radius:14px;background:transparent;color:#fff;font-family:inherit;font-size:15px;line-height:1.5;resize:vertical;outline:none}
+.highlight-layer{position:absolute;inset:0;z-index:1;padding:16px;color:transparent;white-space:pre-wrap;word-wrap:break-word;word-break:break-word;overflow-y:auto;pointer-events:none;font-family:inherit;font-size:15px;line-height:1.5}
+.highlight-layer mark{background:#22c55e;color:transparent;padding:0;margin:0;border-radius:3px}
+.estimated-time{display:none;margin:12px auto;padding:6px 16px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);border-radius:20px;color:#22c55e;font-size:13px;font-weight:bold;text-align:center;width:fit-content}
 
-/* ZONE TEXTE */
-.textarea-wrap { position: relative; background: #0b1220; border: 2px solid #7c3aed; border-radius: 16px; box-shadow: 0 0 15px rgba(124, 58, 237, 0.4), inset 0 0 10px rgba(124, 58, 237, 0.1); transition: all .2s ease; }
-.textarea-wrap:focus-within { border-color: #a78bfa; box-shadow: 0 0 20px rgba(124, 58, 237, 0.7); }
-.textarea-wrap textarea { position: relative; z-index: 2; display: block; width: 100%; min-height: 250px; padding: 16px; border: none; border-radius: 14px; background: transparent; color: #fff; font-family: inherit; font-size: 15px; line-height: 1.5; resize: vertical; outline: none; }
-.highlight-layer { position: absolute; inset: 0; z-index: 1; padding: 16px; color: transparent; white-space: pre-wrap; word-wrap: break-word; word-break: break-word; overflow-y: auto; pointer-events: none; font-family: inherit; font-size: 15px; line-height: 1.5; }
-.highlight-layer mark { background: #22c55e; color: transparent; padding: 0; margin: 0; border-radius: 3px; }
-
-/* ESTIMATION DURÉE */
-.estimated-time { display: none; margin: 12px auto; padding: 6px 16px; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 20px; color: #22c55e; font-size: 13px; font-weight: bold; text-align: center; width: fit-content; }
-
-/* LECTEUR AUDIO */
-.player-container { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; padding: 15px; border: 2px solid transparent; background: linear-gradient(#0b1220, #0b1220) padding-box, linear-gradient(90deg, #7c3aed, #22c55e, #3b82f6, #ef4444) border-box; border-radius: 20px; }
-.row-play { display: flex; align-items: center; gap: 10px; background: #0b1220; border: 1px solid #293951; border-radius: 999px; padding: 6px 10px; width: 100%; }
-.player-main { flex: 1 1 auto; min-width: 0; width: 100%; }
-.progress { position: relative; height: 32px; display: flex; align-items: center; cursor: pointer; touch-action: none; width: 100%; }
-.progress-track { position: relative; width: 100%; height: 8px; background: #293951; border-radius: 999px; overflow: hidden; }
-.progress-fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0%; background: linear-gradient(90deg, #7c3aed, #22c55e); border-radius: 999px; }
-.progress-knob { position: absolute; top: 50%; left: 0%; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #22c55e; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; }
-.progress:hover .progress-knob, .progress.dragging .progress-knob { opacity: 1; }
-.time { display: flex; justify-content: space-between; font-size: 11px; color: #8aa0bd; font-variant-numeric: tabular-nums; margin-top: 4px; padding: 0 2px; }
-
-/* BOUTONS RAPIDES DE VITESSE */
-.speed-controls { display: flex; justify-content: center; gap: 10px; margin-top: 5px; }
-.speed-btn { background: #1e2a3d; border: 1px solid #37465e; color: #cbd5e1; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
-.speed-btn.active { background: #7c3aed; color: white; border-color: #a78bfa; }
-
-/* BOUTONS VERRE/NÉON */
-.row-actions { display: flex; justify-content: space-around; align-items: center; padding: 5px 0; }
-.btn-neon { --c: #a855f7; width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--c); background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.15), rgba(23, 35, 55, 0.85) 65%); box-shadow: 0 0 12px var(--c), inset 0 0 8px var(--c); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.15s ease; }
-.btn-neon:active { transform: scale(0.92); }
-.btn-neon svg { width: 26px; height: 26px; fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.btn-neon.purple { --c: #a855f7; }
-.btn-neon.green { --c: #22c55e; }
-.btn-neon.blue { --c: #38bdf8; }
-.btn-neon.red { --c: #ef4444; }
-.btn-neon.green.recording { --c: #ef4444; box-shadow: 0 0 15px rgba(239, 68, 68, 0.8); animation: pulse-mic 1.5s infinite; }
-@keyframes pulse-mic { 0% { box-shadow: 0 0 12px rgba(239, 68, 68, 0.6); } 50% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.9); } 100% { box-shadow: 0 0 12px rgba(239, 68, 68, 0.6); } }
-.btn-neon.purple .icon-pause { display: none; }
-.btn-neon.purple.playing .icon-play { display: none; }
-.btn-neon.purple.playing .icon-pause { display: block; }
+/* LECTEUR */
+.player-container{display:flex;flex-direction:column;gap:15px;margin-top:15px;padding:15px;border:2px solid transparent;background:linear-gradient(#0b1220,#0b1220) padding-box,linear-gradient(90deg,#7c3aed,#22c55e,#3b82f6,#ef4444) border-box;border-radius:20px}
+.row-play{display:flex;align-items:center;gap:10px;background:#0b1220;border:1px solid #293951;border-radius:999px;padding:6px 10px;width:100%}
+.player-main{flex:1 1 auto;min-width:0;width:100%}
+.progress{position:relative;height:32px;display:flex;align-items:center;cursor:pointer;touch-action:none;width:100%}
+.progress-track{position:relative;width:100%;height:8px;background:#293951;border-radius:999px;overflow:hidden}
+.progress-fill{position:absolute;top:0;bottom:0;left:0;width:0%;background:linear-gradient(90deg,#7c3aed,#22c55e);border-radius:999px}
+.progress-knob{position:absolute;top:50%;left:0%;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 10px #22c55e;transform:translate(-50%,-50%);pointer-events:none;opacity:0}
+.progress:hover .progress-knob,.progress.dragging .progress-knob,.progress:focus-visible .progress-knob{opacity:1}
+.time{display:flex;justify-content:space-between;font-size:11px;color:#8aa0bd;font-variant-numeric:tabular-nums;margin-top:4px;padding:0 2px}
+.speed-controls{display:flex;justify-content:center;gap:8px;margin-top:5px;flex-wrap:wrap}
+.speed-btn{background:#1e2a3d;border:1px solid #37465e;color:#cbd5e1;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer}
+.speed-btn.active{background:#7c3aed;color:#fff;border-color:#a78bfa}
+.row-actions{display:flex;justify-content:space-around;align-items:center;padding:5px 0}
+.btn-neon{--c:#a855f7;width:58px;height:58px;border-radius:50%;border:2px solid var(--c);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.15),rgba(23,35,55,.85) 65%);box-shadow:0 0 12px var(--c),inset 0 0 8px var(--c);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s ease}
+.btn-neon:active{transform:scale(.92)}
+.btn-neon svg{width:26px;height:26px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-neon.purple{--c:#a855f7}.btn-neon.green{--c:#22c55e}.btn-neon.blue{--c:#38bdf8}.btn-neon.red{--c:#ef4444}
+.btn-neon.green.recording{--c:#ef4444;box-shadow:0 0 15px rgba(239,68,68,.8);animation:pulse-mic 1.5s infinite}
+@keyframes pulse-mic{0%{box-shadow:0 0 12px rgba(239,68,68,.6)}50%{box-shadow:0 0 20px rgba(239,68,68,.9)}100%{box-shadow:0 0 12px rgba(239,68,68,.6)}}
+.btn-neon.purple .icon-pause{display:none}
+.btn-neon.purple.playing .icon-play{display:none}
+.btn-neon.purple.playing .icon-pause{display:block}
 
 /* MODALES */
-.modal-overlay { position: fixed; inset: 0; background: rgba(11, 18, 32, 0.9); display: none; justify-content: center; align-items: center; z-index: 100; backdrop-filter: blur(3px); }
-.modal-overlay.active { display: flex; }
-.modal-content { background: #172337; border: 1px solid #293951; border-radius: 16px; width: 90%; max-width: 500px; padding: 20px; max-height: 80vh; display: flex; flex-direction: column; }
-.modal-content h2 { margin-top: 0; color: #22c55e; font-size: 20px; text-align: center; }
-.library-list { flex-grow: 1; overflow-y: auto; margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px; }
-.lib-item { background: #0b1220; border: 1px solid #293951; padding: 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
-.lib-item-text { flex-grow: 1; cursor: pointer; }
-.lib-item-title { font-weight: bold; color: #fff; margin-bottom: 4px; display: block; }
-.lib-item-date { font-size: 11px; color: #8aa0bd; }
-.lib-actions { display: flex; gap: 10px; }
-.lib-btn { background: transparent; border: none; font-size: 18px; cursor: pointer; padding: 5px; }
-.modal-close { background: #293951; border: none; color: white; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%; }
+.modal-overlay{position:fixed;inset:0;background:rgba(11,18,32,.9);display:none;justify-content:center;align-items:center;z-index:100;backdrop-filter:blur(3px)}
+.modal-overlay.active{display:flex}
+.modal-content{background:#172337;border:1px solid #293951;border-radius:16px;width:90%;max-width:500px;padding:20px;max-height:80vh;display:flex;flex-direction:column}
+.modal-content h2{margin-top:0;color:#22c55e;font-size:20px;text-align:center}
+.library-list{flex-grow:1;overflow-y:auto;margin-bottom:15px;display:flex;flex-direction:column;gap:10px}
+.lib-item{background:#0b1220;border:1px solid #293951;padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
+.lib-item-text{flex-grow:1;cursor:pointer}
+.lib-item-title{font-weight:bold;color:#fff;margin-bottom:4px;display:block}
+.lib-item-date{font-size:11px;color:#8aa0bd}
+.lib-actions{display:flex;gap:10px}
+.lib-btn{background:transparent;border:none;font-size:18px;cursor:pointer;padding:5px}
+.modal-close{background:#293951;border:none;color:#fff;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
+.pause-modal{background:#172337;border:1px solid #7c3aed;border-radius:16px;padding:20px;width:90%;max-width:400px;text-align:center;box-shadow:0 0 20px rgba(124,58,237,.2)}
+.pause-modal h3{margin:0 0 10px;color:#22c55e;font-size:20px}
+.pause-modal p{margin:0 0 20px;font-size:14px;color:#cbd5e1;line-height:1.4}
+.pause-actions{display:flex;gap:10px;justify-content:center}
+.pause-actions button{padding:12px 20px;border-radius:10px;border:none;font-weight:bold;font-size:14px;cursor:pointer}
+.btn-continue{background:#7c3aed;color:#fff}
+.btn-rest{background:#1e2a3d;color:#fff;border:1px solid #37465e!important}
+.status{color:#4ade80;text-align:center;font-size:13px;margin-top:12px}
+footer{text-align:center;color:#64748b;padding:15px;font-size:12px}
 
-/* MODALE PAUSE */
-.pause-modal { background: #172337; border: 1px solid #7c3aed; border-radius: 16px; padding: 20px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 0 20px rgba(124, 58, 237, 0.2); }
-.pause-modal h3 { margin: 0 0 10px; color: #22c55e; font-size: 20px; }
-.pause-modal p { margin: 0 0 20px; font-size: 14px; color: #cbd5e1; line-height: 1.4; }
-.pause-actions { display: flex; gap: 10px; justify-content: center; }
-.pause-actions button { padding: 12px 20px; border-radius: 10px; border: none; font-weight: bold; font-size: 14px; cursor: pointer; }
-.btn-continue { background: #7c3aed; color: white; }
-.btn-rest { background: #1e2a3d; color: white; border: 1px solid #37465e !important; }
-
-.status { color: #4ade80; text-align: center; font-size: 13px; margin-top: 12px; }
-footer { text-align: center; color: #64748b; padding: 15px; font-size: 12px; }
-
-/* MODE PLEIN ÉCRAN */
-body.fullscreen-mode header, body.fullscreen-mode #installContainer, body.fullscreen-mode #settingsPanel, body.fullscreen-mode .player-container, body.fullscreen-mode footer, body.fullscreen-mode .toolbar-actions .tool-btn:not(#expandBtn), body.fullscreen-mode .text-toolbar-label { display: none !important; }
-body.fullscreen-mode .text-toolbar { position: fixed; top: 10px; right: 10px; z-index: 1002; margin: 0; }
-body.fullscreen-mode .textarea-wrap { position: fixed; top: 10px; left: 10px; right: 10px; bottom: 10px; z-index: 1001; min-height: auto; }
-body.fullscreen-mode .textarea-wrap textarea, body.fullscreen-mode .highlight-layer { height: 100%; resize: none; }
-body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: none; width: 40px; height: 40px; font-size: 20px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
-
-@media (max-width: 380px) {
-    h1 { font-size: 24px; }
-    .btn-neon { width: 50px; height: 50px; }
-    .btn-neon svg { width: 22px; height: 22px; }
-}
+/* PLEIN ÉCRAN */
+body.fullscreen-mode header,body.fullscreen-mode #installContainer,body.fullscreen-mode #settingsPanel,body.fullscreen-mode .player-container,body.fullscreen-mode footer,body.fullscreen-mode .toolbar-actions .tool-btn:not(#expandBtn),body.fullscreen-mode .text-toolbar-label{display:none!important}
+body.fullscreen-mode .text-toolbar{position:fixed;top:10px;right:10px;z-index:1002;margin:0}
+body.fullscreen-mode .textarea-wrap{position:fixed;top:10px;left:10px;right:10px;bottom:10px;z-index:1001;min-height:auto}
+body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-layer{height:100%;resize:none}
+body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:40px;height:40px;font-size:20px;padding:0;border-radius:50%;display:grid;place-items:center}
+@media(max-width:380px){h1{font-size:24px}.btn-neon{width:50px;height:50px}.btn-neon svg{width:22px;height:22px}}
 </style>
 </head>
-
 <body>
 
 <button class="update-btn" id="updateAppBtn">🔄 Nouvelle version disponible ! Cliquez pour mettre à jour</button>
@@ -191,7 +160,7 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
     <button class="eco-btn" id="ecoBtn" aria-label="Mode Éco">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
     </button>
-    <button class="focus-btn" id="focusBtn" aria-label="Mode Focus">
+    <button class="focus-btn" id="focusBtn" aria-label="Masquer/afficher les réglages">
         <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
         <svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
     </button>
@@ -207,7 +176,7 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
 </div>
 
 <div class="boss-resume" id="bossResume">
-    <div class="boss-title" id="bossTitle">👋 Salut Boss ! On reprend où on s'est arrêté ?</div>
+    <div class="boss-title" id="bossTitle">👋 Salut collègue ! On reprend où on s'est arrêté ?</div>
     <div class="boss-list" id="bossList"></div>
 </div>
 
@@ -230,13 +199,13 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
             <button class="tool-btn" id="importBtn" title="Importer un fichier .txt">📥 Importer</button>
             <button class="tool-btn" id="libraryBtn" title="Voir mes cours">📂 Cours</button>
             <button class="tool-btn" id="shareAppBtn" title="Partager l'application">📤 Partager</button>
-            <button class="tool-btn" id="expandBtn" title="Agrandir la zone de texte">⛶</button>
+            <button class="tool-btn" id="expandBtn" title="Agrandir la zone de texte" aria-label="Plein écran">⛶</button>
         </div>
     </div>
     <input type="file" id="fileInput" accept=".txt" style="display:none">
     <div class="textarea-wrap">
         <div class="highlight-layer" id="highlightLayer" aria-hidden="true"></div>
-        <textarea id="textInput" maxlength="20000" placeholder="Tape ton texte...">Salut collègue ! 👋 Je suis JUNIOR, ton ASSISTANT. Installe-toi, tu es ici chez toi. 🏡 Je suis là pour t'accompagner à ton rythme, sans pression. Colle ou écris ton cours ci-dessous, puis clique sur ▶️ et je te le lis à voix haute (même sans internet). Tu peux aussi me parler avec le micro 🎤. Je crois en toi, ensemble on va y arriver ! 💪</textarea>
+        <textarea id="textInput" maxlength="20000" placeholder="Tape ton texte..."></textarea>
     </div>
 
     <div class="estimated-time" id="estimatedTime"></div>
@@ -248,7 +217,7 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
                 <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
             </button>
             <div class="player-main">
-                <div class="progress" id="progressBar" role="slider" tabindex="0" aria-label="Progression">
+                <div class="progress" id="progressBar" role="slider" tabindex="0" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                     <div class="progress-track">
                         <div class="progress-fill" id="progressFill"></div>
                         <div class="progress-knob" id="progressKnob"></div>
@@ -258,7 +227,9 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
             </div>
         </div>
         <div class="speed-controls">
-            <button class="speed-btn" data-speed="1">x1</button>
+            <button class="speed-btn" data-speed="0.75">x0.75</button>
+            <button class="speed-btn active" data-speed="1">x1</button>
+            <button class="speed-btn" data-speed="1.25">x1.25</button>
             <button class="speed-btn" data-speed="1.5">x1.5</button>
             <button class="speed-btn" data-speed="2">x2</button>
         </div>
@@ -300,64 +271,40 @@ body.fullscreen-mode #expandBtn { background: #dc2626; color: white; border: non
 </div>
 
 <script>
-/* ===== CORRECTIF CRUCIAL : $ EN PREMIER ===== */
+/* ===== BASE : helpers, textes, état global (tout en haut) ===== */
 const $ = id => document.getElementById(id);
+const WELCOME_FR = "Salut collègue ! 👋 Je suis JUNIOR, ton ASSISTANT. Installe-toi, tu es ici chez toi. 🏡 Je suis là pour t'accompagner à ton rythme, sans pression. Colle ou écris ton cours ci-dessous, puis clique sur ▶️ et je te le lis à voix haute (même sans internet). Tu peux aussi me parler avec le micro 🎤. Je crois en toi, ensemble on va y arriver ! 💪";
+const WELCOME_EN = "Hey colleague! 👋 I'm JUNIOR, your ASSISTANT. Make yourself at home. 🏡 I'm here to support you at your own pace, without pressure. Paste or type your course below, then click ▶️ and I'll read it aloud (even without internet). You can also talk to me using the mic 🎤. I believe in you, together we'll make it! 💪";
+const isWelcome = v => { v = (v || "").trim(); return v === WELCOME_FR || v === WELCOME_EN || v.includes("Bienvenue sur JUNIOR") || v.includes("Welcome to JUNIOR"); };
 
-/* ============================================================
-   GESTION DU BOUTON "NOUVELLE VERSION"
-   ============================================================ */
-let newWorker;
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then(reg => {
-            reg.addEventListener('updatefound', () => {
-                newWorker = reg.installing;
-                newWorker.addEventListener('statechange', () => {
-                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                        $('updateAppBtn').style.display = 'block';
-                    }
-                });
-            });
-        });
-
-        let refreshing = false;
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (refreshing) return;
-            refreshing = true;
-            window.location.reload();
-        });
-    });
-}
-
-$('updateAppBtn').addEventListener('click', () => {
-    vibrate();
-    if (!navigator.onLine) {
-        alert(language() === "fr" ? "Veuillez vous connecter à internet pour télécharger la mise à jour." : "Please connect to the internet to download the update.");
-        return;
-    }
-    if (newWorker) {
-        newWorker.postMessage({ action: 'skipWaiting' });
-    } else {
-        window.location.reload();
-    }
-});
-
-/* ============================================================
-   TRADUCTIONS (DOIVENT ETRE EN HAUT)
-   ============================================================ */
-const translations = { 
-    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", speedLabel: "Vitesse : ", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", empty: "Entrez du texte.", noVoice: "Aucune voix", save: "Sauver", import: "Importer", courses: "Cours", share: "Partager", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut Boss ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours sauvegardés", instBtn: "📲 Installer l'application" }, 
-    en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", speedLabel: "Speed : ", pitchLabel: "Pitch : ", textLabel: "Type or paste text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", empty: "Enter text.", noVoice: "No voice", save: "Save", import: "Import", courses: "Courses", share: "Share", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi Boss! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My saved courses", instBtn: "📲 Install App" } 
+const translations = {
+    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", save: "Sauver", import: "Importer", courses: "Cours", share: "Partager", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours sauvegardés", instBtn: "📲 Installer l'application", placeholder: "Tape ton texte..." },
+    en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", pitchLabel: "Pitch : ", textLabel: "Type or paste text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", save: "Save", import: "Import", courses: "Courses", share: "Share", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My saved courses", instBtn: "📲 Install App", placeholder: "Type your text..." }
 };
 const language = () => $("language").value;
 const t = key => translations[language()][key];
+const L = (fr, en) => language() === "fr" ? fr : en;
+const safeGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const safeSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+const safeDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
 
-const welcomeTextFR = "Salut collègue ! 👋 Je suis JUNIOR, ton ASSISTANT. Installe-toi, tu es ici chez toi. 🏡 Je suis là pour t'accompagner à ton rythme, sans pression. Colle ou écris ton cours ci-dessous, puis clique sur ▶️ et je te le lis à voix haute (même sans internet). Tu peux aussi me parler avec le micro 🎤. Je crois en toi, ensemble on va y arriver ! 💪";
-const welcomeTextEN = "Hey colleague! 👋 I'm JUNIOR, your ASSISTANT. Make yourself at home. 🏡 I'm here to support you at your own pace, without pressure. Paste or type your course below, then click ▶️ and I'll read it aloud (even without internet). You can also talk to me using the mic 🎤. I believe in you, together we'll make it! 💪";
+const bar = $("progressBar"), playBtn = $("playBtn"), dictateBtn = $("dictateBtn");
+const avatar = $("avatar"), highlightLayer = $("highlightLayer"), textarea = $("textInput");
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-/* ============================================================
-   1. MESSAGE DE MOTIVATION DYNAMIQUE (BILINGUE)
-   ============================================================ */
+let library = []; try { library = JSON.parse(safeGet('junior_savvy_library') || '[]'); if (!Array.isArray(library)) library = []; } catch (e) { library = []; }
+let currentSpeed = 1.0, hasClearedWelcome = false, currentMsgIndex = 0, newWorker, deferredPrompt;
+let voices = [], chunks = [], chunkStarts = [], totalChars = 0;
+let chunkIndex = 0, chunkOffset = 0, lastBoundary = 0, session = 0;
+let isReading = false, isPaused = false, preparedText = "", estDuration = 0;
+let chunkStartTs = 0, rafId = 0, progress = 0, lastCurText = "", lastTotText = "";
+let wakeLock = null, highlightStart = -1, highlightEnd = -1;
+let timerInterval = null, timerStartTime = 0, timerPausedTime = 0, timerTargetDuration = 0, isPauseModalActive = false;
+let recognition = null, isDictating = false, dictationBase = "", dictationFinal = "", silenceTimer = null;
+
+function vibrate() { if (navigator.vibrate) navigator.vibrate(40); }
+
+/* ===== MESSAGES MOTIVANTS ===== */
 const motivationalMessages = {
     fr: [
         { text: "Ne compare pas ton chapitre 1 à leur chapitre 10. Avance à ton rythme.", color: "#22c55e" },
@@ -384,240 +331,192 @@ const motivationalMessages = {
         { text: "Every effort counts. You are building your future, one word at a time.", color: "#d946ef" }
     ]
 };
-let currentMsgIndex = 0;
-let motivationInterval = null;
-
 function updateMotivationMessage() {
-    const lang = language();
-    const msgs = motivationalMessages[lang] || motivationalMessages['fr'];
+    const msgs = motivationalMessages[language()] || motivationalMessages.fr;
     const msg = msgs[currentMsgIndex % msgs.length];
-    const msgEl = $("motivationMsg");
-    
-    msgEl.style.opacity = 0;
+    const el = $("motivationMsg");
+    el.style.opacity = 0;
     setTimeout(() => {
-        msgEl.textContent = msg.text;
-        msgEl.style.color = msg.color;
-        msgEl.style.borderColor = msg.color;
-        msgEl.style.background = msg.color + "1A";
-        msgEl.style.opacity = 1;
+        el.textContent = msg.text; el.style.color = msg.color;
+        el.style.borderColor = msg.color; el.style.background = msg.color + "1A"; el.style.opacity = 1;
     }, 500);
-
     currentMsgIndex++;
 }
 updateMotivationMessage();
-motivationInterval = setInterval(updateMotivationMessage, 6000);
+/* Économie de batterie : on n'anime pas quand l'app est cachée ou en mode éco */
+setInterval(() => { if (document.hidden || document.body.classList.contains("eco-mode")) return; updateMotivationMessage(); }, 6000);
 
-// Pause le message quand on quitte l'app pour économiser la batterie
-document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-        clearInterval(motivationInterval);
-    } else {
-        clearInterval(motivationInterval);
-        motivationInterval = setInterval(updateMotivationMessage, 6000);
-    }
+/* ===== SERVICE WORKER (une seule inscription) ===== */
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+            reg.addEventListener('updatefound', () => {
+                newWorker = reg.installing;
+                newWorker.addEventListener('statechange', () => {
+                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) $('updateAppBtn').style.display = 'block';
+                });
+            });
+        }).catch(err => console.error("SW Error:", err));
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (refreshing) return; refreshing = true; window.location.reload();
+        });
+    });
+}
+$('updateAppBtn').addEventListener('click', () => {
+    vibrate();
+    if (!navigator.onLine) { alert(L("Veuillez vous connecter à internet pour télécharger la mise à jour.", "Please connect to the internet to download the update.")); return; }
+    if (newWorker) newWorker.postMessage({ action: 'skipWaiting' }); else window.location.reload();
 });
 
-/* ============================================================
-   2. COMPTEUR DE SÉRIE (STREAK) - CORRIGÉ
-   ============================================================ */
+/* ===== SÉRIE (STREAK) : comparaison de jours calendaires ===== */
 function updateStreak() {
-    const todayStr = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
-    let lastVisit = localStorage.getItem('junior_savvy_last_visit');
-    let streak = parseInt(localStorage.getItem('junior_savvy_streak') || "0");
-
-    if (lastVisit) {
-        const todayDate = new Date(todayStr);
-        const lastDate = new Date(lastVisit);
-        const diffTime = Math.abs(todayDate - lastDate);
-        const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
-
-        if (diffDays === 1) streak++;
-        else if (diffDays > 1) streak = 1;
-    } else {
-        streak = 1;
-    }
-
-    localStorage.setItem('junior_savvy_last_visit', todayStr);
-    localStorage.setItem('junior_savvy_streak', streak);
-
+    const today = new Date().toLocaleDateString('en-CA'); /* AAAA-MM-JJ */
+    const last = safeGet('junior_savvy_last_day');
+    let streak = parseInt(safeGet('junior_savvy_streak') || "0") || 0;
+    if (last !== today) {
+        const diff = last ? Math.round((Date.parse(today) - Date.parse(last)) / 86400000) : null;
+        streak = diff === 1 ? streak + 1 : 1;
+        safeSet('junior_savvy_last_day', today); safeSet('junior_savvy_streak', streak);
+    } else if (streak < 1) streak = 1;
     const badge = $("streakBadge");
-    if (streak > 1) {
-        badge.textContent = `🔥 ${streak}`;
-        badge.style.display = "inline-flex";
-    } else {
-        badge.style.display = "none";
-    }
+    if (streak > 1) { badge.textContent = `🔥 ${streak}`; badge.style.display = "inline-flex"; } else badge.style.display = "none";
 }
 updateStreak();
 
-/* ============================================================
-   3. VIBRATIONS (HAPTIQUE)
-   ============================================================ */
-function vibrate() {
-    if (navigator.vibrate) navigator.vibrate(40);
-}
-
-/* ============================================================
-   4. ESTIMATION DU TEMPS DE LECTURE
-   ============================================================ */
+/* ===== ESTIMATION DU TEMPS ===== */
 function updateEstimatedTime() {
-    const text = $("textInput").value.trim();
-    const estEl = $("estimatedTime");
-    
-    if (!text || text === welcomeTextFR || text === welcomeTextEN) {
-        estEl.style.display = "none";
-        return;
-    }
-
+    const text = textarea.value.trim(), el = $("estimatedTime");
+    if (!text || isWelcome(text)) { el.style.display = "none"; return; }
     const words = text.split(/\s+/).filter(Boolean).length;
-    const wpm = 170;
-    const estMinutes = Math.ceil(words / wpm);
-    
-    if (estMinutes > 0) {
-        const lang = language();
-        if (lang === 'fr') {
-            estEl.textContent = `⏱️ Environ ${estMinutes} minute${estMinutes > 1 ? 's' : ''} de lecture`;
-        } else {
-            estEl.textContent = `⏱️ About ${estMinutes} minute${estMinutes > 1 ? 's' : ''} of reading`;
-        }
-        estEl.style.display = "block";
-    } else {
-        estEl.style.display = "none";
-    }
+    const min = Math.ceil(words / 170 / Math.max(0.5, currentSpeed));
+    if (min > 0) {
+        el.textContent = L(`⏱️ Environ ${min} minute${min > 1 ? 's' : ''} de lecture`, `⏱️ About ${min} minute${min > 1 ? 's' : ''} of reading`);
+        el.style.display = "block";
+    } else el.style.display = "none";
 }
 
-/* MODE ÉCO */
-$("ecoBtn").addEventListener("click", () => {
-    vibrate();
-    document.body.classList.toggle("eco-mode");
-});
-
-/* ACCUEIL BOSS & BIBLIOTHEQUE (SÉCURISÉ XSS) */
-let library = JSON.parse(localStorage.getItem('junior_savvy_library') || '[]');
-
+/* ===== BIBLIOTHÈQUE / REPRISE (sans innerHTML) ===== */
+function saveLibrary() {
+    if (!safeSet('junior_savvy_library', JSON.stringify(library))) alert(L("Stockage plein : impossible de sauvegarder.", "Storage full: cannot save."));
+}
 function renderBossResume() {
-    const bossContainer = $("bossResume");
-    const bossList = $("bossList");
-    if (library.length > 0) {
-        bossContainer.classList.add("active");
-        bossList.innerHTML = "";
-        const recent = library.slice(0, 3);
-        recent.forEach((item) => {
-            const div = document.createElement("div");
-            div.className = "boss-item";
-            
-            const textDiv = document.createElement("div");
-            const titleDiv = document.createElement("div");
-            titleDiv.className = "boss-item-title";
-            titleDiv.textContent = item.title; // PROTECTION XSS
-            const dateDiv = document.createElement("div");
-            dateDiv.className = "boss-item-date";
-            dateDiv.textContent = item.date;
-            textDiv.appendChild(titleDiv);
-            textDiv.appendChild(dateDiv);
-            
-            const span = document.createElement("span");
-            span.style.color = "#22c55e";
-            span.textContent = t("resumeBtn");
-            
-            div.appendChild(textDiv);
-            div.appendChild(span);
-
-            div.onclick = () => {
-                vibrate();
-                textarea.value = item.text;
-                hasClearedWelcome = true;
-                prepareText(); setProgress(0); updateUI(); updateEstimatedTime();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            };
-            bossList.appendChild(div);
-        });
-    } else {
-        bossContainer.classList.remove("active");
-    }
-}
-renderBossResume();
-
-/* BOUTONS DE VITESSE */
-let currentSpeed = 1.0;
-document.querySelectorAll('.speed-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        vibrate();
-        currentSpeed = parseFloat(btn.getAttribute('data-speed'));
-        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        if (!isReading && preparedText) {
-            estDuration = estimateDuration(preparedText, currentSpeed);
-            setProgress(progress);
-        }
+    const c = $("bossResume"), l = $("bossList");
+    if (!library.length) { c.classList.remove("active"); return; }
+    c.classList.add("active"); l.innerHTML = "";
+    library.slice(0, 3).forEach(item => {
+        const d = document.createElement("div"); d.className = "boss-item";
+        const w = document.createElement("div");
+        const a = document.createElement("div"); a.className = "boss-item-title"; a.textContent = item.title;
+        const b = document.createElement("div"); b.className = "boss-item-date"; b.textContent = item.date;
+        w.append(a, b);
+        const s = document.createElement("span"); s.style.color = "#22c55e"; s.textContent = t("resumeBtn");
+        d.append(w, s);
+        d.onclick = () => { vibrate(); openText(item.text); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        l.appendChild(d);
     });
+}
+function renderLibrary() {
+    const list = $("libraryList"); list.innerHTML = "";
+    if (!library.length) {
+        const p = document.createElement("p"); p.style.cssText = "text-align:center;color:#8aa0bd";
+        p.textContent = L("Aucun cours sauvegardé.", "No courses saved yet."); list.appendChild(p); return;
+    }
+    library.forEach((item, i) => {
+        const d = document.createElement("div"); d.className = "lib-item";
+        const tx = document.createElement("div"); tx.className = "lib-item-text";
+        const ti = document.createElement("span"); ti.className = "lib-item-title"; ti.textContent = item.title;
+        const da = document.createElement("span"); da.className = "lib-item-date"; da.textContent = item.date;
+        tx.append(ti, da);
+        tx.onclick = () => { vibrate(); $("libraryModal").classList.remove("active"); openText(item.text); };
+        const ac = document.createElement("div"); ac.className = "lib-actions";
+        const mk = (emo, title, fn) => { const b = document.createElement("button"); b.className = "lib-btn"; b.title = title; b.setAttribute("aria-label", title); b.textContent = emo; b.onclick = fn; return b; };
+        ac.append(mk("📤", L("Partager", "Share"), () => shareCourse(i)), mk("🗑️", L("Supprimer", "Delete"), () => deleteCourse(i)));
+        d.append(tx, ac); list.appendChild(d);
+    });
+}
+function deleteCourse(i) {
+    vibrate();
+    if (confirm(L("Supprimer ce cours ?", "Delete this course?"))) { library.splice(i, 1); saveLibrary(); renderLibrary(); renderBossResume(); }
+}
+async function shareCourse(i) {
+    vibrate(); const item = library[i];
+    try {
+        if (navigator.share) await navigator.share({ title: item.title, text: item.text });
+        else { await navigator.clipboard.writeText(item.text); alert(L("Texte copié !", "Text copied!")); }
+    } catch (err) {}
+}
+$("saveBtn").addEventListener("click", () => {
+    vibrate();
+    const text = textarea.value.trim();
+    if (!text || isWelcome(text)) { alert(L("Le texte est vide !", "The text is empty!")); return; }
+    const title = prompt(L("Donne un nom à ce cours :", "Give a name to this course:"));
+    if (title && title.trim()) {
+        library.unshift({ title: title.trim(), text, date: new Date().toLocaleDateString(L('fr-FR', 'en-GB')) });
+        saveLibrary(); alert(L("Cours sauvegardé ! ✅", "Course saved! ✅")); renderBossResume();
+    }
 });
-document.querySelector('.speed-btn[data-speed="1"]').classList.add('active');
+$("libraryBtn").addEventListener("click", () => { vibrate(); renderLibrary(); $("libraryModal").classList.add("active"); });
+$("closeLibraryBtn").addEventListener("click", () => { vibrate(); $("libraryModal").classList.remove("active"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("libraryModal").classList.remove("active"); });
 
-/* INSTALLATION PWA */
-let deferredPrompt;
+/* ===== MODE ÉCO / FOCUS / PLEIN ÉCRAN / PARTAGE ===== */
+$("ecoBtn").addEventListener("click", () => { vibrate(); document.body.classList.toggle("eco-mode"); });
+$("focusBtn").addEventListener("click", () => {
+    vibrate();
+    const hidden = $("settingsPanel").classList.toggle("hidden");
+    $("eyeOpen").style.display = hidden ? "none" : "block";
+    $("eyeClosed").style.display = hidden ? "block" : "none";
+});
+$("expandBtn").addEventListener("click", () => {
+    vibrate();
+    const fs = document.body.classList.toggle("fullscreen-mode");
+    $("expandBtn").textContent = fs ? "✖" : "⛶";
+});
+$("shareAppBtn").addEventListener("click", async () => {
+    vibrate();
+    const data = { title: 'JUNIOR', text: 'Découvre JUNIOR !', url: 'https://juniorjsk.github.io/Junior-jsk.github.io/' };
+    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); alert(L("Lien copié !", "Link copied!")); } } catch (err) {}
+});
+
+/* ===== INSTALLATION PWA ===== */
 const installContainer = $('installContainer');
-const installBtn = $('installBtn');
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 if (!isStandalone) {
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installContainer.style.display = 'block';
-    });
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installContainer.style.display = 'block'; });
 }
-installBtn.addEventListener('click', async () => {
-    if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') installContainer.style.display = 'none';
-        deferredPrompt = null;
-    }
+$('installBtn').addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') installContainer.style.display = 'none';
+    deferredPrompt = null;
 });
 window.addEventListener('appinstalled', () => { installContainer.style.display = 'none'; });
 
-/* ÉTAT GLOBAL */
-let voices = [], chunks = [], chunkStarts = [], totalChars = 0;
-let chunkIndex = 0, chunkOffset = 0, lastBoundary = 0, session = 0;
-let isReading = false, isPaused = false, preparedText = "", estDuration = 0;
-let chunkStartTs = 0, rafId = 0, progress = 0, lastCurText = "", lastTotText = "";
-let wakeLock = null, highlightStart = -1, highlightEnd = -1;
-let timerInterval = null, timerStartTime = 0, timerPausedTime = 0, timerTargetDuration = 0, isPauseModalActive = false;
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-let recognition = null, isDictating = false, dictationBase = "", dictationFinal = "", silenceTimer = null;
-const bar = $("progressBar"), playBtn = $("playBtn"), dictateBtn = $("dictateBtn");
-const avatar = $("avatar"), highlightLayer = $("highlightLayer"), textarea = $("textInput");
+/* ===== WAKE LOCK ===== */
+async function requestWakeLock() {
+    try {
+        if ('wakeLock' in navigator && !wakeLock) {
+            wakeLock = await navigator.wakeLock.request('screen');
+            wakeLock.addEventListener('release', () => { wakeLock = null; });
+        }
+    } catch (err) { wakeLock = null; }
+}
+function releaseWakeLock() { if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; } }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && isReading && !isPaused) requestWakeLock(); });
 
-/* WAKE LOCK */
-async function requestWakeLock() { try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (err) {} }
-function releaseWakeLock() { if (wakeLock !== null) { wakeLock.release().then(() => { wakeLock = null; }); wakeLock = null; } }
-document.addEventListener('visibilitychange', async () => { if (wakeLock !== null && document.visibilityState === 'visible') await requestWakeLock(); });
-
-/* PARTAGE */
-$("shareAppBtn").addEventListener("click", async () => {
-    vibrate();
-    const shareData = { title: 'JUNIOR', text: 'Découvre JUNIOR !', url: 'https://juniorjsk.github.io/Junior-jsk.github.io/' };
-    try { if (navigator.share) await navigator.share(shareData); else { await navigator.clipboard.writeText(shareData.url); alert("Lien copié !"); } } catch (err) { console.log("Partage annulé"); }
-});
-
-/* PLEIN ÉCRAN */
-$("expandBtn").addEventListener("click", () => {
-    vibrate();
-    const isFullscreen = document.body.classList.toggle("fullscreen-mode");
-    $("expandBtn").textContent = isFullscreen ? "✖" : "⛶";
-});
-
-/* MINUTEUR */
+/* ===== MINUTEUR DE PAUSE ===== */
 function startPauseTimer(reset = false) {
     clearInterval(timerInterval);
     const pauseMin = parseInt($("pauseTimer").value);
     if (pauseMin > 0) {
         timerTargetDuration = pauseMin * 60 * 1000;
-        if (reset) { timerPausedTime = 0; timerStartTime = Date.now(); } else { timerStartTime = Date.now(); }
+        if (reset) timerPausedTime = 0;
+        timerStartTime = Date.now();
         timerInterval = setInterval(() => {
             if (!isReading || isPaused || isPauseModalActive) return;
-            const elapsed = timerPausedTime + (Date.now() - timerStartTime);
-            if (elapsed >= timerTargetDuration) triggerPauseModal();
+            if (timerPausedTime + (Date.now() - timerStartTime) >= timerTargetDuration) triggerPauseModal();
         }, 1000);
     }
 }
@@ -625,160 +524,94 @@ function triggerPauseModal() {
     pauseReading();
     isPauseModalActive = true;
     $("pauseModal").classList.add("active");
-    speechSynthesis.cancel();
-    const msg = language() === "fr" ? "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?" : "Dear colleague, it's break time! Do you want to take a break or continue?";
-    const utt = new SpeechSynthesisUtterance(msg);
-    utt.lang = language() === "fr" ? "fr-FR" : "en-US";
-    const voice = voices.find(v => v.voiceURI === $("voice").value);
-    if (voice) utt.voice = voice;
-    speechSynthesis.speak(utt);
+    if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(t("pauseSpeech"));
+        utt.lang = L("fr-FR", "en-US");
+        const voice = voices.find(v => v.voiceURI === $("voice").value);
+        if (voice) utt.voice = voice;
+        speechSynthesis.speak(utt);
+    }
 }
 $("btnContinue").addEventListener("click", () => {
-    vibrate();
-    isPauseModalActive = false;
-    $("pauseModal").classList.remove("active");
-    timerPausedTime = 0; timerStartTime = Date.now();
-    startPauseTimer(false); resumeReading();
+    vibrate(); isPauseModalActive = false; $("pauseModal").classList.remove("active");
+    timerPausedTime = 0; startPauseTimer(false); resumeReading();
 });
 $("btnRest").addEventListener("click", () => {
-    vibrate();
-    isPauseModalActive = false;
-    $("pauseModal").classList.remove("active");
-    if (timerInterval) { timerPausedTime += (Date.now() - timerStartTime); clearInterval(timerInterval); timerInterval = null; }
-    $("status").textContent = "● En pause...";
+    vibrate(); isPauseModalActive = false; $("pauseModal").classList.remove("active");
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    $("status").textContent = L("● En pause...", "● On break...");
 });
 
-/* SAUVEGARDE */
+/* ===== AUTOSAVE / POSITION ===== */
 function autoSave() {
-    if (textarea.value !== welcomeTextFR && textarea.value !== welcomeTextEN) {
-        localStorage.setItem('junior_savvy_autosave', textarea.value);
-    }
+    if (!isWelcome(textarea.value)) safeSet('junior_savvy_autosave', textarea.value);
     updateEstimatedTime();
 }
 function loadAutoSave() {
-    const saved = localStorage.getItem('junior_savvy_autosave');
+    const saved = safeGet('junior_savvy_autosave');
     if (saved && saved.trim().length > 0) { textarea.value = saved; hasClearedWelcome = true; }
     updateEstimatedTime();
 }
 function saveReadingPosition() {
-    if (preparedText) localStorage.setItem('junior_savvy_lastpos', JSON.stringify({ text: preparedText, chunkIndex, chunkOffset, progress }));
+    if (preparedText) safeSet('junior_savvy_lastpos', JSON.stringify({ text: preparedText, chunkIndex, chunkOffset, progress }));
 }
 function restoreReadingPosition() {
-    const saved = localStorage.getItem('junior_savvy_lastpos');
-    if (saved) {
+    try {
+        const saved = safeGet('junior_savvy_lastpos');
+        if (!saved) return;
         const pos = JSON.parse(saved);
         if (pos.text === textarea.value.trim() && prepareText()) {
-            chunkIndex = pos.chunkIndex; chunkOffset = pos.chunkOffset;
+            chunkIndex = Math.min(pos.chunkIndex || 0, chunks.length - 1); chunkOffset = pos.chunkOffset || 0;
             setProgress(pos.progress);
-            $("status").textContent = "● Prêt (Reprise auto)";
+            $("status").textContent = L("● Prêt (Reprise auto)", "● Ready (Auto resume)");
         }
-    }
+    } catch (e) {}
 }
 setInterval(() => { if (isReading && !isPaused) saveReadingPosition(); }, 3000);
 
-$("saveBtn").addEventListener("click", () => {
-    vibrate();
-    const text = textarea.value.trim();
-    if (!text) { alert(language() === "fr" ? "Le texte est vide !" : "The text is empty!"); return; }
-    const title = prompt(language() === "fr" ? "Donne un nom à ce cours :" : "Give a name to this course:");
-    if (title) {
-        library.unshift({ title, text, date: new Date().toLocaleDateString() });
-        localStorage.setItem('junior_savvy_library', JSON.stringify(library));
-        alert(language() === "fr" ? "Cours sauvegardé ! ✅" : "Course saved! ✅");
-        renderBossResume();
-    }
-});
-$("libraryBtn").addEventListener("click", () => {
-    vibrate();
-    const list = $("libraryList");
-    list.innerHTML = "";
-    if (library.length === 0) list.innerHTML = `<p style='text-align:center; color:#8aa0bd;'>${language() === "fr" ? "Aucun cours sauvegardé." : "No courses saved yet."}</p>`;
-    else library.forEach((item, index) => {
-        const div = document.createElement("div");
-        div.className = "lib-item";
-        
-        const textDiv = document.createElement("div");
-        textDiv.className = "lib-item-text";
-        textDiv.onclick = () => loadCourse(index);
-        const titleSpan = document.createElement("span");
-        titleSpan.className = "lib-item-title";
-        titleSpan.textContent = item.title; // PROTECTION XSS
-        const dateSpan = document.createElement("span");
-        dateSpan.className = "lib-item-date";
-        dateSpan.textContent = item.date;
-        textDiv.appendChild(titleSpan);
-        textDiv.appendChild(dateSpan);
-        
-        const actionsDiv = document.createElement("div");
-        actionsDiv.className = "lib-actions";
-        const shareBtn = document.createElement("button");
-        shareBtn.className = "lib-btn";
-        shareBtn.innerHTML = "📤";
-        shareBtn.onclick = () => shareCourse(index);
-        const deleteBtn = document.createElement("button");
-        deleteBtn.className = "lib-btn";
-        deleteBtn.innerHTML = "🗑️";
-        deleteBtn.onclick = () => deleteCourse(index);
-        actionsDiv.appendChild(shareBtn);
-        actionsDiv.appendChild(deleteBtn);
+/* ===== CHANGEMENT DE TEXTE (centralisé) ===== */
+function stopPlayback() {
+    session++;
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    stopProgressLoop();
+    clearInterval(timerInterval); timerInterval = null; timerPausedTime = 0;
+    isReading = false; isPaused = false; chunkIndex = 0; chunkOffset = 0; lastBoundary = 0;
+    clearHighlight(); releaseWakeLock();
+}
+function afterTextChange() {
+    stopPlayback();
+    preparedText = ""; chunks = []; chunkStarts = []; totalChars = 0; estDuration = 0;
+    setProgress(0); updateUI(); autoSave();
+}
+function openText(txt) {
+    textarea.value = txt; hasClearedWelcome = true;
+    afterTextChange(); prepareText(); setProgress(0);
+}
 
-        div.appendChild(textDiv);
-        div.appendChild(actionsDiv);
-        list.appendChild(div);
-    });
-    $("libraryModal").classList.add("active");
-});
-$("closeLibraryBtn").addEventListener("click", () => { vibrate(); $("libraryModal").classList.remove("active"); });
-window.loadCourse = (index) => {
-    vibrate();
-    textarea.value = library[index].text; hasClearedWelcome = true;
-    $("libraryModal").classList.remove("active");
-    prepareText(); setProgress(0); updateUI(); autoSave();
-};
-window.deleteCourse = (index) => {
-    vibrate();
-    if (confirm(language() === "fr" ? "Supprimer ce cours ?" : "Delete this course?")) {
-        library.splice(index, 1);
-        localStorage.setItem('junior_savvy_library', JSON.stringify(library));
-        $("libraryBtn").click(); renderBossResume();
-    }
-};
-window.shareCourse = async (index) => {
-    vibrate();
-    const item = library[index];
-    try { if (navigator.share) await navigator.share({ title: item.title, text: item.text }); else { await navigator.clipboard.writeText(item.text); alert(language() === "fr" ? "Texte copié !" : "Text copied!"); } } catch (err) {}
-};
-
-/* IMPORT */
+/* ===== IMPORT ===== */
 $("importBtn").addEventListener("click", () => { vibrate(); $("fileInput").click(); });
-$("fileInput").addEventListener("change", (e) => {
+$("fileInput").addEventListener("change", e => {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (event) => {
-        textarea.value = event.target.result; hasClearedWelcome = true;
-        prepareText(); setProgress(0); updateUI(); autoSave();
-        $("status").textContent = language() === "fr" ? "● Fichier importé !" : "● File imported!";
+    reader.onload = ev => {
+        openText(String(ev.target.result).slice(0, 20000));
+        $("status").textContent = L("● Fichier importé !", "● File imported!");
     };
     reader.readAsText(file); e.target.value = "";
 });
 
-/* FOCUS */
-$("focusBtn").addEventListener("click", () => {
-    vibrate();
-    const panel = $("settingsPanel");
-    const isHidden = panel.classList.toggle("hidden");
-    $("eyeOpen").style.display = isHidden ? "none" : "block";
-    $("eyeClosed").style.display = isHidden ? "block" : "none";
-});
-
-/* DICTÉE */
+/* ===== DICTÉE ===== */
 if (SpeechRecognition) {
     recognition = new SpeechRecognition();
-    recognition.continuous = false;
-    recognition.interimResults = true;
-    recognition.onstart = () => { isDictating = true; dictateBtn.classList.add("recording"); $("status").textContent = language() === "fr" ? "● Micro actif..." : "● Mic active..."; dictationBase = textarea.value; dictationFinal = ""; resetSilenceTimer(); };
-    recognition.onresult = (event) => {
+    recognition.continuous = false; recognition.interimResults = true;
+    recognition.onstart = () => {
+        isDictating = true; dictateBtn.classList.add("recording");
+        $("status").textContent = L("● Micro actif...", "● Mic active...");
+        dictationBase = textarea.value; dictationFinal = ""; resetSilenceTimer();
+    };
+    recognition.onresult = event => {
         resetSilenceTimer();
         let interim = '';
         for (let i = event.resultIndex; i < event.results.length; ++i) {
@@ -791,59 +624,73 @@ if (SpeechRecognition) {
         if (!isReading) { preparedText = ""; setProgress(0); }
         autoSave();
     };
-    recognition.onerror = (event) => { if (event.error === 'no-speech') return; if (event.error === 'not-allowed') alert(language() === "fr" ? "Veuillez autoriser le microphone." : "Please allow microphone access."); stopDictation(); };
-    recognition.onend = () => { if (isDictating) { try { recognition.start(); } catch (e) { setTimeout(() => { if (isDictating) recognition.start(); }, 100); } } else { stopDictation(); } };
+    recognition.onerror = event => {
+        if (event.error === 'no-speech') return;
+        if (event.error === 'not-allowed') alert(L("Veuillez autoriser le microphone.", "Please allow microphone access."));
+        stopDictation();
+    };
+    recognition.onend = () => {
+        if (isDictating) { try { recognition.start(); } catch (e) { setTimeout(() => { if (isDictating) { try { recognition.start(); } catch (e2) { stopDictation(); } } }, 100); } }
+        else stopDictation();
+    };
 }
 function resetSilenceTimer() {
     clearTimeout(silenceTimer);
-    if (isDictating) silenceTimer = setTimeout(() => { if (isDictating) { isDictating = false; recognition.stop(); $("status").textContent = language() === "fr" ? "● Micro arrêté (silence)" : "● Mic stopped (silence)"; dictateBtn.classList.remove("recording"); } }, 10000);
+    if (isDictating) silenceTimer = setTimeout(() => {
+        if (isDictating) {
+            isDictating = false; recognition.stop();
+            $("status").textContent = L("● Micro arrêté (silence)", "● Mic stopped (silence)");
+            dictateBtn.classList.remove("recording");
+        }
+    }, 10000);
 }
 function toggleDictation() {
-    if (!navigator.onLine) { alert(language() === "fr" ? "La dictée nécessite internet." : "Dictation requires internet."); return; }
-    if (!recognition) { alert(language() === "fr" ? "Utilisez Chrome." : "Please use Chrome."); return; }
-    if (isDictating) { isDictating = false; recognition.stop(); }
-    else { if (isReading) pauseReading(); recognition.lang = language() === "fr" ? "fr-FR" : "en-US"; dictationBase = textarea.value; dictationFinal = ""; isDictating = true; try { recognition.start(); } catch (e) { setTimeout(() => recognition.start(), 100); } }
+    if (isDictating) { isDictating = false; recognition.stop(); return; }
+    if (!navigator.onLine) { alert(L("La dictée nécessite internet.", "Dictation requires internet.")); return; }
+    if (!recognition) { alert(L("Utilisez Chrome.", "Please use Chrome.")); return; }
+    if (isReading && !isPaused) pauseReading();
+    recognition.lang = L("fr-FR", "en-US"); dictationBase = textarea.value; dictationFinal = ""; isDictating = true;
+    try { recognition.start(); } catch (e) { setTimeout(() => { try { recognition.start(); } catch (e2) { stopDictation(); } }, 100); }
 }
 function stopDictation() { isDictating = false; dictateBtn.classList.remove("recording"); clearTimeout(silenceTimer); updateUI(); }
 
-/* TRADUCTION */
+/* ===== TRADUCTION ===== */
 $("translateBtn").addEventListener("click", async () => {
     vibrate();
-    if (!navigator.onLine) { alert(language() === "fr" ? "La traduction nécessite internet." : "Translation requires internet."); return; }
+    if (!navigator.onLine) { alert(L("La traduction nécessite internet.", "Translation requires internet.")); return; }
     if (isDictating) toggleDictation();
-    const start = textarea.selectionStart, end = textarea.selectionEnd;
-    const hasSelection = start !== end;
-    let textToTranslate = hasSelection ? textarea.value.substring(start, end) : textarea.value.trim();
-    if (!textToTranslate) { alert(language() === "fr" ? "Veuillez écrire du texte." : "Please write some text."); return; }
-    const toEnglish = confirm(language() === "fr" ? "Traduire vers l'Anglais ?\n(Annuler = vers le Français)" : "Translate to French?\n(Cancel = to English)");
+    const start = textarea.selectionStart, end = textarea.selectionEnd, hasSel = start !== end;
+    const src = hasSel ? textarea.value.substring(start, end) : textarea.value.trim();
+    if (!src || isWelcome(src)) { alert(L("Veuillez écrire du texte.", "Please write some text.")); return; }
+    const toEnglish = confirm(L("Traduire vers l'Anglais ?\n(Annuler = vers le Français)", "Translate to French?\n(Cancel = to English)"));
     const targetLang = language() === "fr" ? (toEnglish ? "en" : "fr") : (toEnglish ? "fr" : "en");
-    $("status").textContent = language() === "fr" ? "● Traduction..." : "● Translating...";
+    $("status").textContent = L("● Traduction...", "● Translating...");
     $("translateBtn").style.opacity = "0.5"; $("translateBtn").disabled = true;
     try {
-        const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(textToTranslate)}`);
+        const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(src)}`);
         const data = await res.json();
-        const translatedText = data[0].map(item => item[0]).join('');
-        if (hasSelection) textarea.value = textarea.value.substring(0, start) + translatedText + textarea.value.substring(end);
-        else { textarea.value = translatedText; hasClearedWelcome = true; }
-        prepareText(); setProgress(0); updateUI(); autoSave();
-    } catch (err) { alert(language() === "fr" ? "Erreur de connexion." : "Connection error."); updateUI(); }
+        const out = data[0].map(item => item[0]).join('');
+        textarea.value = hasSel ? textarea.value.substring(0, start) + out + textarea.value.substring(end) : out;
+        hasClearedWelcome = true; afterTextChange();
+    } catch (err) { alert(L("Erreur de connexion.", "Connection error.")); updateUI(); }
     finally { $("translateBtn").style.opacity = "1"; $("translateBtn").disabled = false; }
 });
 
-/* LECTURE FONCTIONS */
+/* ===== LECTURE VOCALE ===== */
 function loadVoices() {
     if (!("speechSynthesis" in window)) return;
     const previous = $("voice").value;
     voices = speechSynthesis.getVoices();
     const filtered = voices.filter(v => v.lang.toLowerCase().startsWith(language()));
     $("voice").innerHTML = "";
-    filtered.forEach(v => { const opt = document.createElement("option"); opt.value = v.voiceURI; opt.textContent = v.name + " (" + v.lang + ")"; $("voice").appendChild(opt); });
-    if (filtered.length === 0) { const opt = document.createElement("option"); opt.value = ""; opt.textContent = t("noVoice"); $("voice").appendChild(opt); }
+    filtered.forEach(v => { const o = document.createElement("option"); o.value = v.voiceURI; o.textContent = v.name + " (" + v.lang + ")"; $("voice").appendChild(o); });
+    if (!filtered.length) { const o = document.createElement("option"); o.value = ""; o.textContent = t("noVoice"); $("voice").appendChild(o); }
     else if (previous && filtered.some(v => v.voiceURI === previous)) $("voice").value = previous;
 }
+/* Découpe sur . ! ? … uniquement quand ils sont suivis d'un espace (garde "3.5", ne coupe plus sur : ou ;) */
 function splitIntoChunks(text) {
     const clean = text.replace(/\s+/g, " ").trim();
-    const sentences = clean.match(/[^.!?…;:]+[.!?…;:]*\s*/g) || [clean];
+    const sentences = clean.match(/.+?(?:[.!?…]+(?=\s|$)|$)\s*/g) || [clean];
     const out = []; let buf = "";
     for (const s of sentences) { if (buf && (buf.length + s.length) > 140) { out.push(buf); buf = s; } else buf += s; }
     if (buf.trim()) out.push(buf);
@@ -876,12 +723,10 @@ function renderHighlight(absPos) {
     const { start, end } = getWordBoundsAt(text, absPos);
     if (start === highlightStart && end === highlightEnd) return;
     highlightStart = start; highlightEnd = end;
-    if (start >= end) { highlightLayer.textContent = ""; return; }
     highlightLayer.textContent = "";
-    const before = document.createTextNode(text.slice(0, start));
+    if (start >= end) return;
     const mark = document.createElement("mark"); mark.textContent = text.slice(start, end);
-    const after = document.createTextNode(text.slice(end));
-    highlightLayer.append(before, mark, after);
+    highlightLayer.append(document.createTextNode(text.slice(0, start)), mark, document.createTextNode(text.slice(end)));
     syncScroll();
 }
 function clearHighlight() { if (highlightStart === -1 && highlightEnd === -1) return; highlightStart = -1; highlightEnd = -1; highlightLayer.textContent = ""; }
@@ -895,10 +740,9 @@ function setProgress(p) {
     $("progressFill").style.width = pct.toFixed(2) + "%";
     $("progressKnob").style.left = pct.toFixed(2) + "%";
     bar.setAttribute("aria-valuenow", Math.round(pct));
-    const curTxt = formatTime(progress * estDuration);
-    const totTxt = formatTime(estDuration);
-    if (curTxt !== lastCurText) { $("timeCurrent").textContent = curTxt; lastCurText = curTxt; }
-    if (totTxt !== lastTotText) { $("timeTotal").textContent = totTxt; lastTotText = totTxt; }
+    const cur = formatTime(progress * estDuration), tot = formatTime(estDuration);
+    if (cur !== lastCurText) { $("timeCurrent").textContent = cur; lastCurText = cur; }
+    if (tot !== lastTotText) { $("timeTotal").textContent = tot; lastTotText = tot; }
 }
 function updateUI() {
     const playing = isReading && !isPaused;
@@ -917,7 +761,11 @@ function interpolatedChar() {
 }
 function startProgressLoop() {
     stopProgressLoop();
-    const tick = () => { if (!isReading || isPaused) { rafId = 0; return; } setProgress(interpolatedChar() / totalChars); renderHighlight(interpolatedChar()); rafId = requestAnimationFrame(tick); };
+    const tick = () => {
+        if (!isReading || isPaused) { rafId = 0; return; }
+        const c = interpolatedChar(); setProgress(c / totalChars); renderHighlight(c);
+        rafId = requestAnimationFrame(tick);
+    };
     rafId = requestAnimationFrame(tick);
 }
 function stopProgressLoop() { if (rafId) cancelAnimationFrame(rafId); rafId = 0; }
@@ -928,18 +776,15 @@ function speakChunk(i, token) {
     chunkIndex = i;
     const piece = chunks[i].slice(chunkOffset).trim();
     if (!piece) { chunkOffset = 0; speakChunk(i + 1, token); return; }
-    lastBoundary = chunkOffset;
-    chunkStartTs = performance.now();
+    lastBoundary = chunkOffset; chunkStartTs = performance.now();
     renderHighlight(chunkStarts[i] + chunkOffset);
-    const utterance = new SpeechSynthesisUtterance(piece);
+    const u = new SpeechSynthesisUtterance(piece);
     const voice = voices.find(v => v.voiceURI === $("voice").value);
-    if (voice) utterance.voice = voice;
-    utterance.lang = language() === "fr" ? "fr-FR" : "en-US";
-    utterance.rate = currentSpeed;
-    utterance.pitch = Number($("pitch").value);
+    if (voice) u.voice = voice;
+    u.lang = L("fr-FR", "en-US"); u.rate = currentSpeed; u.pitch = Number($("pitch").value);
     const chunkLen = chunks[i].length;
-    utterance.onstart = () => { if (token !== session) return; chunkStartTs = performance.now(); startProgressLoop(); };
-    utterance.onboundary = (e) => {
+    u.onstart = () => { if (token !== session) return; chunkStartTs = performance.now(); startProgressLoop(); };
+    u.onboundary = e => {
         if (token !== session) return;
         const pos = Math.min(chunkOffset + (e.charIndex || 0), chunkLen);
         if (pos <= lastBoundary) return;
@@ -949,24 +794,22 @@ function speakChunk(i, token) {
         const estPerChar = estDuration / totalChars;
         if (estPerChar > 0) chunkStartTs = performance.now() - (pos - chunkOffset) * estPerChar * 1000;
     };
-    utterance.onend = () => { if (token !== session) return; setProgress((chunkStarts[i] + chunkLen) / totalChars); chunkOffset = 0; lastBoundary = 0; speakChunk(i + 1, token); };
-    utterance.onerror = (e) => { if (token !== session) return; if (e.error === "interrupted" || e.error === "canceled") return; chunkOffset = 0; speakChunk(i + 1, token); };
-    speechSynthesis.speak(utterance);
+    u.onend = () => { if (token !== session) return; setProgress((chunkStarts[i] + chunkLen) / totalChars); chunkOffset = 0; lastBoundary = 0; speakChunk(i + 1, token); };
+    u.onerror = e => { if (token !== session) return; if (e.error === "interrupted" || e.error === "canceled") return; chunkOffset = 0; speakChunk(i + 1, token); };
+    speechSynthesis.speak(u);
 }
-
 function startReading() {
-    if (!("speechSynthesis" in window)) { alert(language() === "fr" ? "Non supporté." : "Not supported."); return; }
-    if (!prepareText()) { alert(language() === "fr" ? "Entrez du texte." : "Enter text."); return; }
+    if (!("speechSynthesis" in window)) { alert(L("Non supporté.", "Not supported.")); return; }
+    if (!prepareText()) { alert(L("Entrez du texte.", "Enter text.")); return; }
     if (chunkIndex >= chunks.length) { chunkIndex = 0; chunkOffset = 0; }
     if (isDictating) toggleDictation();
-    session++;
-    stopProgressLoop();
+    session++; stopProgressLoop();
     isReading = true; isPaused = false; chunkOffset = 0; lastBoundary = 0;
     estDuration = estimateDuration(preparedText, currentSpeed);
     const abs = chunkStarts[chunkIndex];
     setProgress(abs / totalChars); renderHighlight(abs); updateUI(); requestWakeLock();
     startPauseTimer(true);
-    const token = session; const index = chunkIndex;
+    const token = session, index = chunkIndex;
     if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(() => speakChunk(index, token), 80); }
     else speakChunk(index, token);
 }
@@ -989,7 +832,7 @@ function finishReading() {
     isReading = false; isPaused = false; chunkIndex = 0; chunkOffset = 0; lastBoundary = 0;
     clearInterval(timerInterval); timerInterval = null; timerPausedTime = 0;
     clearHighlight(); setProgress(0); updateUI(); releaseWakeLock();
-    localStorage.removeItem('junior_savvy_lastpos');
+    safeDel('junior_savvy_lastpos');
 }
 function togglePlay() {
     vibrate();
@@ -1014,15 +857,16 @@ function seekToChunk(i, resume) {
     setProgress(abs / totalChars); renderHighlight(abs);
     if (resume) {
         isReading = true; isPaused = false; updateUI();
-        const token = session; const index = i;
+        const token = session, index = i;
         setTimeout(() => speakChunk(index, token), 60); requestWakeLock();
         if (parseInt($("pauseTimer").value) > 0 && !timerInterval) startPauseTimer(false);
     } else updateUI();
 }
-function fractionFromEvent(e) { const r = bar.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
 
+/* Barre de progression : souris/tactile + clavier */
+function fractionFromEvent(e) { const r = bar.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
 let dragging = false, resumeAfterDrag = false;
-bar.addEventListener("pointerdown", (e) => {
+bar.addEventListener("pointerdown", e => {
     if (!prepareText()) return;
     dragging = true; resumeAfterDrag = isReading && !isPaused;
     bar.classList.add("dragging");
@@ -1030,8 +874,8 @@ bar.addEventListener("pointerdown", (e) => {
     try { bar.setPointerCapture(e.pointerId); } catch (_) {}
     setProgress(fractionFromEvent(e));
 });
-bar.addEventListener("pointermove", (e) => { if (dragging) setProgress(fractionFromEvent(e)); });
-bar.addEventListener("pointerup", (e) => {
+bar.addEventListener("pointermove", e => { if (dragging) setProgress(fractionFromEvent(e)); });
+bar.addEventListener("pointerup", e => {
     if (!dragging) return;
     dragging = false; bar.classList.remove("dragging");
     const f = fractionFromEvent(e);
@@ -1039,24 +883,37 @@ bar.addEventListener("pointerup", (e) => {
     seekToChunk(chunkForFraction(f), resumeAfterDrag);
 });
 bar.addEventListener("pointercancel", () => { dragging = false; bar.classList.remove("dragging"); });
+bar.addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    if (!prepareText()) return;
+    e.preventDefault();
+    seekToChunk(chunkIndex + (e.key === "ArrowRight" ? 1 : -1), isReading && !isPaused);
+});
 
+/* Vitesse : s'applique tout de suite pendant la lecture */
+document.querySelectorAll('.speed-btn').forEach(btn => btn.addEventListener('click', () => {
+    vibrate();
+    currentSpeed = parseFloat(btn.dataset.speed);
+    document.querySelectorAll('.speed-btn').forEach(b => b.classList.toggle('active', b === btn));
+    if (preparedText) { estDuration = estimateDuration(preparedText, currentSpeed); setProgress(progress); }
+    updateEstimatedTime();
+    if (isReading && !isPaused) { pauseReading(); setTimeout(() => { if (isReading && isPaused && !isPauseModalActive) resumeReading(); }, 80); }
+}));
+
+/* ===== EFFACER (avec confirmation) ===== */
 function clearText() {
     vibrate();
-    // CONFIRMATION AVANT EFFACEMENT
-    if (!confirm(language() === "fr" ? "Es-tu sûr de vouloir tout effacer ?" : "Are you sure you want to clear everything?")) return;
-    
-    session++;
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
-    stopProgressLoop();
-    clearInterval(timerInterval); timerInterval = null; timerPausedTime = 0;
-    if (isDictating) toggleDictation();
-    isReading = false; isPaused = false;
-    chunks = []; chunkStarts = []; totalChars = 0; chunkIndex = 0; chunkOffset = 0; lastBoundary = 0;
-    preparedText = ""; estDuration = 0;
-    textarea.value = ""; localStorage.removeItem('junior_savvy_autosave'); localStorage.removeItem('junior_savvy_lastpos');
-    clearHighlight(); setProgress(0); updateUI(); releaseWakeLock(); updateEstimatedTime();
+    const v = textarea.value.trim();
+    if (v && !isWelcome(v) && !confirm(L("Effacer tout le texte ?", "Clear all the text?"))) return;
+    if (isDictating) { isDictating = false; recognition.stop(); }
+    stopPlayback();
+    chunks = []; chunkStarts = []; totalChars = 0; preparedText = ""; estDuration = 0;
+    textarea.value = "";
+    safeDel('junior_savvy_autosave'); safeDel('junior_savvy_lastpos');
+    setProgress(0); updateUI(); updateEstimatedTime();
 }
 
+/* ===== LANGUE ===== */
 function updateLanguage() {
     document.documentElement.lang = language();
     $("subtitle").textContent = t("subtitle");
@@ -1065,10 +922,11 @@ function updateLanguage() {
     $("timerLabel").textContent = t("timerLabel");
     $("pitchLabel").textContent = t("pitchLabel");
     $("textLabel").textContent = t("textLabel");
-    $("saveBtn").innerHTML = `💾 ${t("save")}`;
-    $("importBtn").innerHTML = `📥 ${t("import")}`;
-    $("libraryBtn").innerHTML = `📂 ${t("courses")}`;
-    $("shareAppBtn").innerHTML = `📤 ${t("share")}`;
+    textarea.placeholder = t("placeholder");
+    $("saveBtn").textContent = `💾 ${t("save")}`;
+    $("importBtn").textContent = `📥 ${t("import")}`;
+    $("libraryBtn").textContent = `📂 ${t("courses")}`;
+    $("shareAppBtn").textContent = `📤 ${t("share")}`;
     $("closeLibraryBtn").textContent = t("close");
     $("pauseModalTitle").textContent = t("pauseTitle");
     $("pauseModalDesc").textContent = t("pauseDesc");
@@ -1077,28 +935,22 @@ function updateLanguage() {
     $("bossTitle").textContent = t("bossTitle");
     $("libraryTitle").textContent = t("libTitle");
     $("installBtn").textContent = t("instBtn");
-    
-    if (recognition) recognition.lang = language() === "fr" ? "fr-FR" : "en-US";
+    if (recognition) recognition.lang = L("fr-FR", "en-US");
     loadVoices(); updateUI(); updateEstimatedTime(); renderBossResume();
-    
-    currentMsgIndex = 0;
-    updateMotivationMessage();
+    currentMsgIndex = 0; updateMotivationMessage();
 }
 
+/* ===== ÉVÉNEMENTS ===== */
 playBtn.addEventListener("click", togglePlay);
 dictateBtn.addEventListener("click", () => { vibrate(); toggleDictation(); });
 $("clearBtn").addEventListener("click", clearText);
 $("language").addEventListener("change", updateLanguage);
-
-let hasClearedWelcome = false;
+$("pitch").addEventListener("input", () => { $("pitchValue").textContent = Number($("pitch").value).toFixed(1); });
 textarea.addEventListener("focus", () => {
-    if (!hasClearedWelcome && (textarea.value === welcomeTextFR || textarea.value === welcomeTextEN)) {
-        textarea.value = ""; hasClearedWelcome = true; preparedText = ""; setProgress(0);
+    if (!hasClearedWelcome && isWelcome(textarea.value)) {
+        textarea.value = ""; hasClearedWelcome = true; preparedText = ""; setProgress(0); updateEstimatedTime();
     }
 });
-
-$("pitch").addEventListener("input", () => { $("pitchValue").textContent = Number($("pitch").value).toFixed(1); });
-
 textarea.addEventListener("input", () => {
     if (isReading) return;
     preparedText = ""; chunks = []; chunkStarts = []; totalChars = 0;
@@ -1106,25 +958,39 @@ textarea.addEventListener("input", () => {
     clearHighlight(); setProgress(0); updateUI(); autoSave();
 });
 
-/* SUIVI DES NOUVEAUX UTILISATEURS (RETIRÉ IPAPI POUR CONFIDENTIALITÉ, GOATCOUNTER GÈRE LE PAYS TOUT SEUL) */
-function trackNewUser() {
-    let userId = localStorage.getItem('assistant_junior_id');
-    if (userId) return;
-
-    userId = 'user-' + Math.random().toString(36).slice(2, 9);
-    localStorage.setItem('assistant_junior_id', userId);
-
-    if (window.goatcounter && window.goatcounter.count) {
-        window.goatcounter.count({
-            path: 'nouvel-utilisateur',
-            title: 'Nouvel appareil',
-            event: true
-        });
-    }
+/* ===== SUIVI DES NOUVEAUX UTILISATEURS (Optimisé & Privé) ===== */
+function waitForGoatCounter(timeoutMs = 8000) {
+    return new Promise(resolve => {
+        const start = Date.now();
+        const check = () => {
+            if (window.goatcounter && typeof window.goatcounter.count === 'function') return resolve(true);
+            if (Date.now() - start > timeoutMs) return resolve(false);
+            setTimeout(check, 250);
+        };
+        check();
+    });
+}
+async function trackNewUser() {
+    if (safeGet('assistant_junior_id')) return;
+    
+    // On attend que GoatCounter soit prêt AVANT de faire quoi que ce soit.
+    const ready = await waitForGoatCounter();
+    if (!ready) return; // S'il est bloqué : on n'enregistre rien : nouvel essai à la prochaine visite.
+    
+    // On n'utilise plus ipapi.co. GoatCounter associe le pays automatiquement en arrière-plan !
+    window.goatcounter.count({
+        path: 'nouvel-utilisateur',
+        title: 'Nouvel appareil',
+        event: true
+    });
+    
+    // L'identifiant n'est enregistré qu'APRÈS l'envoi de l'événement
+    safeSet('assistant_junior_id', 'user-' + Math.random().toString(36).slice(2, 9));
 }
 window.addEventListener('load', trackNewUser);
 
-/* INITIALISATION FINALE (UN SEUL ENREGISTREMENT DU SERVICE WORKER) */
+/* ===== INITIALISATION ===== */
+textarea.value = L(WELCOME_FR, WELCOME_EN);
 if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
 updateLanguage(); setProgress(0); loadAutoSave(); restoreReadingPosition(); updateEstimatedTime();
 </script>
@@ -1132,4 +998,4 @@ updateLanguage(); setProgress(0); loadAutoSave(); restoreReadingPosition(); upda
 <script data-goatcounter="https://juniorjsk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 </body>
-</html>
+    </html>
