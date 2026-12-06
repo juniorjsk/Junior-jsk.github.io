@@ -198,8 +198,11 @@ body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:
             <button class="tool-btn" id="saveBtn" title="Sauvegarder ce cours">💾 Sauver</button>
             <button class="tool-btn" id="importBtn" title="Importer un fichier .txt">📥 Importer</button>
             <button class="tool-btn" id="libraryBtn" title="Voir mes cours">📂 Cours</button>
-            <button class="tool-btn" id="shareAppBtn" title="Partager l'application">📤 Partager</button>
+            <!-- BOUTON AGRANDIR DÉPLACÉ ICI -->
             <button class="tool-btn" id="expandBtn" title="Agrandir la zone de texte" aria-label="Plein écran">⛶</button>
+            <!-- -->
+            <button class="tool-btn" id="shareAppBtn" title="Partager l'application">📤 Partager</button>
+            <button class="tool-btn" id="schoolBtn" title="Ouvrir le site d'épreuves">🏫 École</button>
         </div>
     </div>
     <input type="file" id="fileInput" accept=".txt" style="display:none">
@@ -227,9 +230,8 @@ body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:
             </div>
         </div>
         <div class="speed-controls">
-            <button class="speed-btn" data-speed="0.75">x0.75</button>
+            <button class="speed-btn" data-speed="0.5">x0.5</button>
             <button class="speed-btn active" data-speed="1">x1</button>
-            <button class="speed-btn" data-speed="1.25">x1.25</button>
             <button class="speed-btn" data-speed="1.5">x1.5</button>
             <button class="speed-btn" data-speed="2">x2</button>
         </div>
@@ -278,8 +280,8 @@ const WELCOME_EN = "Hey colleague! 👋 I'm JUNIOR, your ASSISTANT. Make yoursel
 const isWelcome = v => { v = (v || "").trim(); return v === WELCOME_FR || v === WELCOME_EN || v.includes("Bienvenue sur JUNIOR") || v.includes("Welcome to JUNIOR"); };
 
 const translations = {
-    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", save: "Sauver", import: "Importer", courses: "Cours", share: "Partager", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours sauvegardés", instBtn: "📲 Installer l'application", placeholder: "Tape ton texte..." },
-    en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", pitchLabel: "Pitch : ", textLabel: "Type or paste text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", save: "Save", import: "Import", courses: "Courses", share: "Share", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My saved courses", instBtn: "📲 Install App", placeholder: "Type your text..." }
+    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", save: "Sauver", import: "Importer", courses: "Cours", share: "Partager", school: "École", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours sauvegardés", instBtn: "📲 Installer l'application", placeholder: "Tape ton texte..." },
+    en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", pitchLabel: "Pitch : ", textLabel: "Type or paste text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", save: "Save", import: "Import", courses: "Courses", share: "Share", school: "School", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My saved courses", instBtn: "📲 Install App", placeholder: "Type your text..." }
 };
 const language = () => $("language").value;
 const t = key => translations[language()][key];
@@ -343,10 +345,9 @@ function updateMotivationMessage() {
     currentMsgIndex++;
 }
 updateMotivationMessage();
-/* Économie de batterie : on n'anime pas quand l'app est cachée ou en mode éco */
 setInterval(() => { if (document.hidden || document.body.classList.contains("eco-mode")) return; updateMotivationMessage(); }, 6000);
 
-/* ===== SERVICE WORKER (une seule inscription) ===== */
+/* ===== SERVICE WORKER ===== */
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then(reg => {
@@ -369,9 +370,9 @@ $('updateAppBtn').addEventListener('click', () => {
     if (newWorker) newWorker.postMessage({ action: 'skipWaiting' }); else window.location.reload();
 });
 
-/* ===== SÉRIE (STREAK) : comparaison de jours calendaires ===== */
+/* ===== SÉRIE (STREAK) ===== */
 function updateStreak() {
-    const today = new Date().toLocaleDateString('en-CA'); /* AAAA-MM-JJ */
+    const today = new Date().toLocaleDateString('en-CA');
     const last = safeGet('junior_savvy_last_day');
     let streak = parseInt(safeGet('junior_savvy_streak') || "0") || 0;
     if (last !== today) {
@@ -396,7 +397,7 @@ function updateEstimatedTime() {
     } else el.style.display = "none";
 }
 
-/* ===== BIBLIOTHÈQUE / REPRISE (sans innerHTML) ===== */
+/* ===== BIBLIOTHÈQUE / REPRISE ===== */
 function saveLibrary() {
     if (!safeSet('junior_savvy_library', JSON.stringify(library))) alert(L("Stockage plein : impossible de sauvegarder.", "Storage full: cannot save."));
 }
@@ -460,7 +461,7 @@ $("libraryBtn").addEventListener("click", () => { vibrate(); renderLibrary(); $(
 $("closeLibraryBtn").addEventListener("click", () => { vibrate(); $("libraryModal").classList.remove("active"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("libraryModal").classList.remove("active"); });
 
-/* ===== MODE ÉCO / FOCUS / PLEIN ÉCRAN / PARTAGE ===== */
+/* ===== MODE ÉCO / FOCUS / PLEIN ÉCRAN / PARTAGE / ECOLE ===== */
 $("ecoBtn").addEventListener("click", () => { vibrate(); document.body.classList.toggle("eco-mode"); });
 $("focusBtn").addEventListener("click", () => {
     vibrate();
@@ -477,6 +478,14 @@ $("shareAppBtn").addEventListener("click", async () => {
     vibrate();
     const data = { title: 'JUNIOR', text: 'Découvre JUNIOR !', url: 'https://juniorjsk.github.io/Junior-jsk.github.io/' };
     try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); alert(L("Lien copié !", "Link copied!")); } } catch (err) {}
+});
+$("schoolBtn").addEventListener("click", () => {
+    vibrate();
+    if (!navigator.onLine) {
+        alert(L("Le site de l'école nécessite une connexion internet.", "The school website requires an internet connection."));
+        return;
+    }
+    window.open('https://epreuvesetcorriges.com', '_blank');
 });
 
 /* ===== INSTALLATION PWA ===== */
@@ -570,7 +579,7 @@ function restoreReadingPosition() {
 }
 setInterval(() => { if (isReading && !isPaused) saveReadingPosition(); }, 3000);
 
-/* ===== CHANGEMENT DE TEXTE (centralisé) ===== */
+/* ===== CHANGEMENT DE TEXTE ===== */
 function stopPlayback() {
     session++;
     if ("speechSynthesis" in window) speechSynthesis.cancel();
@@ -687,7 +696,6 @@ function loadVoices() {
     if (!filtered.length) { const o = document.createElement("option"); o.value = ""; o.textContent = t("noVoice"); $("voice").appendChild(o); }
     else if (previous && filtered.some(v => v.voiceURI === previous)) $("voice").value = previous;
 }
-/* Découpe sur . ! ? … uniquement quand ils sont suivis d'un espace (garde "3.5", ne coupe plus sur : ou ;) */
 function splitIntoChunks(text) {
     const clean = text.replace(/\s+/g, " ").trim();
     const sentences = clean.match(/.+?(?:[.!?…]+(?=\s|$)|$)\s*/g) || [clean];
@@ -863,7 +871,6 @@ function seekToChunk(i, resume) {
     } else updateUI();
 }
 
-/* Barre de progression : souris/tactile + clavier */
 function fractionFromEvent(e) { const r = bar.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
 let dragging = false, resumeAfterDrag = false;
 bar.addEventListener("pointerdown", e => {
@@ -890,7 +897,6 @@ bar.addEventListener("keydown", e => {
     seekToChunk(chunkIndex + (e.key === "ArrowRight" ? 1 : -1), isReading && !isPaused);
 });
 
-/* Vitesse : s'applique tout de suite pendant la lecture */
 document.querySelectorAll('.speed-btn').forEach(btn => btn.addEventListener('click', () => {
     vibrate();
     currentSpeed = parseFloat(btn.dataset.speed);
@@ -900,7 +906,7 @@ document.querySelectorAll('.speed-btn').forEach(btn => btn.addEventListener('cli
     if (isReading && !isPaused) { pauseReading(); setTimeout(() => { if (isReading && isPaused && !isPauseModalActive) resumeReading(); }, 80); }
 }));
 
-/* ===== EFFACER (avec confirmation) ===== */
+/* ===== EFFACER ===== */
 function clearText() {
     vibrate();
     const v = textarea.value.trim();
@@ -927,6 +933,7 @@ function updateLanguage() {
     $("importBtn").textContent = `📥 ${t("import")}`;
     $("libraryBtn").textContent = `📂 ${t("courses")}`;
     $("shareAppBtn").textContent = `📤 ${t("share")}`;
+    $("schoolBtn").textContent = `🏫 ${t("school")}`;
     $("closeLibraryBtn").textContent = t("close");
     $("pauseModalTitle").textContent = t("pauseTitle");
     $("pauseModalDesc").textContent = t("pauseDesc");
@@ -958,7 +965,7 @@ textarea.addEventListener("input", () => {
     clearHighlight(); setProgress(0); updateUI(); autoSave();
 });
 
-/* ===== SUIVI DES NOUVEAUX UTILISATEURS (Optimisé & Privé) ===== */
+/* ===== SUIVI DES NOUVEAUX UTILISATEURS ===== */
 function waitForGoatCounter(timeoutMs = 8000) {
     return new Promise(resolve => {
         const start = Date.now();
@@ -972,19 +979,9 @@ function waitForGoatCounter(timeoutMs = 8000) {
 }
 async function trackNewUser() {
     if (safeGet('assistant_junior_id')) return;
-    
-    // On attend que GoatCounter soit prêt AVANT de faire quoi que ce soit.
     const ready = await waitForGoatCounter();
-    if (!ready) return; // S'il est bloqué : on n'enregistre rien : nouvel essai à la prochaine visite.
-    
-    // On n'utilise plus ipapi.co. GoatCounter associe le pays automatiquement en arrière-plan !
-    window.goatcounter.count({
-        path: 'nouvel-utilisateur',
-        title: 'Nouvel appareil',
-        event: true
-    });
-    
-    // L'identifiant n'est enregistré qu'APRÈS l'envoi de l'événement
+    if (!ready) return;
+    window.goatcounter.count({ path: 'nouvel-utilisateur', title: 'Nouvel appareil', event: true });
     safeSet('assistant_junior_id', 'user-' + Math.random().toString(36).slice(2, 9));
 }
 window.addEventListener('load', trackNewUser);
