@@ -124,7 +124,7 @@ input[type=range]{padding:5px 0;accent-color:#22c55e}
 .modal-content{background:#172337;border:1px solid #293951;border-radius:16px;width:90%;max-width:500px;padding:20px;max-height:80vh;display:flex;flex-direction:column}
 .modal-content h2{margin-top:0;color:#22c55e;font-size:20px;text-align:center}
 .library-list{flex-grow:1;overflow-y:auto;margin-bottom:15px;display:flex;flex-direction:column;gap:10px}
-.lib-item{background:#0b1220;border:1px solid #293951;padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
+.lib-item{background:#0b1220;border:1px solid #293951;padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;border-left:5px solid transparent}
 .lib-item-text{flex-grow:1;cursor:pointer}
 .lib-item-title{font-weight:bold;color:#fff;margin-bottom:4px;display:block}
 .lib-item-date{font-size:11px;color:#8aa0bd}
@@ -140,6 +140,15 @@ input[type=range]{padding:5px 0;accent-color:#22c55e}
 .btn-rest{background:#1e2a3d;color:#fff;border:1px solid #37465e!important}
 .status{color:#4ade80;text-align:center;font-size:13px;margin-top:12px}
 footer{text-align:center;color:#64748b;padding:15px;font-size:12px}
+
+/* FILTRES BIBLIOTHÈQUE */
+.library-filters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.library-filters .tool-btn.active{background:#7c3aed;color:#fff;border-color:#a78bfa}
+
+/* STATISTIQUES */
+.stats-list{margin-bottom:20px;font-size:15px;display:flex;flex-direction:column;gap:12px}
+.stats-list p{margin:0;display:flex;justify-content:space-between;padding:0 10px;color:#cbd5e1}
+.stats-list strong{color:#22c55e;font-size:18px}
 
 /* PLEIN ÉCRAN */
 body.fullscreen-mode header,body.fullscreen-mode #installContainer,body.fullscreen-mode #settingsPanel,body.fullscreen-mode .player-container,body.fullscreen-mode footer,body.fullscreen-mode .toolbar-actions .tool-btn:not(#expandBtn),body.fullscreen-mode .text-toolbar-label{display:none!important}
@@ -203,6 +212,7 @@ body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:
             <button class="tool-btn" id="saveBtn" title="Sauvegarder ce cours">💾 Sauver</button>
             <button class="tool-btn" id="importBtn" title="Importer un fichier .txt">📥 Importer</button>
             <button class="tool-btn" id="libraryBtn" title="Voir mes cours">📂 Cours</button>
+            <button class="tool-btn" id="statsBtn" title="Voir mes statistiques">📊 Stats</button>
             <button class="tool-btn" id="expandBtn" title="Agrandir la zone de texte" aria-label="Plein écran">⛶</button>
             <button class="tool-btn" id="shareAppBtn" title="Partager l'application">📤 Partager</button>
             <button class="tool-btn" id="schoolBtn" title="Ouvrir le site d'épreuves">🏫 École</button>
@@ -256,14 +266,54 @@ body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:
 <footer>JUNIOR © 2026<br>Assistant personnel</footer>
 </div>
 
+<!-- MODAL SAUVEGARDE -->
+<div class="modal-overlay" id="saveModal">
+    <div class="modal-content">
+        <h2 id="saveModalTitle">💾 Sauvegarder</h2>
+        <label id="saveTitleLabel">Titre du cours :</label>
+        <input type="text" id="saveTitleInput" placeholder="Ex: La Guerre Froide">
+        <label id="saveSubjectLabel">Matière :</label>
+        <select id="saveSubjectInput">
+            <option value="Général">Général</option>
+            <option value="Maths">Mathématiques</option>
+            <option value="Philo">Philosophie</option>
+            <option value="Histoire-Géo">Histoire-Géo</option>
+            <option value="Français">Français</option>
+            <option value="Sciences">Sciences</option>
+            <option value="Langues">Langues</option>
+        </select>
+        <div style="display:flex; gap:10px; margin-top:15px;">
+            <button class="modal-close" id="cancelSaveBtn" style="background:#37465e;">Annuler</button>
+            <button class="modal-close" id="confirmSaveBtn" style="background:#22c55e;">Sauvegarder</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL BIBLIOTHÈQUE -->
 <div class="modal-overlay" id="libraryModal">
     <div class="modal-content">
-        <h2 id="libraryTitle">📂 Mes cours sauvegardés</h2>
+        <h2 id="libraryTitle">📂 Mes cours</h2>
+        <div class="library-filters" id="libraryFilters"></div>
         <div class="library-list" id="libraryList"></div>
         <button class="modal-close" id="closeLibraryBtn">Fermer</button>
     </div>
 </div>
 
+<!-- MODAL STATISTIQUES -->
+<div class="modal-overlay" id="statsModal">
+    <div class="modal-content">
+        <h2 id="statsModalTitle">📊 Mes Statistiques</h2>
+        <div class="stats-list">
+            <p><span>📚 Cours sauvegardés :</span> <strong id="statCourses">0</strong></p>
+            <p><span>📖 Mots lus :</span> <strong id="statWords">0</strong></p>
+            <p><span>⏱️ Temps d'écoute :</span> <strong id="statTime">0</strong></p>
+            <p><span>🔥 Série actuelle :</span> <strong id="statStreak">0</strong></p>
+        </div>
+        <button class="modal-close" id="closeStatsBtn">Fermer</button>
+    </div>
+</div>
+
+<!-- MODAL PAUSE -->
 <div class="modal-overlay" id="pauseModal">
     <div class="pause-modal">
         <h3 id="pauseModalTitle">☕ C'est l'heure de la pause !</h3>
@@ -283,8 +333,8 @@ const WELCOME_EN = "Hey colleague! 👋 I'm JUNIOR, your ASSISTANT. Make yoursel
 const isWelcome = v => { v = (v || "").trim(); return v === WELCOME_FR || v === WELCOME_EN || v.includes("Bienvenue sur JUNIOR") || v.includes("Welcome to JUNIOR"); };
 
 const translations = {
-    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", save: "Sauver", import: "Importer", courses: "Cours", share: "Partager", school: "École", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours sauvegardés", instBtn: "📲 Installer l'application", placeholder: "Tape ton texte..." },
-    en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", pitchLabel: "Pitch : ", textLabel: "Type or paste text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", save: "Save", import: "Import", courses: "Courses", share: "Share", school: "School", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My saved courses", instBtn: "📲 Install App", placeholder: "Type your text..." }
+    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", save: "Sauver", import: "Importer", courses: "Cours", stats: "Stats", share: "Partager", school: "École", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours", instBtn: "📲 Installer l'application", placeholder: "Tape ton texte..." },
+    en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", pitchLabel: "Pitch : ", textLabel: "Type or paste text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", save: "Save", import: "Import", courses: "Courses", stats: "Stats", share: "Share", school: "School", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My courses", instBtn: "📲 Install App", placeholder: "Type your text..." }
 };
 const language = () => $("language").value;
 const t = key => translations[language()][key];
@@ -298,6 +348,7 @@ const avatar = $("avatar"), highlightLayer = $("highlightLayer"), textarea = $("
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 let library = []; try { library = JSON.parse(safeGet('junior_savvy_library') || '[]'); if (!Array.isArray(library)) library = []; } catch (e) { library = []; }
+let currentFilter = "Tout";
 let currentSpeed = 1.0, hasClearedWelcome = false, currentMsgIndex = 0, newWorker, deferredPrompt;
 let voices = [], chunks = [], chunkStarts = [], totalChars = 0;
 let chunkIndex = 0, chunkOffset = 0, lastBoundary = 0, session = 0;
@@ -306,8 +357,21 @@ let chunkStartTs = 0, rafId = 0, progress = 0, lastCurText = "", lastTotText = "
 let wakeLock = null, highlightStart = -1, highlightEnd = -1;
 let timerInterval = null, timerStartTime = 0, timerPausedTime = 0, timerTargetDuration = 0, isPauseModalActive = false;
 let recognition = null, isDictating = false, dictationBase = "", dictationFinal = "", silenceTimer = null;
+let readingStartTime = 0;
 
 function vibrate() { if (navigator.vibrate) navigator.vibrate(40); }
+
+function saveStat(key, amount) {
+    let val = parseInt(safeGet('junior_stat_' + key) || '0');
+    safeSet('junior_stat_' + key, val + amount);
+}
+function addReadingTime() {
+    if (readingStartTime > 0) {
+        const elapsed = Math.round((Date.now() - readingStartTime) / 1000);
+        saveStat('time', elapsed);
+        readingStartTime = 0;
+    }
+}
 
 /* ===== MESSAGES MOTIVANTS ===== */
 const motivationalMessages = {
@@ -420,22 +484,45 @@ function renderBossResume() {
         l.appendChild(d);
     });
 }
+function getSubjectColor(subject) {
+    const colors = {
+        "Maths": "#3b82f6", "Philo": "#a855f7", "Histoire-Géo": "#ef4444", 
+        "Français": "#22c55e", "Sciences": "#06b6d4", "Langues": "#f59e0b", "Général": "#64748b"
+    };
+    return colors[subject] || "#64748b";
+}
 function renderLibrary() {
+    const filtersEl = $("libraryFilters");
+    filtersEl.innerHTML = "";
+    const subjects = ["Tout", ...new Set(library.map(item => item.subject || "Général"))];
+    subjects.forEach(sub => {
+        const btn = document.createElement("button");
+        btn.className = "tool-btn" + (currentFilter === sub ? " active" : "");
+        btn.textContent = sub;
+        btn.onclick = () => { currentFilter = sub; renderLibrary(); };
+        filtersEl.appendChild(btn);
+    });
+
     const list = $("libraryList"); list.innerHTML = "";
-    if (!library.length) {
+    const filtered = currentFilter === "Tout" ? library : library.filter(item => (item.subject || "Général") === currentFilter);
+
+    if (!filtered.length) {
         const p = document.createElement("p"); p.style.cssText = "text-align:center;color:#8aa0bd";
         p.textContent = L("Aucun cours sauvegardé.", "No courses saved yet."); list.appendChild(p); return;
     }
-    library.forEach((item, i) => {
+    
+    filtered.forEach((item) => {
+        const originalIndex = library.indexOf(item);
         const d = document.createElement("div"); d.className = "lib-item";
+        d.style.borderLeftColor = getSubjectColor(item.subject || "Général");
         const tx = document.createElement("div"); tx.className = "lib-item-text";
         const ti = document.createElement("span"); ti.className = "lib-item-title"; ti.textContent = item.title;
-        const da = document.createElement("span"); da.className = "lib-item-date"; da.textContent = item.date;
+        const da = document.createElement("span"); da.className = "lib-item-date"; da.textContent = item.date + " · " + (item.subject || "Général");
         tx.append(ti, da);
         tx.onclick = () => { vibrate(); $("libraryModal").classList.remove("active"); openText(item.text); };
         const ac = document.createElement("div"); ac.className = "lib-actions";
         const mk = (emo, title, fn) => { const b = document.createElement("button"); b.className = "lib-btn"; b.title = title; b.setAttribute("aria-label", title); b.textContent = emo; b.onclick = fn; return b; };
-        ac.append(mk("📤", L("Partager", "Share"), () => shareCourse(i)), mk("🗑️", L("Supprimer", "Delete"), () => deleteCourse(i)));
+        ac.append(mk("📤", L("Partager", "Share"), () => shareCourse(originalIndex)), mk("🗑️", L("Supprimer", "Delete"), () => deleteCourse(originalIndex)));
         d.append(tx, ac); list.appendChild(d);
     });
 }
@@ -450,19 +537,50 @@ async function shareCourse(i) {
         else { await navigator.clipboard.writeText(item.text); alert(L("Texte copié !", "Text copied!")); }
     } catch (err) {}
 }
+
+/* SAUVEGARDE */
 $("saveBtn").addEventListener("click", () => {
     vibrate();
     const text = textarea.value.trim();
     if (!text || isWelcome(text)) { alert(L("Le texte est vide !", "The text is empty!")); return; }
-    const title = prompt(L("Donne un nom à ce cours :", "Give a name to this course:"));
-    if (title && title.trim()) {
-        library.unshift({ title: title.trim(), text, date: new Date().toLocaleDateString(L('fr-FR', 'en-GB')) });
-        saveLibrary(); alert(L("Cours sauvegardé ! ✅", "Course saved! ✅")); renderBossResume();
-    }
+    $("saveTitleInput").value = "";
+    $("saveSubjectInput").value = "Général";
+    $("saveModalTitle").textContent = `💾 ${t("save")}`;
+    $("saveTitleLabel").textContent = L("Titre du cours :", "Course title:");
+    $("saveSubjectLabel").textContent = L("Matière :", "Subject:");
+    $("cancelSaveBtn").textContent = L("Annuler", "Cancel");
+    $("confirmSaveBtn").textContent = t("save");
+    $("saveModal").classList.add("active");
 });
-$("libraryBtn").addEventListener("click", () => { vibrate(); renderLibrary(); $("libraryModal").classList.add("active"); });
+$("cancelSaveBtn").addEventListener("click", () => $("saveModal").classList.remove("active"));
+$("confirmSaveBtn").addEventListener("click", () => {
+    const title = $("saveTitleInput").value.trim();
+    const subject = $("saveSubjectInput").value;
+    if (!title) { alert(L("Donne un nom au cours.", "Name the course.")); return; }
+    const text = textarea.value.trim();
+    library.unshift({ title, text, subject, date: new Date().toLocaleDateString(L('fr-FR', 'en-GB')) });
+    saveLibrary();
+    $("saveModal").classList.remove("active");
+    alert(L("Cours sauvegardé ! ✅", "Course saved! ✅"));
+    renderBossResume();
+});
+
+$("libraryBtn").addEventListener("click", () => { vibrate(); currentFilter = "Tout"; renderLibrary(); $("libraryModal").classList.add("active"); });
 $("closeLibraryBtn").addEventListener("click", () => { vibrate(); $("libraryModal").classList.remove("active"); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") $("libraryModal").classList.remove("active"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("libraryModal").classList.remove("active"); $("statsModal").classList.remove("active"); $("saveModal").classList.remove("active"); } });
+
+/* STATISTIQUES */
+$("statsBtn").addEventListener("click", () => {
+    vibrate();
+    $("statCourses").textContent = library.length;
+    $("statWords").textContent = safeGet('junior_stat_words') || '0';
+    let timeSec = parseInt(safeGet('junior_stat_time') || '0');
+    let timeStr = timeSec > 60 ? `${Math.floor(timeSec/60)}m ${timeSec%60}s` : `${timeSec}s`;
+    $("statTime").textContent = timeStr;
+    $("statStreak").textContent = safeGet('junior_savvy_streak') || '1';
+    $("statsModal").classList.add("active");
+});
+$("closeStatsBtn").addEventListener("click", () => $("statsModal").classList.remove("active"));
 
 /* ===== MODE ÉCO / FOCUS / PLEIN ÉCRAN / PARTAGE / ECOLE ===== */
 $("ecoBtn").addEventListener("click", () => { vibrate(); document.body.classList.toggle("eco-mode"); });
@@ -484,10 +602,7 @@ $("shareAppBtn").addEventListener("click", async () => {
 });
 $("schoolBtn").addEventListener("click", () => {
     vibrate();
-    if (!navigator.onLine) {
-        alert(L("Le site de l'école nécessite une connexion internet.", "The school website requires an internet connection."));
-        return;
-    }
+    if (!navigator.onLine) { alert(L("Le site de l'école nécessite une connexion internet.", "The school website requires an internet connection.")); return; }
     window.open('https://allosujets.com', '_blank');
 });
 
@@ -585,6 +700,7 @@ setInterval(() => { if (isReading && !isPaused) saveReadingPosition(); }, 3000);
 /* ===== CHANGEMENT DE TEXTE ===== */
 function stopPlayback() {
     session++;
+    addReadingTime();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     stopProgressLoop();
     clearInterval(timerInterval); timerInterval = null; timerPausedTime = 0;
@@ -820,12 +936,16 @@ function startReading() {
     const abs = chunkStarts[chunkIndex];
     setProgress(abs / totalChars); renderHighlight(abs); updateUI(); requestWakeLock();
     startPauseTimer(true);
+    readingStartTime = Date.now();
+    const words = preparedText.trim().split(/\s+/).filter(Boolean).length;
+    saveStat('words', words);
     const token = session, index = chunkIndex;
     if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(() => speakChunk(index, token), 80); }
     else speakChunk(index, token);
 }
 function pauseReading() {
     session++;
+    addReadingTime();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     isPaused = true; stopProgressLoop();
     if (timerInterval) { timerPausedTime += (Date.now() - timerStartTime); clearInterval(timerInterval); timerInterval = null; }
@@ -836,10 +956,12 @@ function pauseReading() {
 function resumeReading() {
     isPaused = false; const token = ++session;
     updateUI(); speakChunk(chunkIndex, token); requestWakeLock();
+    readingStartTime = Date.now();
     if (parseInt($("pauseTimer").value) > 0) startPauseTimer(false);
 }
 function finishReading() {
     stopProgressLoop();
+    addReadingTime();
     isReading = false; isPaused = false; chunkIndex = 0; chunkOffset = 0; lastBoundary = 0;
     clearInterval(timerInterval); timerInterval = null; timerPausedTime = 0;
     clearHighlight(); setProgress(0); updateUI(); releaseWakeLock();
@@ -935,6 +1057,7 @@ function updateLanguage() {
     $("saveBtn").textContent = `💾 ${t("save")}`;
     $("importBtn").textContent = `📥 ${t("import")}`;
     $("libraryBtn").textContent = `📂 ${t("courses")}`;
+    $("statsBtn").textContent = `📊 ${t("stats")}`;
     $("shareAppBtn").textContent = `📤 ${t("share")}`;
     $("schoolBtn").textContent = `🏫 ${t("school")}`;
     $("closeLibraryBtn").textContent = t("close");
@@ -946,7 +1069,7 @@ function updateLanguage() {
     $("libraryTitle").textContent = t("libTitle");
     $("installBtn").textContent = t("instBtn");
     if (recognition) recognition.lang = L("fr-FR", "en-US");
-    loadVoices(); updateUI(); updateEstimatedTime(); renderBossResume();
+    loadVoices(); updateUI(); updateEstimatedTime(); renderBossResume(); renderLibrary();
     currentMsgIndex = 0; updateMotivationMessage();
 }
 
