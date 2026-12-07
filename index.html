@@ -186,7 +186,12 @@ body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:
     <label id="voiceLabel" for="voice">Voix disponible</label>
     <select id="voice"></select>
     <label id="timerLabel" for="pauseTimer">Minuteur de pause</label>
-    <select id="pauseTimer"><option value="0">Désactivé</option><option value="1">Toutes les 1 minute</option><option value="2">Toutes les 2 minutes</option><option value="5">Toutes les 5 minutes</option><option value="10">Toutes les 10 minutes</option></select>
+    <select id="pauseTimer">
+        <option value="0">Désactivé</option>
+        <option value="1">Toutes les 1 minute</option>
+        <option value="2">Toutes les 2 minutes</option>
+        <option value="5">Toutes les 5 minutes</option>
+    </select>
     <label for="pitch"><span id="pitchLabel">Tonalité : </span><span id="pitchValue">1.0</span></label>
     <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
 </div>
@@ -198,9 +203,7 @@ body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:
             <button class="tool-btn" id="saveBtn" title="Sauvegarder ce cours">💾 Sauver</button>
             <button class="tool-btn" id="importBtn" title="Importer un fichier .txt">📥 Importer</button>
             <button class="tool-btn" id="libraryBtn" title="Voir mes cours">📂 Cours</button>
-            <!-- BOUTON AGRANDIR DÉPLACÉ ICI -->
             <button class="tool-btn" id="expandBtn" title="Agrandir la zone de texte" aria-label="Plein écran">⛶</button>
-            <!-- -->
             <button class="tool-btn" id="shareAppBtn" title="Partager l'application">📤 Partager</button>
             <button class="tool-btn" id="schoolBtn" title="Ouvrir le site d'épreuves">🏫 École</button>
         </div>
@@ -485,7 +488,7 @@ $("schoolBtn").addEventListener("click", () => {
         alert(L("Le site de l'école nécessite une connexion internet.", "The school website requires an internet connection."));
         return;
     }
-    window.open('https://epreuvesetcorriges.com', '_blank');
+    window.open('https://allosujets.com', '_blank');
 });
 
 /* ===== INSTALLATION PWA ===== */
