@@ -1,4 +1,5 @@
-const CACHE_NAME = "assistant-junior-v41";
+const CACHE_NAME = "assistant-junior-v43";
+
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
