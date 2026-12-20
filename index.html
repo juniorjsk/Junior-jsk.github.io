@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0057e7">
 <meta name="description" content="JUNIOR, ton assistant de lecture vocale.">
+<meta name="author" content="SAVY Kokou Emmanuel Junior">
+<meta name="keywords" content="ASSISTANT JUNIOR, JUNIOR, lecture vocale, assistant scolaire, révision, Togo, Bénin, hors-ligne">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-512.png">
@@ -15,6 +17,42 @@
 <meta property="og:image:height" content="512">
 <meta property="og:type" content="website">
 <title>JUNIOR</title>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://juniorjsk.github.io/Junior-jsk.github.io/#website",
+      "url": "https://juniorjsk.github.io/Junior-jsk.github.io/",
+      "name": "JUNIOR",
+      "alternateName": "ASSISTANT JUNIOR",
+      "description": "Assistant de lecture vocale et d'apprentissage hors-ligne.",
+      "inLanguage": "fr"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://juniorjsk.github.io/Junior-jsk.github.io/#app",
+      "name": "ASSISTANT JUNIOR",
+      "operatingSystem": "Android, iOS, Windows",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://juniorjsk.github.io/Junior-jsk.github.io/",
+      "description": "Créateur de l'application ASSISTANT JUNIOR",
+      "author": {
+        "@type": "Person",
+        "name": "SAVY Kokou Emmanuel Junior",
+        "url": "https://github.com/juniorjsk"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "SAVY Kokou Emmanuel Junior"
+      }
+    }
+  ]
+}
+</script>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -302,6 +340,7 @@ body.dark-mode .grid-btn{color:#e2e8f0}
 
 footer{text-align:center;color:#dbeafe;padding:14px 0 4px;font-size:11px}
 body.dark-mode footer{color:#64748b}
+#aboutLink{color:inherit}
 
 /* MODALES */
 .modal-overlay{position:fixed;inset:0;background:rgba(2,12,40,.7);display:none;justify-content:center;align-items:center;z-index:100;backdrop-filter:blur(3px);padding:12px}
@@ -484,7 +523,11 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
     <button class="grid-btn" id="schoolBtn"><span class="g-ico">🏫</span><span>École</span></button>
 </div>
 
-<footer>JUNIOR © 2026<br>Assistant personnel</footer>
+<footer>
+    JUNIOR © 2026<br>
+    Assistant personnel<br>
+    <span id="aboutLink" style="cursor:pointer;text-decoration:underline;display:inline-block;margin-top:4px;">À propos / Créateur</span>
+</footer>
 </div>
 
 <!-- MODAL SAUVEGARDE -->
@@ -543,6 +586,25 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
             <button class="btn-rest" id="btnRest">Faire une pause</button>
             <button class="btn-continue" id="btnContinue">Continuer</button>
         </div>
+    </div>
+</div>
+
+<!-- MODAL À PROPOS -->
+<div class="modal-overlay" id="aboutModal">
+    <div class="modal-content">
+        <h2>ℹ️ À propos de JUNIOR</h2>
+        <p style="margin:0 0 10px;line-height:1.5;font-size:14px;">
+            <strong>JUNIOR</strong> est une application gratuite d'assistance à la lecture vocale conçue pour accompagner les élèves et étudiants dans leurs révisions, même sans internet.
+        </p>
+        <p style="margin:0 0 10px;line-height:1.5;font-size:14px;">
+            <strong>Créateur / Développeur :</strong><br>
+            <strong>SAVY Kokou Emmanuel Junior</strong><br>
+            Créateur de l'application ASSISTANT JUNIOR
+        </p>
+        <p style="margin:0 0 14px;line-height:1.5;font-size:13px;color:var(--muted);">
+            Profil GitHub : <a href="https://github.com/juniorjsk" target="_blank" rel="noopener" style="color:var(--blue);">juniorjsk</a>
+        </p>
+        <button class="modal-close" id="closeAboutBtn">Fermer</button>
     </div>
 </div>
 
@@ -796,7 +858,7 @@ $("confirmSaveBtn").addEventListener("click", () => {
 
 $("libraryBtn").addEventListener("click", () => { vibrate(); currentFilter = "Tout"; renderLibrary(); $("libraryModal").classList.add("active"); });
 $("closeLibraryBtn").addEventListener("click", () => { vibrate(); $("libraryModal").classList.remove("active"); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") { $("libraryModal").classList.remove("active"); $("statsModal").classList.remove("active"); $("saveModal").classList.remove("active"); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("libraryModal").classList.remove("active"); $("statsModal").classList.remove("active"); $("saveModal").classList.remove("active"); $("aboutModal").classList.remove("active"); } });
 
 /* STATISTIQUES */
 $("statsBtn").addEventListener("click", () => {
@@ -810,6 +872,15 @@ $("statsBtn").addEventListener("click", () => {
     $("statsModal").classList.add("active");
 });
 $("closeStatsBtn").addEventListener("click", () => $("statsModal").classList.remove("active"));
+
+/* À PROPOS */
+$("aboutLink").addEventListener("click", () => {
+    vibrate();
+    $("aboutModal").classList.add("active");
+});
+$("closeAboutBtn").addEventListener("click", () => {
+    $("aboutModal").classList.remove("active");
+});
 
 /* ===== THÈME SOMBRE / CLAIR / FOCUS / PLEIN ÉCRAN / PARTAGE / ECOLE ===== */
 $("ecoBtn").addEventListener("click", () => {
