@@ -1,4 +1,4 @@
-const CACHE_NAME = "assistant-junior-v44";
+const CACHE_NAME = "assistant-junior-v45";
 
 const FILES_TO_CACHE = [
   "./",
@@ -77,7 +77,7 @@ self.addEventListener("fetch", event => {
           (await caches.match("./"));
         if (cached) return cached;
         return new Response(
-          `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Hors ligne</title></head><body style="background:#0b1220;color:#fff;font-family:sans-serif;text-align:center;padding:40px;"><h1>ASSISTANT JUNIOR</h1><p>Tu es hors ligne.</p></body></html>`,
+          `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Hors ligne</title></head><body style="background:#0057e7;color:#fff;font-family:sans-serif;text-align:center;padding:40px;"><h1>ASSISTANT JUNIOR</h1><p>Tu es hors ligne.</p></body></html>`,
           { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
         );
       }
