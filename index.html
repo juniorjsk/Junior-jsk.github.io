@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0d8bf2">
+<meta name="theme-color" content="#0057e7">
 <meta name="description" content="JUNIOR, ton assistant de lecture vocale.">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -18,236 +18,347 @@
 <style>
 *{box-sizing:border-box}
 body{
-    --bg:#0d8bf2;
+    --bg1:#0066ff;
+    --bg2:#003cb3;
     --text:#0f172a;
-    --header-text:#ffffff;
-    --sub-text:#e0f2fe;
+    --title:#ffffff;
+    --sub:#dbeafe;
     --card:#ffffff;
-    --card-border:#bfdbfe;
-    --panel-shadow:0 8px 24px rgba(13,110,253,.14);
-    --input-bg:#f8fbff;
-    --input-border:#93c5fd;
+    --card-border:#dbeafe;
+    --card-shadow:0 8px 24px rgba(0,20,80,.22);
+    --input-bg:#f5f9ff;
+    --input-border:#bfdbfe;
     --input-text:#0f172a;
-    --label-text:#1e293b;
-    --muted:#475569;
-    --tool-bg:#1e90ff;
-    --tool-text:#ffffff;
-    --tool-border:#1e90ff;
-    --tool-hover:#0077e6;
-    --textarea-bg:#ffffff;
-    --textarea-border:#1e90ff;
-    --track:#bfdbfe;
-    --mark:#93c5fd;
-    --speed-bg:#e0f2fe;
-    --speed-text:#0369a1;
-    --speed-border:#93c5fd;
-    --status-text:#0369a1;
-    --footer-text:#e0f2fe;
-    margin:0;padding:15px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;color-scheme:light;transition:background .3s,color .3s
+    --label:#1e3a8a;
+    --muted:#64748b;
+    --blue:#0066ff;
+    --blue-dark:#0047b3;
+    --tool-text:#0052cc;
+    --textarea-bg:#f8fbff;
+    --textarea-border:#bfdbfe;
+    --track:rgba(255,255,255,.35);
+    --fill:#ffffff;
+    --mark:#bfdbfe;
+    --status:#ffffff;
+    margin:0;padding:14px 12px 24px;background:linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--text);font-family:Arial,sans-serif;color-scheme:light;transition:background .3s,color .3s;
 }
 body.dark-mode{
-    --bg:#0b1220;
+    --bg1:#0b1220;
+    --bg2:#0b1220;
     --text:#ffffff;
-    --header-text:#22c55e;
-    --sub-text:#9ca3af;
+    --title:#ffffff;
+    --sub:#9ca3af;
     --card:#172337;
     --card-border:#293951;
-    --panel-shadow:none;
+    --card-shadow:none;
     --input-bg:#0b1220;
     --input-border:#37465e;
     --input-text:#ffffff;
-    --label-text:#cbd5e1;
+    --label:#cbd5e1;
     --muted:#8aa0bd;
-    --tool-bg:#1e2a3d;
-    --tool-text:#cbd5e1;
-    --tool-border:#37465e;
-    --tool-hover:#293951;
+    --blue:#7c3aed;
+    --blue-dark:#5b21b6;
+    --tool-text:#ffffff;
     --textarea-bg:#0b1220;
     --textarea-border:#7c3aed;
     --track:#293951;
+    --fill:#22c55e;
     --mark:#22c55e;
-    --speed-bg:#1e2a3d;
-    --speed-text:#cbd5e1;
-    --speed-border:#37465e;
-    --status-text:#4ade80;
-    --footer-text:#64748b;
-    color-scheme:dark
+    --status:#4ade80;
+    color-scheme:dark;
 }
 .container{max-width:650px;margin:auto;position:relative}
-button:focus-visible,.progress:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+button:focus-visible,.progress:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+.hidden{display:none!important}
 
 /* MISE À JOUR */
-.update-btn{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:linear-gradient(145deg,#22c55e,#16a34a);color:#fff;padding:12px 20px;border:none;border-radius:30px;font-weight:bold;font-size:14px;box-shadow:0 4px 15px rgba(34,197,94,.5);cursor:pointer;z-index:9999;animation:pulse-update 2s infinite;text-align:center}
+.update-btn{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:linear-gradient(145deg,#22c55e,#16a34a);color:#fff;padding:12px 20px;border:none;border-radius:30px;font-weight:bold;font-size:14px;box-shadow:0 4px 15px rgba(34,197,94,.5);cursor:pointer;z-index:9999;animation:pulse-update 2s infinite;text-align:center;max-width:92%}
 .update-btn:active{transform:translateX(-50%) scale(.95)}
 @keyframes pulse-update{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{box-shadow:0 0 0 15px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 
-/* MODE SOMBRE / NUIT */
-body.dark-mode .panel,body.dark-mode .player-container{background:#000;border-color:#111}
-body.dark-mode .textarea-wrap{background:#000;border-color:#222;box-shadow:none}
-body.dark-mode .textarea-wrap textarea{color:#999}
-body.dark-mode .btn-neon{background:#000;box-shadow:none;border-color:#333;color:#666}
-body.dark-mode .btn-neon svg{stroke:#666}
-body.dark-mode .btn-neon.purple{border-color:#111}
-body.dark-mode .btn-neon.purple svg{stroke:#555}
-body.dark-mode .progress-track{background:#111}
-body.dark-mode .progress-fill{background:#333}
-body.dark-mode .time{color:#555}
-body.dark-mode header,body.dark-mode footer,body.dark-mode .text-toolbar{opacity:.4}
-body.dark-mode .player-container{background:linear-gradient(#000,#000) padding-box,linear-gradient(90deg,#111,#222) border-box}
-body.dark-mode .motivation-msg{opacity:.3}
-
 /* INSTALLER */
-.install-container{text-align:center;margin-bottom:15px;display:none}
-.install-btn{background:linear-gradient(145deg,#1e90ff,#0066cc);color:#fff;padding:12px 20px;border:none;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(30,144,255,.45);display:inline-flex;align-items:center;gap:8px;animation:pulse-purple 2s infinite}
-.install-btn:active{transform:scale(.95)}
-@keyframes pulse-purple{0%{box-shadow:0 0 0 0 rgba(30,144,255,.7)}70%{box-shadow:0 0 0 10px rgba(30,144,255,0)}100%{box-shadow:0 0 0 0 rgba(30,144,255,0)}}
-body.dark-mode .install-btn{background:linear-gradient(145deg,#7c3aed,#5b21b6);box-shadow:0 4px 14px rgba(124,58,237,.4)}
+.install-container{text-align:center;margin-bottom:12px;display:none}
+.install-btn{background:#ffffff;color:#0052cc;padding:10px 18px;border:none;border-radius:12px;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);display:inline-flex;align-items:center;gap:8px}
+.install-btn:active{transform:scale(.96)}
+body.dark-mode .install-btn{background:linear-gradient(145deg,#7c3aed,#5b21b6);color:#fff}
 
 /* HEADER */
-header{text-align:center;padding:10px 0 20px;position:relative}
-.focus-btn,.eco-btn{position:absolute;top:15px;background:transparent;border:none;color:var(--sub-text);cursor:pointer;padding:4px}
-body.dark-mode .focus-btn,body.dark-mode .eco-btn{color:#9ca3af}
+header{text-align:center;padding:6px 0 14px;position:relative;color:#fff}
+.focus-btn,.eco-btn{position:absolute;top:8px;background:rgba(255,255,255,.14);border:none;color:#fff;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;backdrop-filter:blur(4px)}
 .focus-btn{right:0}.eco-btn{left:0}
-.focus-btn svg,.eco-btn svg{width:24px;height:24px}
-.assistant-avatar{position:relative;width:60px;height:60px;margin:0 auto 10px;background:#ffffff;border:2px solid #1e90ff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 15px rgba(30,144,255,.4)}
-body.dark-mode .assistant-avatar{background:#172337;border-color:#7c3aed;box-shadow:0 0 15px rgba(124,58,237,.4)}
+.focus-btn svg,.eco-btn svg{width:20px;height:20px}
+
+/* AVATAR LUMINEUX */
+.assistant-avatar{
+    position:relative;width:62px;height:62px;margin:0 auto 8px;
+    background:#ffffff;border:3px solid #ffffff;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:28px;
+    box-shadow:0 0 0 4px rgba(255,255,255,.25),0 0 18px rgba(125,211,252,.9),0 0 34px rgba(168,85,247,.65);
+    animation:avatar-glow-light 2.5s ease-in-out infinite alternate;
+}
+@keyframes avatar-glow-light{
+    from{box-shadow:0 0 0 3px rgba(255,255,255,.25),0 0 14px rgba(125,211,252,.8),0 0 26px rgba(168,85,247,.5)}
+    to{box-shadow:0 0 0 5px rgba(255,255,255,.35),0 0 22px rgba(125,211,252,1),0 0 40px rgba(168,85,247,.8)}
+}
+body.dark-mode .assistant-avatar{
+    background:#172337;border:2px solid #7c3aed;
+    box-shadow:0 0 15px rgba(124,58,237,.4);
+    animation:none;
+}
 .assistant-avatar::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #22c55e;opacity:0}
 .assistant-avatar.speaking::after{animation:pulse 2s infinite}
 @keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.35);opacity:0}}
-h1{color:var(--header-text);margin:8px 0;font-size:28px;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-shadow:0 1px 3px rgba(0,0,0,.15)}
-body.dark-mode h1{text-shadow:none}
-.streak-badge{background:#f59e0b;color:#000;padding:2px 8px;border-radius:12px;font-size:14px;font-weight:bold;display:inline-flex;align-items:center;gap:4px;box-shadow:0 0 10px rgba(245,158,11,.5)}
-header p{color:var(--sub-text);margin:0;font-size:14px}
-.motivation-msg{text-align:center;font-size:13px;font-weight:bold;font-style:italic;margin-bottom:15px;padding:10px;border-radius:10px;transition:all .8s ease;border:1px dashed #1e90ff;background:#ffffff;color:#0d6efd;box-shadow:0 4px 12px rgba(13,110,253,.12)}
+
+/* TITRE JUNIOR LUMINEUX */
+h1{
+    color:var(--title);margin:4px 0 2px;font-size:30px;letter-spacing:1px;
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+    text-shadow:0 0 4px #ffffff,0 0 12px #93c5fd,0 0 24px #38bdf8,0 2px 4px rgba(0,0,0,.25);
+    animation:glow-junior-light 2.5s ease-in-out infinite alternate;
+}
+@keyframes glow-junior-light{
+    from{text-shadow:0 0 4px #ffffff,0 0 10px #93c5fd,0 0 18px #38bdf8}
+    to{text-shadow:0 0 7px #ffffff,0 0 18px #bfdbfe,0 0 32px #38bdf8}
+}
+body.dark-mode h1{
+    color:#22c55e;
+    text-shadow:0 0 4px rgba(34,197,94,.8),0 0 14px rgba(34,197,94,.7),0 0 26px rgba(34,197,94,.5);
+    animation:glow-junior-dark 2.5s ease-in-out infinite alternate;
+}
+@keyframes glow-junior-dark{
+    from{text-shadow:0 0 4px rgba(34,197,94,.8),0 0 12px rgba(34,197,94,.6),0 0 22px rgba(34,197,94,.4)}
+    to{text-shadow:0 0 7px rgba(34,197,94,1),0 0 18px rgba(34,197,94,.8),0 0 34px rgba(34,197,94,.6)}
+}
+.streak-badge{background:#f59e0b;color:#000;padding:2px 8px;border-radius:12px;font-size:13px;font-weight:bold;display:inline-flex;align-items:center;gap:4px;box-shadow:0 0 10px rgba(245,158,11,.5);text-shadow:none}
+header p{color:var(--sub);margin:2px 0 0;font-size:14px}
+
+/* CITATION / MESSAGE MOTIVANT */
+.motivation-msg{
+    display:flex;align-items:center;gap:10px;text-align:left;
+    font-size:14px;font-weight:bold;font-style:italic;margin-bottom:14px;padding:14px 16px;
+    border-radius:18px;transition:all .5s ease;
+    background:var(--card);color:#0b2b6b;border:1px solid var(--card-border);
+    box-shadow:var(--card-shadow);position:relative;overflow:hidden;
+}
+.motivation-msg::before{
+    content:'“';font-size:46px;line-height:1;color:#0066ff;font-family:Georgia,serif;
+    position:absolute;left:10px;top:2px;opacity:.18;pointer-events:none;
+}
+.motivation-msg .mot-text{flex:1;position:relative;z-index:1;padding-left:22px}
+body.dark-mode .motivation-msg{background:#172337;color:#e2e8f0;opacity:.95}
+body.dark-mode .motivation-msg::before{color:#7c3aed;opacity:.3}
 
 /* REPRISE */
-.boss-resume{display:none;margin-bottom:15px}
+.boss-resume{display:none;margin-bottom:14px}
 .boss-resume.active{display:block}
-.boss-title{font-size:14px;color:var(--sub-text);margin-bottom:8px;font-weight:bold}
+.boss-title{font-size:13px;color:#ffffff;margin-bottom:8px;font-weight:bold}
 body.dark-mode .boss-title{color:#9ca3af;font-weight:normal}
 .boss-list{display:flex;flex-direction:column;gap:8px}
-.boss-item{background:var(--card);border:1px solid var(--card-border);padding:10px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:var(--panel-shadow)}
-.boss-item:hover{border-color:#1e90ff}
+.boss-item{background:var(--card);border:1px solid var(--card-border);padding:12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:var(--card-shadow)}
+.boss-item:hover{border-color:#0066ff}
 body.dark-mode .boss-item:hover{border-color:#7c3aed}
 .boss-item-title{font-weight:bold;color:var(--text);font-size:14px}
 .boss-item-date{font-size:11px;color:var(--muted)}
 
-/* RÉGLAGES */
-.panel{background:var(--card);padding:16px;border-radius:16px;margin-bottom:15px;border:1px solid var(--card-border);transition:all .3s ease;box-shadow:var(--panel-shadow)}
-.panel.hidden{display:none}
-label{display:block;margin:12px 0 6px;color:var(--label-text);font-size:14px;font-weight:600}
-body.dark-mode label{font-weight:normal}
-select,input{width:100%;padding:12px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:10px;color:var(--input-text);font-size:15px;font-family:inherit}
-input[type=range]{padding:5px 0;accent-color:#1e90ff}
-body.dark-mode input[type=range]{accent-color:#22c55e}
+/* CARTES */
+.panel{
+    background:var(--card);padding:16px;border-radius:22px;margin-bottom:14px;
+    border:1px solid var(--card-border);transition:all .3s ease;box-shadow:var(--card-shadow);
+}
 
-/* BARRE D'OUTILS */
-.text-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:5px}
-.text-toolbar-label{color:var(--label-text);font-size:14px;font-weight:600}
-body.dark-mode .text-toolbar-label{color:#cbd5e1;font-weight:normal}
-.toolbar-actions{display:flex;gap:6px;flex-wrap:wrap}
-.tool-btn{background:var(--tool-bg);border:1px solid var(--tool-border);color:var(--tool-text);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px;cursor:pointer;transition:background .15s}
-body.dark-mode .tool-btn{font-weight:normal}
-.tool-btn:hover{background:var(--tool-hover)}
-.tool-btn:disabled{opacity:.5;cursor:not-allowed}
+/* MICRO CENTRAL (DICTER) */
+.mic-zone{display:flex;justify-content:center;margin-bottom:14px}
+.dictate-center{
+    position:relative;width:82px;height:82px;border-radius:50%;border:none;cursor:pointer;
+    background:radial-gradient(circle at 35% 30%,#3b9bff,#0052cc 70%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 22px rgba(0,82,204,.45),0 0 0 8px rgba(0,102,255,.12),0 0 0 16px rgba(0,102,255,.07);
+    transition:transform .15s ease;
+}
+.dictate-center:active{transform:scale(.94)}
+.dictate-center svg{width:36px;height:36px;fill:#ffffff;stroke:none}
+.dictate-center.recording{
+    background:radial-gradient(circle at 35% 30%,#ff6b6b,#dc2626 70%);
+    box-shadow:0 8px 22px rgba(220,38,38,.5),0 0 0 8px rgba(239,68,68,.18),0 0 0 16px rgba(239,68,68,.08);
+    animation:pulse-mic-center 1.4s infinite;
+}
+@keyframes pulse-mic-center{
+    0%{box-shadow:0 8px 22px rgba(220,38,38,.45),0 0 0 8px rgba(239,68,68,.2),0 0 0 16px rgba(239,68,68,.1)}
+    50%{box-shadow:0 8px 26px rgba(220,38,38,.7),0 0 0 12px rgba(239,68,68,.25),0 0 0 22px rgba(239,68,68,.12)}
+    100%{box-shadow:0 8px 22px rgba(220,38,38,.45),0 0 0 8px rgba(239,68,68,.2),0 0 0 16px rgba(239,68,68,.1)}
+}
+body.dark-mode .dictate-center{background:radial-gradient(circle at 35% 30%,#22c55e,#15803d 70%);box-shadow:0 8px 20px rgba(34,197,94,.4),0 0 0 8px rgba(34,197,94,.12)}
+body.dark-mode .dictate-center.recording{background:radial-gradient(circle at 35% 30%,#ff6b6b,#dc2626 70%)}
 
-/* TEXTE */
-.textarea-wrap{position:relative;background:var(--textarea-bg);border:2px solid var(--textarea-border);border-radius:16px;box-shadow:0 0 15px rgba(30,144,255,.25),inset 0 0 10px rgba(30,144,255,.05);transition:all .2s ease}
-body.dark-mode .textarea-wrap{box-shadow:0 0 15px rgba(124,58,237,.4),inset 0 0 10px rgba(124,58,237,.1)}
-.textarea-wrap:focus-within{border-color:#0077e6;box-shadow:0 0 20px rgba(30,144,255,.5)}
-body.dark-mode .textarea-wrap:focus-within{border-color:#a78bfa;box-shadow:0 0 20px rgba(124,58,237,.7)}
-.textarea-wrap textarea{position:relative;z-index:2;display:block;width:100%;min-height:250px;padding:16px;border:none;border-radius:14px;background:transparent;color:var(--text);font-family:inherit;font-size:15px;line-height:1.5;resize:vertical;outline:none}
-.highlight-layer{position:absolute;inset:0;z-index:1;padding:16px;color:transparent;white-space:pre-wrap;word-wrap:break-word;word-break:break-word;overflow-y:auto;pointer-events:none;font-family:inherit;font-size:15px;line-height:1.5}
+/* GRILLE 3 SELECTS */
+.settings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.field{display:flex;flex-direction:column;min-width:0}
+.field label{
+    display:flex;align-items:center;gap:4px;margin:0 0 4px;color:var(--label);
+    font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+body.dark-mode .field label{font-weight:600}
+select,input[type=text]{
+    width:100%;padding:10px 8px;background:var(--input-bg);border:1.5px solid var(--input-border);
+    border-radius:12px;color:var(--input-text);font-size:13px;font-family:inherit;min-width:0;
+}
+select:focus,input[type=text]:focus{border-color:var(--blue);outline:none}
+
+/* PITCH */
+.pitch-row{display:flex;align-items:center;gap:10px;background:var(--input-bg);border:1.5px solid var(--input-border);border-radius:12px;padding:8px 12px}
+.pitch-row label{margin:0;display:flex;align-items:center;gap:6px;color:var(--label);font-size:12px;font-weight:700;white-space:nowrap}
+.pitch-row input[type=range]{flex:1;padding:0;margin:0;accent-color:var(--blue);min-width:0}
+.pitch-val{font-size:12px;font-weight:bold;color:var(--blue);min-width:28px;text-align:right}
+body.dark-mode .pitch-val{color:#22c55e}
+
+/* CARTE TEXTE */
+.text-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.text-card-title{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--label)}
+body.dark-mode .text-card-title{color:#e2e8f0}
+.text-card-tools{display:flex;align-items:center;gap:6px}
+.char-counter{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:2px}
+.icon-tool{
+    width:32px;height:32px;border-radius:10px;border:1px solid var(--input-border);
+    background:var(--input-bg);color:var(--label);display:grid;place-items:center;cursor:pointer;font-size:15px;padding:0;
+}
+.icon-tool:hover{border-color:var(--blue)}
+.icon-tool.danger:hover{border-color:#ef4444;color:#ef4444}
+body.dark-mode .icon-tool{background:#0b1220;color:#cbd5e1}
+
+.textarea-wrap{position:relative;background:var(--textarea-bg);border:1.5px solid var(--textarea-border);border-radius:14px;transition:all .2s ease}
+.textarea-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,102,255,.15)}
+.textarea-wrap textarea{
+    position:relative;z-index:2;display:block;width:100%;min-height:180px;padding:14px;
+    border:none;border-radius:13px;background:transparent;color:var(--text);
+    font-family:inherit;font-size:15px;line-height:1.5;resize:vertical;outline:none;
+}
+.highlight-layer{
+    position:absolute;inset:0;z-index:1;padding:14px;color:transparent;white-space:pre-wrap;
+    word-wrap:break-word;word-break:break-word;overflow-y:auto;pointer-events:none;
+    font-family:inherit;font-size:15px;line-height:1.5;
+}
 .highlight-layer mark{background:var(--mark);color:transparent;padding:0;margin:0;border-radius:3px}
-.estimated-time{display:none;margin:12px auto;padding:6px 16px;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:20px;color:#0369a1;font-size:13px;font-weight:bold;text-align:center;width:fit-content}
-body.dark-mode .estimated-time{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.3);color:#22c55e}
+.estimated-time{display:none;margin:10px auto 0;padding:5px 14px;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:20px;color:#0369a1;font-size:12px;font-weight:bold;text-align:center;width:fit-content}
+body.dark-mode .estimated-time{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35);color:#22c55e}
 
-/* LECTEUR */
-.player-container{display:flex;flex-direction:column;gap:15px;margin-top:15px;padding:15px;border:2px solid #1e90ff;background:#ffffff;border-radius:20px;box-shadow:var(--panel-shadow)}
-body.dark-mode .player-container{background:linear-gradient(#0b1220,#0b1220) padding-box,linear-gradient(90deg,#7c3aed,#22c55e,#3b82f6,#ef4444) border-box;border:2px solid transparent;box-shadow:none}
-.row-play{display:flex;align-items:center;gap:10px;background:#f0f7ff;border:1px solid #bfdbfe;border-radius:999px;padding:6px 10px;width:100%}
-body.dark-mode .row-play{background:#0b1220;border-color:#293951}
-.player-main{flex:1 1 auto;min-width:0;width:100%}
-.progress{position:relative;height:32px;display:flex;align-items:center;cursor:pointer;touch-action:none;width:100%}
-.progress-track{position:relative;width:100%;height:8px;background:var(--track);border-radius:999px;overflow:hidden}
-.progress-fill{position:absolute;top:0;bottom:0;left:0;width:0%;background:linear-gradient(90deg,#1e90ff,#22c55e);border-radius:999px}
-body.dark-mode .progress-fill{background:linear-gradient(90deg,#7c3aed,#22c55e)}
-.progress-knob{position:absolute;top:50%;left:0%;width:16px;height:16px;border-radius:50%;background:#1e90ff;border:2px solid #fff;box-shadow:0 0 10px rgba(30,144,255,.6);transform:translate(-50%,-50%);pointer-events:none;opacity:0}
-body.dark-mode .progress-knob{background:#fff;border:none;box-shadow:0 0 10px #22c55e}
+/* LECTEUR (zone bleue) */
+.player-zone{text-align:center;margin:16px 0 14px}
+.play-btn{
+    width:78px;height:78px;border-radius:50%;border:3px solid #ffffff;cursor:pointer;
+    background:radial-gradient(circle at 35% 30%,#3b9bff,#0047b3 75%);
+    display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 8px rgba(255,255,255,.14),0 0 0 16px rgba(255,255,255,.07),0 10px 24px rgba(0,20,80,.35);
+    transition:transform .15s ease;position:relative;
+}
+.play-btn:active{transform:scale(.94)}
+.play-btn svg{width:34px;height:34px;fill:#ffffff;stroke:#ffffff;stroke-width:2;stroke-linejoin:round}
+.play-btn .icon-pause{display:none}
+.play-btn.playing .icon-play{display:none}
+.play-btn.playing .icon-pause{display:block}
+body.dark-mode .play-btn{background:radial-gradient(circle at 35% 30%,#8b5cf6,#4c1d95 75%);box-shadow:0 0 0 8px rgba(124,58,237,.2),0 0 0 16px rgba(124,58,237,.1)}
+
+.progress-wrap{max-width:420px;margin:12px auto 0}
+.progress{position:relative;height:30px;display:flex;align-items:center;cursor:pointer;touch-action:none;width:100%}
+.progress-track{position:relative;width:100%;height:7px;background:var(--track);border-radius:999px;overflow:hidden}
+.progress-fill{position:absolute;top:0;bottom:0;left:0;width:0%;background:var(--fill);border-radius:999px}
+.progress-knob{position:absolute;top:50%;left:0%;width:16px;height:16px;border-radius:50%;background:#ffffff;box-shadow:0 0 8px rgba(0,0,0,.35);transform:translate(-50%,-50%);pointer-events:none;opacity:0}
 .progress:hover .progress-knob,.progress.dragging .progress-knob,.progress:focus-visible .progress-knob{opacity:1}
-.time{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:4px;padding:0 2px}
-.speed-controls{display:flex;justify-content:center;gap:8px;margin-top:5px;flex-wrap:wrap}
-.speed-btn{background:var(--speed-bg);border:1px solid var(--speed-border);color:var(--speed-text);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer}
-.speed-btn.active{background:#1e90ff;color:#fff;border-color:#1e90ff}
-body.dark-mode .speed-btn.active{background:#7c3aed;color:#fff;border-color:#a78bfa}
-.row-actions{display:flex;justify-content:space-around;align-items:center;padding:5px 0}
-.btn-neon{--c:#1e90ff;width:58px;height:58px;border-radius:50%;border:2px solid var(--c);background:#ffffff;box-shadow:0 4px 14px rgba(13,110,253,.2),inset 0 0 0 transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s ease}
-body.dark-mode .btn-neon{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.15),rgba(23,35,55,.85) 65%);box-shadow:0 0 12px var(--c),inset 0 0 8px var(--c)}
-.btn-neon:active{transform:scale(.92)}
-.btn-neon svg{width:26px;height:26px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn-neon.purple{--c:#a855f7}.btn-neon.green{--c:#22c55e}.btn-neon.blue{--c:#1e90ff}.btn-neon.red{--c:#ef4444}
-.btn-neon.green.recording{--c:#ef4444;box-shadow:0 0 15px rgba(239,68,68,.8);animation:pulse-mic 1.5s infinite}
-@keyframes pulse-mic{0%{box-shadow:0 0 12px rgba(239,68,68,.6)}50%{box-shadow:0 0 20px rgba(239,68,68,.9)}100%{box-shadow:0 0 12px rgba(239,68,68,.6)}}
-.btn-neon.purple .icon-pause{display:none}
-.btn-neon.purple.playing .icon-play{display:none}
-.btn-neon.purple.playing .icon-pause{display:block}
+.time{display:flex;justify-content:space-between;font-size:11px;color:#e0f2fe;font-variant-numeric:tabular-nums;margin-top:2px;padding:0 2px}
+body.dark-mode .time{color:#8aa0bd}
+
+/* VITESSES */
+.speed-bar{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:420px;margin:12px auto 0;
+    background:rgba(255,255,255,.16);padding:4px;border-radius:14px;
+}
+.speed-btn{
+    background:transparent;border:none;color:#ffffff;padding:7px 4px;border-radius:10px;
+    font-size:12px;font-weight:bold;cursor:pointer;
+}
+.speed-btn.active{background:#ffffff;color:#0052cc;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+body.dark-mode .speed-bar{background:#172337}
+body.dark-mode .speed-btn{color:#cbd5e1}
+body.dark-mode .speed-btn.active{background:#7c3aed;color:#ffffff}
+
+.status{color:var(--status);text-align:center;font-size:12px;margin-top:10px;font-weight:600;min-height:18px}
+body.dark-mode .status.loading{animation:pulse-text-dark 1.5s infinite}
+@keyframes pulse-text-dark{
+    0%{color:#22c55e}50%{color:#a78bfa}100%{color:#22c55e}
+}
+.status.loading{font-weight:bold}
+
+/* GRILLE 3x2 BOUTONS BAS */
+.bottom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.grid-btn{
+    background:var(--card);color:var(--tool-text);border:1px solid var(--card-border);
+    border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:5px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:var(--card-shadow);
+    transition:transform .12s ease,border-color .15s;min-height:68px;
+}
+.grid-btn:active{transform:scale(.95)}
+.grid-btn:hover{border-color:var(--blue)}
+.grid-btn .g-ico{font-size:19px;line-height:1}
+body.dark-mode .grid-btn{color:#e2e8f0}
+
+footer{text-align:center;color:#dbeafe;padding:14px 0 4px;font-size:11px}
+body.dark-mode footer{color:#64748b}
 
 /* MODALES */
-.modal-overlay{position:fixed;inset:0;background:rgba(11,18,32,.6);display:none;justify-content:center;align-items:center;z-index:100;backdrop-filter:blur(3px)}
+.modal-overlay{position:fixed;inset:0;background:rgba(2,12,40,.7);display:none;justify-content:center;align-items:center;z-index:100;backdrop-filter:blur(3px);padding:12px}
 .modal-overlay.active{display:flex}
-.modal-content{background:var(--card);border:1px solid var(--card-border);border-radius:16px;width:90%;max-width:500px;padding:20px;max-height:80vh;display:flex;flex-direction:column;color:var(--text)}
-.modal-content h2{margin-top:0;color:#1e90ff;font-size:20px;text-align:center}
+.modal-content{background:var(--card);border:1px solid var(--card-border);border-radius:20px;width:100%;max-width:500px;padding:20px;max-height:84vh;display:flex;flex-direction:column;color:var(--text);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.modal-content h2{margin-top:0;color:#0052cc;font-size:20px;text-align:center}
 body.dark-mode .modal-content h2{color:#22c55e}
-.library-list{flex-grow:1;overflow-y:auto;margin-bottom:15px;display:flex;flex-direction:column;gap:10px}
-.lib-item{background:var(--input-bg);border:1px solid var(--card-border);padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;border-left:5px solid transparent}
-.lib-item-text{flex-grow:1;cursor:pointer}
-.lib-item-title{font-weight:bold;color:var(--text);margin-bottom:4px;display:block}
+.modal-content label{display:block;margin:10px 0 5px;color:var(--label);font-size:13px;font-weight:700}
+.library-list{flex-grow:1;overflow-y:auto;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.lib-item{background:var(--input-bg);border:1px solid var(--card-border);padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;border-left:5px solid transparent}
+.lib-item-text{flex-grow:1;cursor:pointer;min-width:0}
+.lib-item-title{font-weight:bold;color:var(--text);margin-bottom:3px;display:block;word-break:break-word}
 .lib-item-date{font-size:11px;color:var(--muted)}
-.lib-actions{display:flex;gap:10px}
-.lib-btn{background:transparent;border:none;font-size:18px;cursor:pointer;padding:5px}
-.modal-close{background:#1e90ff;border:none;color:#fff;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
+.lib-actions{display:flex;gap:6px;flex-shrink:0}
+.lib-btn{background:transparent;border:none;font-size:18px;cursor:pointer;padding:4px}
+.modal-close{background:var(--blue);border:none;color:#fff;padding:12px;border-radius:12px;font-weight:bold;cursor:pointer;width:100%;font-size:14px}
 body.dark-mode .modal-close{background:#293951;color:#fff}
-.pause-modal{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:20px;width:90%;max-width:400px;text-align:center;box-shadow:0 0 20px rgba(30,144,255,.2)}
-.pause-modal h3{margin:0 0 10px;color:#1e90ff;font-size:20px}
+.btn-cancel{background:#93c5fd;color:#0b2b6b}
+body.dark-mode .btn-cancel{background:#293951;color:#fff}
+.pause-modal{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:20px;width:100%;max-width:400px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.pause-modal h3{margin:0 0 10px;color:#0052cc;font-size:20px}
 body.dark-mode .pause-modal h3{color:#22c55e}
-.pause-modal p{margin:0 0 20px;font-size:14px;color:var(--label-text);line-height:1.4}
+.pause-modal p{margin:0 0 18px;font-size:14px;color:var(--label);line-height:1.45}
+body.dark-mode .pause-modal p{color:#cbd5e1}
 .pause-actions{display:flex;gap:10px;justify-content:center}
-.pause-actions button{padding:12px 20px;border-radius:10px;border:none;font-weight:bold;font-size:14px;cursor:pointer}
-.btn-continue{background:#1e90ff;color:#fff}
-body.dark-mode .btn-continue{background:#7c3aed;color:#fff}
-.btn-rest{background:#e0f2fe;color:#0369a1;border:1px solid #93c5fd!important}
-body.dark-mode .btn-rest{background:#1e2a3d;color:#fff;border:1px solid #37465e!important}
-.status{color:var(--status-text);text-align:center;font-size:13px;margin-top:12px;font-weight:600}
-body.dark-mode .status{font-weight:normal}
-footer{text-align:center;color:var(--footer-text);padding:15px;font-size:12px}
+.pause-actions button{padding:12px 18px;border-radius:12px;border:none;font-weight:bold;font-size:14px;cursor:pointer}
+.btn-continue{background:var(--blue);color:#fff}
+.btn-rest{background:var(--input-bg);color:var(--label);border:1px solid var(--input-border)!important}
+body.dark-mode .btn-rest{color:#fff}
 
 /* FILTRES BIBLIOTHÈQUE */
 .library-filters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
-.library-filters .tool-btn.active{background:#1e90ff;color:#fff;border-color:#1e90ff}
-body.dark-mode .library-filters .tool-btn.active{background:#7c3aed;color:#fff;border-color:#a78bfa}
+.lib-filter-btn{background:var(--input-bg);border:1px solid var(--input-border);color:var(--label);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+.lib-filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
 
 /* STATISTIQUES */
-.stats-list{margin-bottom:20px;font-size:15px;display:flex;flex-direction:column;gap:12px}
-.stats-list p{margin:0;display:flex;justify-content:space-between;padding:0 10px;color:var(--label-text)}
-.stats-list strong{color:#1e90ff;font-size:18px}
+.stats-list{margin-bottom:18px;font-size:15px;display:flex;flex-direction:column;gap:12px}
+.stats-list p{margin:0;display:flex;justify-content:space-between;padding:0 8px;color:var(--label)}
+.stats-list strong{color:var(--blue);font-size:18px}
 body.dark-mode .stats-list strong{color:#22c55e}
 
-/* ANIMATION DU MESSAGE DE PATIENCE */
-@keyframes pulse-text {
-    0% { color: #1e90ff; text-shadow: 0 0 8px rgba(30, 144, 255, 0.4); }
-    50% { color: #0369a1; text-shadow: 0 0 8px rgba(3, 105, 161, 0.4); }
-    100% { color: #1e90ff; text-shadow: 0 0 8px rgba(30, 144, 255, 0.4); }
-}
-body.dark-mode .status.loading { animation: pulse-text 1.5s infinite; font-weight: bold; }
-.status.loading { font-weight: bold; }
-
 /* PLEIN ÉCRAN */
-body.fullscreen-mode header,body.fullscreen-mode #installContainer,body.fullscreen-mode #settingsPanel,body.fullscreen-mode .player-container,body.fullscreen-mode footer,body.fullscreen-mode .toolbar-actions .tool-btn:not(#expandBtn),body.fullscreen-mode .text-toolbar-label{display:none!important}
-body.fullscreen-mode .text-toolbar{position:fixed;top:10px;right:10px;z-index:1002;margin:0}
-body.fullscreen-mode .textarea-wrap{position:fixed;top:10px;left:10px;right:10px;bottom:10px;z-index:1001;min-height:auto}
-body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-layer{height:100%;resize:none}
-body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:40px;height:40px;font-size:20px;padding:0;border-radius:50%;display:grid;place-items:center}
-@media(max-width:380px){h1{font-size:24px}.btn-neon{width:50px;height:50px}.btn-neon svg{width:22px;height:22px}}
+body.fullscreen-mode header,body.fullscreen-mode #installContainer,body.fullscreen-mode #settingsPanel,body.fullscreen-mode .player-zone,body.fullscreen-mode .bottom-grid,body.fullscreen-mode footer,body.fullscreen-mode .boss-resume,body.fullscreen-mode .motivation-msg{display:none!important}
+body.fullscreen-mode .text-card-head{position:fixed;top:10px;left:10px;right:10px;z-index:1002;background:var(--card);padding:8px 12px;border-radius:14px;box-shadow:var(--card-shadow);margin:0}
+body.fullscreen-mode .panel{position:fixed;inset:10px;z-index:1001;margin:0;display:flex;flex-direction:column;padding-top:64px}
+body.fullscreen-mode .textarea-wrap{flex:1;display:flex}
+body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-layer{height:100%;min-height:0;resize:none}
+
+@media(max-width:360px){
+    h1{font-size:25px}
+    .settings-grid{gap:5px}
+    .field label{font-size:10px}
+    select{padding:9px 5px;font-size:12px}
+    .grid-btn{font-size:11px;padding:10px 4px}
+    .play-btn{width:68px;height:68px}
+    .dictate-center{width:72px;height:72px}
+}
 </style>
 </head>
 <body>
@@ -269,7 +380,7 @@ body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:
     <p id="subtitle">Ton assistant de lecture vocale</p>
 </header>
 
-<div class="motivation-msg" id="motivationMsg">Chargement...</div>
+<div class="motivation-msg" id="motivationMsg"><span class="mot-text">Chargement...</span></div>
 
 <div class="install-container" id="installContainer">
     <button class="install-btn" id="installBtn">📲 Installer l'application</button>
@@ -280,33 +391,52 @@ body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:
     <div class="boss-list" id="bossList"></div>
 </div>
 
+<!-- CARTE RÉGLAGES + MICRO CENTRAL -->
 <div class="panel" id="settingsPanel">
-    <label id="languageLabel" for="language">Langue</label>
-    <select id="language"><option value="fr">Français</option><option value="en">English</option></select>
-    <label id="voiceLabel" for="voice">Voix disponible</label>
-    <select id="voice"></select>
-    <label id="timerLabel" for="pauseTimer">Minuteur de pause</label>
-    <select id="pauseTimer">
-        <option value="0">Désactivé</option>
-        <option value="1">Toutes les 1 minute</option>
-        <option value="2">Toutes les 2 minutes</option>
-        <option value="5">Toutes les 5 minutes</option>
-    </select>
-    <label for="pitch"><span id="pitchLabel">Tonalité : </span><span id="pitchValue">1.0</span></label>
-    <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
+    <div class="mic-zone">
+        <button class="dictate-center" id="dictateBtn" type="button" aria-label="Dicter">
+            <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" /></svg>
+        </button>
+    </div>
+
+    <div id="settingsControls">
+        <div class="settings-grid">
+            <div class="field">
+                <label id="languageLabel" for="language">🌐 Langue</label>
+                <select id="language"><option value="fr">Français</option><option value="en">English</option></select>
+            </div>
+            <div class="field">
+                <label id="voiceLabel" for="voice">👤 Voix</label>
+                <select id="voice"><option value="">⏳ Chargement des voix...</option></select>
+            </div>
+            <div class="field">
+                <label id="timerLabel" for="pauseTimer">⏱️ Minuteur</label>
+                <select id="pauseTimer">
+                    <option value="0">Désactivé</option>
+                    <option value="1">1 min</option>
+                    <option value="2">2 min</option>
+                    <option value="5">5 min</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="pitch-row">
+            <label for="pitch"><span id="pitchLabel">🎚️ Tonalité</span></label>
+            <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
+            <span class="pitch-val" id="pitchValue">1.0</span>
+        </div>
+    </div>
 </div>
 
+<!-- CARTE TEXTE -->
 <div class="panel">
-    <div class="text-toolbar">
-        <span class="text-toolbar-label" id="textLabel">Écris ou colle ton texte :</span>
-        <div class="toolbar-actions">
-            <button class="tool-btn" id="saveBtn" title="Sauvegarder ce cours">💾 Sauver</button>
-            <button class="tool-btn" id="importBtn" title="Importer un fichier .txt">📥 Importer</button>
-            <button class="tool-btn" id="libraryBtn" title="Voir mes cours">📂 Cours</button>
-            <button class="tool-btn" id="statsBtn" title="Voir mes statistiques">📊 Stats</button>
-            <button class="tool-btn" id="expandBtn" title="Agrandir la zone de texte" aria-label="Plein écran">⛶</button>
-            <button class="tool-btn" id="shareAppBtn" title="Partager l'application">📤 Partager</button>
-            <button class="tool-btn" id="schoolBtn" title="Ouvrir le site d'épreuves">🏫 École</button>
+    <div class="text-card-head">
+        <span class="text-card-title" id="textLabel">📝 Écris ou colle ton texte</span>
+        <div class="text-card-tools">
+            <span class="char-counter" id="charCounter">0 / 20000</span>
+            <button class="icon-tool" id="statsBtn" title="Statistiques" aria-label="Statistiques">📊</button>
+            <button class="icon-tool" id="expandBtn" title="Plein écran" aria-label="Plein écran">⛶</button>
+            <button class="icon-tool danger" id="clearBtn" title="Effacer" aria-label="Effacer">🗑️</button>
         </div>
     </div>
     <input type="file" id="fileInput" accept=".txt" style="display:none">
@@ -314,44 +444,44 @@ body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:
         <div class="highlight-layer" id="highlightLayer" aria-hidden="true"></div>
         <textarea id="textInput" maxlength="20000" placeholder="Tape ton texte..."></textarea>
     </div>
-
     <div class="estimated-time" id="estimatedTime"></div>
+</div>
 
-    <div class="player-container">
-        <div class="row-play">
-            <button class="btn-neon purple" id="playBtn" type="button" aria-label="Lire">
-                <svg class="icon-play" viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19" /></svg>
-                <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-            </button>
-            <div class="player-main">
-                <div class="progress" id="progressBar" role="slider" tabindex="0" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                    <div class="progress-track">
-                        <div class="progress-fill" id="progressFill"></div>
-                        <div class="progress-knob" id="progressKnob"></div>
-                    </div>
-                </div>
-                <div class="time"><span id="timeCurrent">0:00</span><span id="timeTotal">0:00</span></div>
+<!-- LECTEUR -->
+<div class="player-zone">
+    <button class="play-btn" id="playBtn" type="button" aria-label="Lire">
+        <svg class="icon-play" viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19" /></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    </button>
+
+    <div class="progress-wrap">
+        <div class="progress" id="progressBar" role="slider" tabindex="0" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+                <div class="progress-knob" id="progressKnob"></div>
             </div>
         </div>
-        <div class="speed-controls">
-            <button class="speed-btn" data-speed="0.5">x0.5</button>
-            <button class="speed-btn active" data-speed="1">x1</button>
-            <button class="speed-btn" data-speed="1.5">x1.5</button>
-            <button class="speed-btn" data-speed="2">x2</button>
-        </div>
-        <div class="row-actions">
-            <button class="btn-neon green" id="dictateBtn" type="button" aria-label="Dicter">
-                <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" /></svg>
-            </button>
-            <button class="btn-neon blue" id="translateBtn" type="button" aria-label="Traduire">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
-            </button>
-            <button class="btn-neon red" id="clearBtn" type="button" aria-label="Effacer">
-                <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14" /></svg>
-            </button>
-        </div>
+        <div class="time"><span id="timeCurrent">0:00</span><span id="timeTotal">0:00</span></div>
     </div>
+
+    <div class="speed-bar">
+        <button class="speed-btn" data-speed="0.5">0.5x</button>
+        <button class="speed-btn active" data-speed="1">1x</button>
+        <button class="speed-btn" data-speed="1.5">1.5x</button>
+        <button class="speed-btn" data-speed="2">2x</button>
+    </div>
+
     <div class="status" id="status" role="status" aria-live="polite">● Prêt</div>
+</div>
+
+<!-- GRILLE 6 BOUTONS -->
+<div class="bottom-grid">
+    <button class="grid-btn" id="saveBtn"><span class="g-ico">💾</span><span>Sauver</span></button>
+    <button class="grid-btn" id="importBtn"><span class="g-ico">📥</span><span>Importer</span></button>
+    <button class="grid-btn" id="libraryBtn"><span class="g-ico">📂</span><span>Cours</span></button>
+    <button class="grid-btn" id="translateBtn"><span class="g-ico">🌐</span><span>Traduire</span></button>
+    <button class="grid-btn" id="shareAppBtn"><span class="g-ico">📤</span><span>Partager</span></button>
+    <button class="grid-btn" id="schoolBtn"><span class="g-ico">🏫</span><span>École</span></button>
 </div>
 
 <footer>JUNIOR © 2026<br>Assistant personnel</footer>
@@ -374,8 +504,8 @@ body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:
             <option value="Langues">Langues</option>
         </select>
         <div style="display:flex; gap:10px; margin-top:15px;">
-            <button class="modal-close" id="cancelSaveBtn" style="background:#93c5fd;color:#0369a1;">Annuler</button>
-            <button class="modal-close" id="confirmSaveBtn" style="background:#1e90ff;">Sauvegarder</button>
+            <button class="modal-close btn-cancel" id="cancelSaveBtn">Annuler</button>
+            <button class="modal-close" id="confirmSaveBtn">Sauvegarder</button>
         </div>
     </div>
 </div>
@@ -417,15 +547,15 @@ body.fullscreen-mode #expandBtn{background:#dc2626;color:#fff;border:none;width:
 </div>
 
 <script>
-/* ===== BASE : helpers, textes, état global (tout en haut) ===== */
+/* ===== BASE : helpers, textes, état global ===== */
 const $ = id => document.getElementById(id);
 const WELCOME_FR = "Salut collègue ! 👋 Je suis JUNIOR, ton ASSISTANT. Installe-toi, tu es ici chez toi. 🏡 Je suis là pour t'accompagner à ton rythme, sans pression. Colle ou écris ton cours ci-dessous, puis clique sur ▶️ et je te le lis à voix haute (même sans internet). Tu peux aussi me parler avec le micro 🎤. Je crois en toi, ensemble on va y arriver ! 💪";
 const WELCOME_EN = "Hey colleague! 👋 I'm JUNIOR, your ASSISTANT. Make yourself at home. 🏡 I'm here to support you at your own pace, without pressure. Paste or type your course below, then click ▶️ and I'll read it aloud (even without internet). You can also talk to me using the mic 🎤. I believe in you, together we'll make it! 💪";
 const isWelcome = v => { v = (v || "").trim(); return v === WELCOME_FR || v === WELCOME_EN || v.includes("Bienvenue sur JUNIOR") || v.includes("Welcome to JUNIOR"); };
 
 const translations = {
-    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "Langue", voiceLabel: "Voix disponible", timerLabel: "Minuteur de pause", pitchLabel: "Tonalité : ", textLabel: "Écris ou colle ton texte :", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", loadingVoices: "⏳ Chargement des voix...", save: "Sauver", import: "Importer", courses: "Cours", stats: "Stats", share: "Partager", school: "École", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours", instBtn: "📲 Installer l'application", placeholder: "Tape ton texte..." },
-    en: { subtitle: "Your voice reading assistant", languageLabel: "Language", voiceLabel: "Available voice", timerLabel: "Pause timer", pitchLabel: "Pitch : ", textLabel: "Type or paste text:", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", loadingVoices: "⏳ Loading voices...", save: "Save", import: "Import", courses: "Courses", stats: "Stats", share: "Share", school: "School", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My courses", instBtn: "📲 Install App", placeholder: "Type your text..." }
+    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "🌐 Langue", voiceLabel: "👤 Voix", timerLabel: "⏱️ Minuteur", pitchLabel: "🎚️ Tonalité", textLabel: "📝 Écris ou colle ton texte", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", loadingVoices: "⏳ Chargement...", save: "Sauver", import: "Importer", courses: "Cours", stats: "Stats", translate: "Traduire", share: "Partager", school: "École", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours", instBtn: "📲 Installer l'application", placeholder: "Tape ou colle ton texte ici..." },
+    en: { subtitle: "Your voice reading assistant", languageLabel: "🌐 Language", voiceLabel: "👤 Voice", timerLabel: "⏱️ Timer", pitchLabel: "🎚️ Pitch", textLabel: "📝 Type or paste text", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", loadingVoices: "⏳ Loading...", save: "Save", import: "Import", courses: "Courses", stats: "Stats", translate: "Translate", share: "Share", school: "School", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My courses", instBtn: "📲 Install App", placeholder: "Type or paste your text here..." }
 };
 const language = () => $("language").value;
 const t = key => translations[language()][key];
@@ -453,6 +583,11 @@ let voiceRetryCount = 0;
 
 function vibrate() { if (navigator.vibrate) navigator.vibrate(40); }
 
+function updateCharCounter() {
+    const el = $("charCounter");
+    if (el && textarea) el.textContent = textarea.value.length + " / 20000";
+}
+
 function saveStat(key, amount) {
     let val = parseInt(safeGet('junior_stat_' + key) || '0');
     safeSet('junior_stat_' + key, val + amount);
@@ -468,43 +603,41 @@ function addReadingTime() {
 /* ===== MESSAGES MOTIVANTS ===== */
 const motivationalMessages = {
     fr: [
-        { text: "Ne compare pas ton chapitre 1 à leur chapitre 10. Avance à ton rythme.", color: "#22c55e" },
-        { text: "La fatigue est temporaire, la fierté est éternelle.", color: "#a855f7" },
-        { text: "Chaque page lue aujourd'hui est une note en plus demain.", color: "#38bdf8" },
-        { text: "Le succès est la somme de petits efforts répétés chaque jour.", color: "#f59e0b" },
-        { text: "Le succès n'est pas une destination, c'est un voyage. Continue.", color: "#ef4444" },
-        { text: "Ton cerveau est une éponge. Plus tu lis, plus il absorbe.", color: "#06b6d4" },
-        { text: "15 minutes par jour aujourd'hui valent mieux que 5 heures la veille de l'examen.", color: "#84cc16" },
-        { text: "Sois plus fort que ta meilleure excuse.", color: "#6366f1" },
-        { text: "La discipline est le pont entre tes objectifs et tes résultats.", color: "#eab308" },
-        { text: "Chaque effort compte. Tu construis ton futur, un mot à la fois.", color: "#d946ef" }
+        { text: "Ne compare pas ton chapitre 1 à leur chapitre 10. Avance à ton rythme.", color: "#0052cc", darkColor: "#93c5fd" },
+        { text: "La fatigue est temporaire, la fierté est éternelle.", color: "#7c3aed", darkColor: "#c4b5fd" },
+        { text: "Chaque page lue aujourd'hui est une note en plus demain.", color: "#0284c7", darkColor: "#7dd3fc" },
+        { text: "Le succès est la somme de petits efforts répétés chaque jour.", color: "#d97706", darkColor: "#fcd34d" },
+        { text: "Le succès n'est pas une destination, c'est un voyage. Continue.", color: "#dc2626", darkColor: "#fca5a5" },
+        { text: "Ton cerveau est une éponge. Plus tu lis, plus il absorbe.", color: "#0891b2", darkColor: "#67e8f9" },
+        { text: "15 minutes par jour aujourd'hui valent mieux que 5 heures la veille de l'examen.", color: "#65a30d", darkColor: "#bef264" },
+        { text: "Sois plus fort que ta meilleure excuse.", color: "#4f46e5", darkColor: "#a5b4fc" },
+        { text: "La discipline est le pont entre tes objectifs et tes résultats.", color: "#ca8a04", darkColor: "#fde047" },
+        { text: "Chaque effort compte. Tu construis ton futur, un mot à la fois.", color: "#c026d3", darkColor: "#f0abfc" }
     ],
     en: [
-        { text: "Don't compare your chapter 1 to their chapter 10. Move at your own pace.", color: "#22c55e" },
-        { text: "Fatigue is temporary, pride is eternal.", color: "#a855f7" },
-        { text: "Every page read today is a better grade tomorrow.", color: "#38bdf8" },
-        { text: "Success is the sum of small efforts repeated day in and day out.", color: "#f59e0b" },
-        { text: "Success is not a destination, it's a journey. Keep going.", color: "#ef4444" },
-        { text: "Your brain is a sponge. The more you read, the more it absorbs.", color: "#06b6d4" },
-        { text: "15 minutes a day today is better than 5 hours the night before the exam.", color: "#84cc16" },
-        { text: "Be stronger than your best excuse.", color: "#6366f1" },
-        { text: "Discipline is the bridge between your goals and your results.", color: "#eab308" },
-        { text: "Every effort counts. You are building your future, one word at a time.", color: "#d946ef" }
+        { text: "Don't compare your chapter 1 to their chapter 10. Move at your own pace.", color: "#0052cc", darkColor: "#93c5fd" },
+        { text: "Fatigue is temporary, pride is eternal.", color: "#7c3aed", darkColor: "#c4b5fd" },
+        { text: "Every page read today is a better grade tomorrow.", color: "#0284c7", darkColor: "#7dd3fc" },
+        { text: "Success is the sum of small efforts repeated day in and day out.", color: "#d97706", darkColor: "#fcd34d" },
+        { text: "Success is not a destination, it's a journey. Keep going.", color: "#dc2626", darkColor: "#fca5a5" },
+        { text: "Your brain is a sponge. The more you read, the more it absorbs.", color: "#0891b2", darkColor: "#67e8f9" },
+        { text: "15 minutes a day today is better than 5 hours the night before the exam.", color: "#65a30d", darkColor: "#bef264" },
+        { text: "Be stronger than your best excuse.", color: "#4f46e5", darkColor: "#a5b4fc" },
+        { text: "Discipline is the bridge between your goals and your results.", color: "#ca8a04", darkColor: "#fde047" },
+        { text: "Every effort counts. You are building your future, one word at a time.", color: "#c026d3", darkColor: "#f0abfc" }
     ]
 };
 function updateMotivationMessage() {
     const msgs = motivationalMessages[language()] || motivationalMessages.fr;
     const msg = msgs[currentMsgIndex % msgs.length];
     const el = $("motivationMsg");
+    const isDark = document.body.classList.contains("dark-mode");
     el.style.opacity = 0;
     setTimeout(() => {
-        const isDark = document.body.classList.contains("dark-mode");
-        el.textContent = msg.text;
-        el.style.color = msg.color;
-        el.style.borderColor = msg.color;
-        el.style.background = isDark ? msg.color + "1A" : "#ffffff";
+        const c = isDark ? msg.darkColor : msg.color;
+        el.innerHTML = `<span class="mot-text" style="color:${c}">${msg.text}</span>`;
         el.style.opacity = 1;
-    }, 500);
+    }, 400);
     currentMsgIndex++;
 }
 updateMotivationMessage();
@@ -574,7 +707,7 @@ function renderBossResume() {
         const a = document.createElement("div"); a.className = "boss-item-title"; a.textContent = item.title;
         const b = document.createElement("div"); b.className = "boss-item-date"; b.textContent = item.date;
         w.append(a, b);
-        const s = document.createElement("span"); s.style.color = "#1e90ff"; s.style.fontWeight = "bold"; s.textContent = t("resumeBtn");
+        const s = document.createElement("span"); s.style.color = "#0052cc"; s.style.fontWeight = "bold"; s.textContent = t("resumeBtn");
         d.append(w, s);
         d.onclick = () => { vibrate(); openText(item.text); window.scrollTo({ top: 0, behavior: 'smooth' }); };
         l.appendChild(d);
@@ -593,7 +726,7 @@ function renderLibrary() {
     const subjects = ["Tout", ...new Set(library.map(item => item.subject || "Général"))];
     subjects.forEach(sub => {
         const btn = document.createElement("button");
-        btn.className = "tool-btn" + (currentFilter === sub ? " active" : "");
+        btn.className = "lib-filter-btn" + (currentFilter === sub ? " active" : "");
         btn.textContent = sub;
         btn.onclick = () => { currentFilter = sub; renderLibrary(); };
         filtersEl.appendChild(btn);
@@ -687,7 +820,7 @@ $("ecoBtn").addEventListener("click", () => {
 });
 $("focusBtn").addEventListener("click", () => {
     vibrate();
-    const hidden = $("settingsPanel").classList.toggle("hidden");
+    const hidden = $("settingsControls").classList.toggle("hidden");
     $("eyeOpen").style.display = hidden ? "none" : "block";
     $("eyeClosed").style.display = hidden ? "block" : "none";
 });
@@ -710,13 +843,13 @@ $("schoolBtn").addEventListener("click", () => {
     }
 
     const btn = $("schoolBtn");
-    const originalText = btn.textContent;
+    const originalHTML = btn.innerHTML;
     const originalStatus = $("status").textContent;
     const originalStatusClass = $("status").className;
 
     btn.disabled = true;
     btn.style.opacity = "0.5";
-    btn.textContent = L("⏳ Un instant...", "⏳ One moment...");
+    btn.innerHTML = `<span class="g-ico">⏳</span><span>Un instant...</span>`;
     $("status").textContent = L("● Ouverture du site dans un nouvel onglet... 🌐", "● Opening the website in a new tab... 🌐");
     $("status").classList.add("loading");
 
@@ -727,7 +860,7 @@ $("schoolBtn").addEventListener("click", () => {
     setTimeout(() => {
         btn.disabled = false;
         btn.style.opacity = "1";
-        btn.textContent = originalText;
+        btn.innerHTML = originalHTML;
         $("status").textContent = originalStatus;
         $("status").className = originalStatusClass;
     }, 5000);
@@ -801,11 +934,13 @@ $("btnRest").addEventListener("click", () => {
 function autoSave() {
     if (!isWelcome(textarea.value)) safeSet('junior_savvy_autosave', textarea.value);
     updateEstimatedTime();
+    updateCharCounter();
 }
 function loadAutoSave() {
     const saved = safeGet('junior_savvy_autosave');
     if (saved && saved.trim().length > 0) { textarea.value = saved; hasClearedWelcome = true; }
     updateEstimatedTime();
+    updateCharCounter();
 }
 function saveReadingPosition() {
     if (preparedText) safeSet('junior_savvy_lastpos', JSON.stringify({ text: preparedText, chunkIndex, chunkOffset, progress }));
@@ -841,7 +976,7 @@ function afterTextChange() {
 }
 function openText(txt) {
     textarea.value = txt; hasClearedWelcome = true;
-    afterTextChange(); prepareText(); setProgress(0);
+    afterTextChange(); prepareText(); setProgress(0); updateCharCounter();
 }
 
 /* ===== IMPORT ===== */
@@ -928,23 +1063,28 @@ $("translateBtn").addEventListener("click", async () => {
         textarea.value = hasSel ? textarea.value.substring(0, start) + out + textarea.value.substring(end) : out;
         hasClearedWelcome = true; afterTextChange();
     } catch (err) { alert(L("Erreur de connexion.", "Connection error.")); updateUI(); }
-    finally { $("translateBtn").style.opacity = "1"; $("translateBtn").disabled = false; }
+    finally { $("translateBtn").style.opacity = "1"; $("translateBtn").disabled = false; updateCharCounter(); }
 });
 
 /* ===== LECTURE VOCALE ===== */
 function loadVoices() {
-    if (!("speechSynthesis" in window)) return;
+    if (!("speechSynthesis" in window)) {
+        $("voice").innerHTML = `<option value="">${t("noVoice")}</option>`;
+        return;
+    }
     const previous = $("voice").value;
     voices = speechSynthesis.getVoices();
 
-    if (voices.length === 0 && voiceRetryCount < 40) {
-        voiceRetryCount++;
-        const select = $("voice");
-        if (select.options.length === 0 || select.options[0].text.includes("Aucune") || select.options[0].text.includes("Chargement")) {
-            select.innerHTML = `<option value="">${t("loadingVoices")}</option>`;
+    if (voices.length === 0) {
+        if (voiceRetryCount < 40) {
+            voiceRetryCount++;
+            $("voice").innerHTML = `<option value="">${t("loadingVoices")}</option>`;
+            setTimeout(loadVoices, 500);
+            return;
+        } else {
+            $("voice").innerHTML = `<option value="">${t("noVoice")}</option>`;
+            return;
         }
-        setTimeout(loadVoices, 500);
-        return;
     }
     voiceRetryCount = 0;
 
@@ -1183,7 +1323,7 @@ function clearText() {
     chunks = []; chunkStarts = []; totalChars = 0; preparedText = ""; estDuration = 0;
     textarea.value = "";
     safeDel('junior_savvy_autosave'); safeDel('junior_savvy_lastpos');
-    setProgress(0); updateUI(); updateEstimatedTime();
+    setProgress(0); updateUI(); updateEstimatedTime(); updateCharCounter();
 }
 
 /* ===== LANGUE ===== */
@@ -1196,12 +1336,14 @@ function updateLanguage() {
     $("pitchLabel").textContent = t("pitchLabel");
     $("textLabel").textContent = t("textLabel");
     textarea.placeholder = t("placeholder");
-    $("saveBtn").textContent = `💾 ${t("save")}`;
-    $("importBtn").textContent = `📥 ${t("import")}`;
-    $("libraryBtn").textContent = `📂 ${t("courses")}`;
-    $("statsBtn").textContent = `📊 ${t("stats")}`;
-    $("shareAppBtn").textContent = `📤 ${t("share")}`;
-    $("schoolBtn").textContent = `🏫 ${t("school")}`;
+    $("saveBtn").querySelector("span:last-child").textContent = t("save");
+    $("importBtn").querySelector("span:last-child").textContent = t("import");
+    $("libraryBtn").querySelector("span:last-child").textContent = t("courses");
+    $("translateBtn").querySelector("span:last-child").textContent = t("translate");
+    $("shareAppBtn").querySelector("span:last-child").textContent = t("share");
+    $("schoolBtn").querySelector("span:last-child").textContent = t("school");
+    $("statsBtn").title = t("stats");
+    $("statsBtn").setAttribute("aria-label", t("stats"));
     $("closeLibraryBtn").textContent = t("close");
     $("pauseModalTitle").textContent = t("pauseTitle");
     $("pauseModalDesc").textContent = t("pauseDesc");
@@ -1223,7 +1365,7 @@ $("language").addEventListener("change", updateLanguage);
 $("pitch").addEventListener("input", () => { $("pitchValue").textContent = Number($("pitch").value).toFixed(1); });
 textarea.addEventListener("focus", () => {
     if (!hasClearedWelcome && isWelcome(textarea.value)) {
-        textarea.value = ""; hasClearedWelcome = true; preparedText = ""; setProgress(0); updateEstimatedTime();
+        textarea.value = ""; hasClearedWelcome = true; preparedText = ""; setProgress(0); updateEstimatedTime(); updateCharCounter();
     }
 });
 textarea.addEventListener("input", () => {
@@ -1258,10 +1400,10 @@ window.addEventListener('load', trackNewUser);
 if (safeGet("junior_theme_dark") === "1") document.body.classList.add("dark-mode");
 textarea.value = L(WELCOME_FR, WELCOME_EN);
 if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
-updateLanguage(); setProgress(0); loadAutoSave(); restoreReadingPosition(); updateEstimatedTime();
+updateLanguage(); setProgress(0); loadAutoSave(); restoreReadingPosition(); updateEstimatedTime(); updateCharCounter();
 </script>
 
 <script data-goatcounter="https://juniorjsk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 </body>
-    </html>
+</html>
