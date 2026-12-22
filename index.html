@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="./icon-512.png">
 <meta property="og:title" content="JUNIOR">
 <meta property="og:description" content="Ton assistant de lecture vocale.">
-<meta property="og:image" content="https://juniorjsk.github.io/Junior-jsk.github.io/icon-512.png">
+<meta property="og:image" content="https://juniorjsk.github.io/Junior-Jsk.github.io/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:type" content="website">
@@ -24,8 +24,8 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://juniorjsk.github.io/Junior-jsk.github.io/#website",
-      "url": "https://juniorjsk.github.io/Junior-jsk.github.io/",
+      "@id": "https://juniorjsk.github.io/Junior-Jsk.github.io/#website",
+      "url": "https://juniorjsk.github.io/Junior-Jsk.github.io/",
       "name": "JUNIOR",
       "alternateName": "ASSISTANT JUNIOR",
       "description": "Assistant de lecture vocale et d'apprentissage hors-ligne.",
@@ -33,11 +33,11 @@
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://juniorjsk.github.io/Junior-jsk.github.io/#app",
+      "@id": "https://juniorjsk.github.io/Junior-Jsk.github.io/#app",
       "name": "ASSISTANT JUNIOR",
       "operatingSystem": "Android, iOS, Windows",
       "applicationCategory": "EducationalApplication",
-      "url": "https://juniorjsk.github.io/Junior-jsk.github.io/",
+      "url": "https://juniorjsk.github.io/Junior-Jsk.github.io/",
       "description": "Créateur de l'application ASSISTANT JUNIOR",
       "author": {
         "@type": "Person",
@@ -419,11 +419,11 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
     <p id="subtitle">Ton assistant de lecture vocale</p>
 </header>
 
-<div class="motivation-msg" id="motivationMsg"><span class="mot-text">Chargement...</span></div>
-
 <div class="install-container" id="installContainer">
     <button class="install-btn" id="installBtn">📲 Installer l'application</button>
 </div>
+
+<div class="motivation-msg" id="motivationMsg"><span class="mot-text">Chargement...</span></div>
 
 <div class="boss-resume" id="bossResume">
     <div class="boss-title" id="bossTitle">👋 Salut collègue ! On reprend où on s'est arrêté ?</div>
@@ -605,6 +605,27 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
             Profil GitHub : <a href="https://github.com/juniorjsk" target="_blank" rel="noopener" style="color:var(--blue);">juniorjsk</a>
         </p>
         <button class="modal-close" id="closeAboutBtn">Fermer</button>
+    </div>
+</div>
+
+<!-- MODAL AIDE INSTALLATION -->
+<div class="modal-overlay" id="installHelpModal">
+    <div class="modal-content">
+        <h2>📲 Installer ASSISTANT JUNIOR</h2>
+        <p style="margin:0 0 10px;line-height:1.5;font-size:14px;">
+            <strong>Sur Android (Chrome) :</strong><br>
+            1. Appuie sur les 3 points <strong>⋮</strong> en haut à droite.<br>
+            2. Choisis <strong>« Installer l'application »</strong> (ou « Ajouter à l'écran d'accueil »).
+        </p>
+        <p style="margin:0 0 10px;line-height:1.5;font-size:14px;">
+            <strong>Sur iPhone (Safari) :</strong><br>
+            1. Appuie sur l'icône <strong>Partager</strong> (carré avec une flèche).<br>
+            2. Choisis <strong>« Sur l'écran d'accueil »</strong> puis <strong>Ajouter</strong>.
+        </p>
+        <p style="margin:0 0 14px;line-height:1.5;font-size:13px;color:var(--muted);">
+            Une fois installée, l'application s'ouvre en plein écran et fonctionne même sans internet.
+        </p>
+        <button class="modal-close" id="closeInstallHelpBtn">Fermer</button>
     </div>
 </div>
 
@@ -858,7 +879,15 @@ $("confirmSaveBtn").addEventListener("click", () => {
 
 $("libraryBtn").addEventListener("click", () => { vibrate(); currentFilter = "Tout"; renderLibrary(); $("libraryModal").classList.add("active"); });
 $("closeLibraryBtn").addEventListener("click", () => { vibrate(); $("libraryModal").classList.remove("active"); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") { $("libraryModal").classList.remove("active"); $("statsModal").classList.remove("active"); $("saveModal").classList.remove("active"); $("aboutModal").classList.remove("active"); } });
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+        $("libraryModal").classList.remove("active");
+        $("statsModal").classList.remove("active");
+        $("saveModal").classList.remove("active");
+        $("aboutModal").classList.remove("active");
+        $("installHelpModal").classList.remove("active");
+    }
+});
 
 /* STATISTIQUES */
 $("statsBtn").addEventListener("click", () => {
@@ -902,7 +931,7 @@ $("expandBtn").addEventListener("click", () => {
 });
 $("shareAppBtn").addEventListener("click", async () => {
     vibrate();
-    const data = { title: 'JUNIOR', text: 'Découvre JUNIOR !', url: 'https://juniorjsk.github.io/Junior-jsk.github.io/' };
+    const data = { title: 'JUNIOR', text: 'Découvre JUNIOR !', url: 'https://juniorjsk.github.io/Junior-Jsk.github.io/' };
     try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); alert(L("Lien copié !", "Link copied!")); } } catch (err) {}
 });
 
@@ -937,20 +966,41 @@ $("schoolBtn").addEventListener("click", () => {
     }, 5000);
 });
 
-/* ===== INSTALLATION PWA ===== */
+/* ===== INSTALLATION PWA (AMÉLIORÉE v47) ===== */
 const installContainer = $('installContainer');
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-if (!isStandalone) {
-    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installContainer.style.display = 'block'; });
+
+if (isStandalone) {
+    installContainer.style.display = 'none';
+} else {
+    installContainer.style.display = 'block';
+    window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installContainer.style.display = 'block';
+    });
 }
+
 $('installBtn').addEventListener('click', async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') installContainer.style.display = 'none';
-    deferredPrompt = null;
+    vibrate();
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') installContainer.style.display = 'none';
+        deferredPrompt = null;
+    } else {
+        $('installHelpModal').classList.add('active');
+    }
 });
-window.addEventListener('appinstalled', () => { installContainer.style.display = 'none'; });
+
+$('closeInstallHelpBtn').addEventListener('click', () => {
+    $('installHelpModal').classList.remove('active');
+});
+
+window.addEventListener('appinstalled', () => {
+    installContainer.style.display = 'none';
+    $('installHelpModal').classList.remove('active');
+});
 
 /* ===== WAKE LOCK ===== */
 async function requestWakeLock() {
