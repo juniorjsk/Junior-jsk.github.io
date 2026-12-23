@@ -17,7 +17,6 @@
 <meta property="og:image:height" content="512">
 <meta property="og:type" content="website">
 <title>JUNIOR</title>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,155 +38,62 @@
       "applicationCategory": "EducationalApplication",
       "url": "https://juniorjsk.github.io/Junior-Jsk.github.io/",
       "description": "Créateur de l'application ASSISTANT JUNIOR",
-      "author": {
-        "@type": "Person",
-        "name": "SAVY Kokou Emmanuel Junior",
-        "url": "https://github.com/juniorjsk"
-      },
-      "creator": {
-        "@type": "Person",
-        "name": "SAVY Kokou Emmanuel Junior",
-        "url": "https://github.com/juniorjsk"
-      }
+      "author": { "@type": "Person", "name": "SAVY Kokou Emmanuel Junior", "url": "https://github.com/juniorjsk" },
+      "creator": { "@type": "Person", "name": "SAVY Kokou Emmanuel Junior", "url": "https://github.com/juniorjsk" }
     }
   ]
 }
 </script>
-
 <style>
 *{box-sizing:border-box}
 body{
-    --bg1:#0066ff;
-    --bg2:#003cb3;
-    --text:#0f172a;
-    --title:#ffffff;
-    --sub:#dbeafe;
-    --card:#ffffff;
-    --card-border:#dbeafe;
-    --card-shadow:0 8px 24px rgba(0,20,80,.22);
-    --input-bg:#f5f9ff;
-    --input-border:#bfdbfe;
-    --input-text:#0f172a;
-    --label:#1e3a8a;
-    --muted:#64748b;
-    --blue:#0066ff;
-    --blue-dark:#0047b3;
-    --tool-text:#0052cc;
-    --textarea-bg:#f8fbff;
-    --textarea-border:#bfdbfe;
-    --track:rgba(255,255,255,.35);
-    --fill:#ffffff;
-    --mark:#bfdbfe;
-    --status:#ffffff;
+    --bg1:#0066ff;--bg2:#003cb3;--text:#0f172a;--title:#ffffff;--sub:#dbeafe;
+    --card:#ffffff;--card-border:#dbeafe;--card-shadow:0 8px 24px rgba(0,20,80,.22);
+    --input-bg:#f5f9ff;--input-border:#bfdbfe;--input-text:#0f172a;--label:#1e3a8a;
+    --muted:#64748b;--blue:#0066ff;--blue-dark:#0047b3;--tool-text:#0052cc;
+    --textarea-bg:#f8fbff;--textarea-border:#bfdbfe;--track:rgba(255,255,255,.35);
+    --fill:#ffffff;--mark:#bfdbfe;--status:#ffffff;
     margin:0;padding:14px 12px 24px;background:linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--text);font-family:Arial,sans-serif;color-scheme:light;transition:background .3s,color .3s;
 }
 body.dark-mode{
-    --bg1:#0b1220;
-    --bg2:#0b1220;
-    --text:#ffffff;
-    --title:#ffffff;
-    --sub:#9ca3af;
-    --card:#172337;
-    --card-border:#293951;
-    --card-shadow:none;
-    --input-bg:#0b1220;
-    --input-border:#37465e;
-    --input-text:#ffffff;
-    --label:#cbd5e1;
-    --muted:#8aa0bd;
-    --blue:#7c3aed;
-    --blue-dark:#5b21b6;
-    --tool-text:#ffffff;
-    --textarea-bg:#0b1220;
-    --textarea-border:#7c3aed;
-    --track:#293951;
-    --fill:#22c55e;
-    --mark:#22c55e;
-    --status:#4ade80;
+    --bg1:#0b1220;--bg2:#0b1220;--text:#ffffff;--title:#ffffff;--sub:#9ca3af;
+    --card:#172337;--card-border:#293951;--card-shadow:none;--input-bg:#0b1220;
+    --input-border:#37465e;--input-text:#ffffff;--label:#cbd5e1;--muted:#8aa0bd;
+    --blue:#7c3aed;--blue-dark:#5b21b6;--tool-text:#ffffff;--textarea-bg:#0b1220;
+    --textarea-border:#7c3aed;--track:#293951;--fill:#22c55e;--mark:#22c55e;--status:#4ade80;
     color-scheme:dark;
 }
 .container{max-width:650px;margin:auto;position:relative}
 button:focus-visible,.progress:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
 .hidden{display:none!important}
-
-/* MISE À JOUR */
 .update-btn{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:linear-gradient(145deg,#22c55e,#16a34a);color:#fff;padding:12px 20px;border:none;border-radius:30px;font-weight:bold;font-size:14px;box-shadow:0 4px 15px rgba(34,197,94,.5);cursor:pointer;z-index:9999;animation:pulse-update 2s infinite;text-align:center;max-width:92%}
 .update-btn:active{transform:translateX(-50%) scale(.95)}
 @keyframes pulse-update{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{box-shadow:0 0 0 15px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-
-/* INSTALLER */
 .install-container{text-align:center;margin-bottom:12px;display:none}
 .install-btn{background:#ffffff;color:#0052cc;padding:10px 18px;border:none;border-radius:12px;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);display:inline-flex;align-items:center;gap:8px}
 .install-btn:active{transform:scale(.96)}
 body.dark-mode .install-btn{background:linear-gradient(145deg,#7c3aed,#5b21b6);color:#fff}
-
-/* HEADER */
 header{text-align:center;padding:6px 0 14px;position:relative;color:#fff}
 .focus-btn,.eco-btn{position:absolute;top:8px;background:rgba(255,255,255,.14);border:none;color:#fff;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;backdrop-filter:blur(4px)}
 .focus-btn{right:0}.eco-btn{left:0}
 .focus-btn svg,.eco-btn svg{width:20px;height:20px}
-
-/* AVATAR LUMINEUX */
-.assistant-avatar{
-    position:relative;width:62px;height:62px;margin:0 auto 8px;
-    background:#ffffff;border:3px solid #ffffff;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-size:28px;
-    box-shadow:0 0 0 4px rgba(255,255,255,.25),0 0 18px rgba(125,211,252,.9),0 0 34px rgba(168,85,247,.65);
-    animation:avatar-glow-light 2.5s ease-in-out infinite alternate;
-}
-@keyframes avatar-glow-light{
-    from{box-shadow:0 0 0 3px rgba(255,255,255,.25),0 0 14px rgba(125,211,252,.8),0 0 26px rgba(168,85,247,.5)}
-    to{box-shadow:0 0 0 5px rgba(255,255,255,.35),0 0 22px rgba(125,211,252,1),0 0 40px rgba(168,85,247,.8)}
-}
-body.dark-mode .assistant-avatar{
-    background:#172337;border:2px solid #7c3aed;
-    box-shadow:0 0 15px rgba(124,58,237,.4);
-    animation:none;
-}
+.assistant-avatar{position:relative;width:62px;height:62px;margin:0 auto 8px;background:#ffffff;border:3px solid #ffffff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 0 0 4px rgba(255,255,255,.25),0 0 18px rgba(125,211,252,.9),0 0 34px rgba(168,85,247,.65);animation:avatar-glow-light 2.5s ease-in-out infinite alternate}
+@keyframes avatar-glow-light{from{box-shadow:0 0 0 3px rgba(255,255,255,.25),0 0 14px rgba(125,211,252,.8),0 0 26px rgba(168,85,247,.5)}to{box-shadow:0 0 0 5px rgba(255,255,255,.35),0 0 22px rgba(125,211,252,1),0 0 40px rgba(168,85,247,.8)}}
+body.dark-mode .assistant-avatar{background:#172337;border:2px solid #7c3aed;box-shadow:0 0 15px rgba(124,58,237,.4);animation:none}
 .assistant-avatar::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #22c55e;opacity:0}
 .assistant-avatar.speaking::after{animation:pulse 2s infinite}
 @keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.35);opacity:0}}
-
-/* TITRE JUNIOR LUMINEUX */
-h1{
-    color:var(--title);margin:4px 0 2px;font-size:30px;letter-spacing:1px;
-    display:inline-flex;align-items:center;gap:8px;justify-content:center;
-    text-shadow:0 0 4px #ffffff,0 0 12px #93c5fd,0 0 24px #38bdf8,0 2px 4px rgba(0,0,0,.25);
-    animation:glow-junior-light 2.5s ease-in-out infinite alternate;
-}
-@keyframes glow-junior-light{
-    from{text-shadow:0 0 4px #ffffff,0 0 10px #93c5fd,0 0 18px #38bdf8}
-    to{text-shadow:0 0 7px #ffffff,0 0 18px #bfdbfe,0 0 32px #38bdf8}
-}
-body.dark-mode h1{
-    color:#22c55e;
-    text-shadow:0 0 4px rgba(34,197,94,.8),0 0 14px rgba(34,197,94,.7),0 0 26px rgba(34,197,94,.5);
-    animation:glow-junior-dark 2.5s ease-in-out infinite alternate;
-}
-@keyframes glow-junior-dark{
-    from{text-shadow:0 0 4px rgba(34,197,94,.8),0 0 12px rgba(34,197,94,.6),0 0 22px rgba(34,197,94,.4)}
-    to{text-shadow:0 0 7px rgba(34,197,94,1),0 0 18px rgba(34,197,94,.8),0 0 34px rgba(34,197,94,.6)}
-}
+h1{color:var(--title);margin:4px 0 2px;font-size:30px;letter-spacing:1px;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-shadow:0 0 4px #ffffff,0 0 12px #93c5fd,0 0 24px #38bdf8,0 2px 4px rgba(0,0,0,.25);animation:glow-junior-light 2.5s ease-in-out infinite alternate}
+@keyframes glow-junior-light{from{text-shadow:0 0 4px #ffffff,0 0 10px #93c5fd,0 0 18px #38bdf8}to{text-shadow:0 0 7px #ffffff,0 0 18px #bfdbfe,0 0 32px #38bdf8}}
+body.dark-mode h1{color:#22c55e;text-shadow:0 0 4px rgba(34,197,94,.8),0 0 14px rgba(34,197,94,.7),0 0 26px rgba(34,197,94,.5);animation:glow-junior-dark 2.5s ease-in-out infinite alternate}
+@keyframes glow-junior-dark{from{text-shadow:0 0 4px rgba(34,197,94,.8),0 0 12px rgba(34,197,94,.6),0 0 22px rgba(34,197,94,.4)}to{text-shadow:0 0 7px rgba(34,197,94,1),0 0 18px rgba(34,197,94,.8),0 0 34px rgba(34,197,94,.6)}}
 .streak-badge{background:#f59e0b;color:#000;padding:2px 8px;border-radius:12px;font-size:13px;font-weight:bold;display:inline-flex;align-items:center;gap:4px;box-shadow:0 0 10px rgba(245,158,11,.5);text-shadow:none}
 header p{color:var(--sub);margin:2px 0 0;font-size:14px}
-
-/* CITATION / MESSAGE MOTIVANT */
-.motivation-msg{
-    display:flex;align-items:center;gap:10px;text-align:left;
-    font-size:14px;font-weight:bold;font-style:italic;margin-bottom:14px;padding:14px 16px;
-    border-radius:18px;transition:all .5s ease;
-    background:var(--card);color:#0b2b6b;border:1px solid var(--card-border);
-    box-shadow:var(--card-shadow);position:relative;overflow:hidden;
-}
-.motivation-msg::before{
-    content:'“';font-size:46px;line-height:1;color:#0066ff;font-family:Georgia,serif;
-    position:absolute;left:10px;top:2px;opacity:.18;pointer-events:none;
-}
+.motivation-msg{display:flex;align-items:center;gap:10px;text-align:left;font-size:14px;font-weight:bold;font-style:italic;margin-bottom:14px;padding:14px 16px;border-radius:18px;transition:all .5s ease;background:var(--card);color:#0b2b6b;border:1px solid var(--card-border);box-shadow:var(--card-shadow);position:relative;overflow:hidden}
+.motivation-msg::before{content:'“';font-size:46px;line-height:1;color:#0066ff;font-family:Georgia,serif;position:absolute;left:10px;top:2px;opacity:.18;pointer-events:none}
 .motivation-msg .mot-text{flex:1;position:relative;z-index:1;padding-left:22px}
 body.dark-mode .motivation-msg{background:#172337;color:#e2e8f0;opacity:.95}
 body.dark-mode .motivation-msg::before{color:#7c3aed;opacity:.3}
-
-/* REPRISE */
 .boss-resume{display:none;margin-bottom:14px}
 .boss-resume.active{display:block}
 .boss-title{font-size:13px;color:#ffffff;margin-bottom:8px;font-weight:bold}
@@ -198,104 +104,50 @@ body.dark-mode .boss-title{color:#9ca3af;font-weight:normal}
 body.dark-mode .boss-item:hover{border-color:#7c3aed}
 .boss-item-title{font-weight:bold;color:var(--text);font-size:14px}
 .boss-item-date{font-size:11px;color:var(--muted)}
-
-/* CARTES */
-.panel{
-    background:var(--card);padding:16px;border-radius:22px;margin-bottom:14px;
-    border:1px solid var(--card-border);transition:all .3s ease;box-shadow:var(--card-shadow);
-}
-
-/* MICRO CENTRAL (DICTER) */
+.panel{background:var(--card);padding:16px;border-radius:22px;margin-bottom:14px;border:1px solid var(--card-border);transition:all .3s ease;box-shadow:var(--card-shadow)}
 .mic-zone{display:flex;justify-content:center;margin-bottom:14px}
-.dictate-center{
-    position:relative;width:82px;height:82px;border-radius:50%;border:none;cursor:pointer;
-    background:radial-gradient(circle at 35% 30%,#3b9bff,#0052cc 70%);
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 8px 22px rgba(0,82,204,.45),0 0 0 8px rgba(0,102,255,.12),0 0 0 16px rgba(0,102,255,.07);
-    transition:transform .15s ease;
-}
+.dictate-center{position:relative;width:82px;height:82px;border-radius:50%;border:none;cursor:pointer;background:radial-gradient(circle at 35% 30%,#3b9bff,#0052cc 70%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,82,204,.45),0 0 0 8px rgba(0,102,255,.12),0 0 0 16px rgba(0,102,255,.07);transition:transform .15s ease}
 .dictate-center:active{transform:scale(.94)}
 .dictate-center svg{width:36px;height:36px;fill:#ffffff;stroke:none}
-.dictate-center.recording{
-    background:radial-gradient(circle at 35% 30%,#ff6b6b,#dc2626 70%);
-    box-shadow:0 8px 22px rgba(220,38,38,.5),0 0 0 8px rgba(239,68,68,.18),0 0 0 16px rgba(239,68,68,.08);
-    animation:pulse-mic-center 1.4s infinite;
-}
-@keyframes pulse-mic-center{
-    0%{box-shadow:0 8px 22px rgba(220,38,38,.45),0 0 0 8px rgba(239,68,68,.2),0 0 0 16px rgba(239,68,68,.1)}
-    50%{box-shadow:0 8px 26px rgba(220,38,38,.7),0 0 0 12px rgba(239,68,68,.25),0 0 0 22px rgba(239,68,68,.12)}
-    100%{box-shadow:0 8px 22px rgba(220,38,38,.45),0 0 0 8px rgba(239,68,68,.2),0 0 0 16px rgba(239,68,68,.1)}
-}
+.dictate-center.recording{background:radial-gradient(circle at 35% 30%,#ff6b6b,#dc2626 70%);box-shadow:0 8px 22px rgba(220,38,38,.5),0 0 0 8px rgba(239,68,68,.18),0 0 0 16px rgba(239,68,68,.08);animation:pulse-mic-center 1.4s infinite}
+@keyframes pulse-mic-center{0%{box-shadow:0 8px 22px rgba(220,38,38,.45),0 0 0 8px rgba(239,68,68,.2),0 0 0 16px rgba(239,68,68,.1)}50%{box-shadow:0 8px 26px rgba(220,38,38,.7),0 0 0 12px rgba(239,68,68,.25),0 0 0 22px rgba(239,68,68,.12)}100%{box-shadow:0 8px 22px rgba(220,38,38,.45),0 0 0 8px rgba(239,68,68,.2),0 0 0 16px rgba(239,68,68,.1)}}
 body.dark-mode .dictate-center{background:radial-gradient(circle at 35% 30%,#22c55e,#15803d 70%);box-shadow:0 8px 20px rgba(34,197,94,.4),0 0 0 8px rgba(34,197,94,.12)}
 body.dark-mode .dictate-center.recording{background:radial-gradient(circle at 35% 30%,#ff6b6b,#dc2626 70%)}
-
-/* GRILLE 3 SELECTS */
 .settings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 .field{display:flex;flex-direction:column;min-width:0}
-.field label{
-    display:flex;align-items:center;gap:4px;margin:0 0 4px;color:var(--label);
-    font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
+.field label{display:flex;align-items:center;gap:4px;margin:0 0 4px;color:var(--label);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.dark-mode .field label{font-weight:600}
-select,input[type=text]{
-    width:100%;padding:10px 8px;background:var(--input-bg);border:1.5px solid var(--input-border);
-    border-radius:12px;color:var(--input-text);font-size:13px;font-family:inherit;min-width:0;
-}
+select,input[type=text]{width:100%;padding:10px 8px;background:var(--input-bg);border:1.5px solid var(--input-border);border-radius:12px;color:var(--input-text);font-size:13px;font-family:inherit;min-width:0}
 select:focus,input[type=text]:focus{border-color:var(--blue);outline:none}
-
-/* PITCH */
 .pitch-row{display:flex;align-items:center;gap:10px;background:var(--input-bg);border:1.5px solid var(--input-border);border-radius:12px;padding:8px 12px}
 .pitch-row label{margin:0;display:flex;align-items:center;gap:6px;color:var(--label);font-size:12px;font-weight:700;white-space:nowrap}
 .pitch-row input[type=range]{flex:1;padding:0;margin:0;accent-color:var(--blue);min-width:0}
 .pitch-val{font-size:12px;font-weight:bold;color:var(--blue);min-width:28px;text-align:right}
 body.dark-mode .pitch-val{color:#22c55e}
-
-/* CARTE TEXTE */
 .text-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .text-card-title{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--label)}
 body.dark-mode .text-card-title{color:#e2e8f0}
 .text-card-tools{display:flex;align-items:center;gap:6px}
 .char-counter{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:2px}
-.icon-tool{
-    width:32px;height:32px;border-radius:10px;border:1px solid var(--input-border);
-    background:var(--input-bg);color:var(--label);display:grid;place-items:center;cursor:pointer;font-size:15px;padding:0;
-}
+.icon-tool{width:32px;height:32px;border-radius:10px;border:1px solid var(--input-border);background:var(--input-bg);color:var(--label);display:grid;place-items:center;cursor:pointer;font-size:15px;padding:0}
 .icon-tool:hover{border-color:var(--blue)}
 .icon-tool.danger:hover{border-color:#ef4444;color:#ef4444}
 body.dark-mode .icon-tool{background:#0b1220;color:#cbd5e1}
-
 .textarea-wrap{position:relative;background:var(--textarea-bg);border:1.5px solid var(--textarea-border);border-radius:14px;transition:all .2s ease}
 .textarea-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,102,255,.15)}
-.textarea-wrap textarea{
-    position:relative;z-index:2;display:block;width:100%;min-height:180px;padding:14px;
-    border:none;border-radius:13px;background:transparent;color:var(--text);
-    font-family:inherit;font-size:15px;line-height:1.5;resize:vertical;outline:none;
-}
-.highlight-layer{
-    position:absolute;inset:0;z-index:1;padding:14px;color:transparent;white-space:pre-wrap;
-    word-wrap:break-word;word-break:break-word;overflow-y:auto;pointer-events:none;
-    font-family:inherit;font-size:15px;line-height:1.5;
-}
+.textarea-wrap textarea{position:relative;z-index:2;display:block;width:100%;min-height:180px;padding:14px;border:none;border-radius:13px;background:transparent;color:var(--text);font-family:inherit;font-size:15px;line-height:1.5;resize:vertical;outline:none}
+.highlight-layer{position:absolute;inset:0;z-index:1;padding:14px;color:transparent;white-space:pre-wrap;word-wrap:break-word;word-break:break-word;overflow-y:auto;pointer-events:none;font-family:inherit;font-size:15px;line-height:1.5}
 .highlight-layer mark{background:var(--mark);color:transparent;padding:0;margin:0;border-radius:3px}
 .estimated-time{display:none;margin:10px auto 0;padding:5px 14px;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:20px;color:#0369a1;font-size:12px;font-weight:bold;text-align:center;width:fit-content}
 body.dark-mode .estimated-time{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35);color:#22c55e}
-
-/* LECTEUR (zone bleue) */
 .player-zone{text-align:center;margin:16px 0 14px}
-.play-btn{
-    width:78px;height:78px;border-radius:50%;border:3px solid #ffffff;cursor:pointer;
-    background:radial-gradient(circle at 35% 30%,#3b9bff,#0047b3 75%);
-    display:inline-flex;align-items:center;justify-content:center;
-    box-shadow:0 0 0 8px rgba(255,255,255,.14),0 0 0 16px rgba(255,255,255,.07),0 10px 24px rgba(0,20,80,.35);
-    transition:transform .15s ease;position:relative;
-}
+.play-btn{width:78px;height:78px;border-radius:50%;border:3px solid #ffffff;cursor:pointer;background:radial-gradient(circle at 35% 30%,#3b9bff,#0047b3 75%);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(255,255,255,.14),0 0 0 16px rgba(255,255,255,.07),0 10px 24px rgba(0,20,80,.35);transition:transform .15s ease;position:relative}
 .play-btn:active{transform:scale(.94)}
 .play-btn svg{width:34px;height:34px;fill:#ffffff;stroke:#ffffff;stroke-width:2;stroke-linejoin:round}
 .play-btn .icon-pause{display:none}
 .play-btn.playing .icon-play{display:none}
 .play-btn.playing .icon-pause{display:block}
 body.dark-mode .play-btn{background:radial-gradient(circle at 35% 30%,#8b5cf6,#4c1d95 75%);box-shadow:0 0 0 8px rgba(124,58,237,.2),0 0 0 16px rgba(124,58,237,.1)}
-
 .progress-wrap{max-width:420px;margin:12px auto 0}
 .progress{position:relative;height:30px;display:flex;align-items:center;cursor:pointer;touch-action:none;width:100%}
 .progress-track{position:relative;width:100%;height:7px;background:var(--track);border-radius:999px;overflow:hidden}
@@ -304,52 +156,27 @@ body.dark-mode .play-btn{background:radial-gradient(circle at 35% 30%,#8b5cf6,#4
 .progress:hover .progress-knob,.progress.dragging .progress-knob,.progress:focus-visible .progress-knob{opacity:1}
 .time{display:flex;justify-content:space-between;font-size:11px;color:#e0f2fe;font-variant-numeric:tabular-nums;margin-top:2px;padding:0 2px}
 body.dark-mode .time{color:#8aa0bd}
-
-/* VITESSES */
-.speed-bar{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:420px;margin:12px auto 0;
-    background:rgba(255,255,255,.16);padding:4px;border-radius:14px;
-}
-.speed-btn{
-    background:transparent;border:none;color:#ffffff;padding:7px 4px;border-radius:10px;
-    font-size:12px;font-weight:bold;cursor:pointer;
-}
+.speed-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:420px;margin:12px auto 0;background:rgba(255,255,255,.16);padding:4px;border-radius:14px}
+.speed-btn{background:transparent;border:none;color:#ffffff;padding:7px 4px;border-radius:10px;font-size:12px;font-weight:bold;cursor:pointer}
 .speed-btn.active{background:#ffffff;color:#0052cc;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 body.dark-mode .speed-bar{background:#172337}
 body.dark-mode .speed-btn{color:#cbd5e1}
 body.dark-mode .speed-btn.active{background:#7c3aed;color:#ffffff}
-
 .status{color:var(--status);text-align:center;font-size:12px;margin-top:10px;font-weight:600;min-height:18px}
 body.dark-mode .status.loading{animation:pulse-text-dark 1.5s infinite}
-@keyframes pulse-text-dark{
-    0%{color:#22c55e}50%{color:#a78bfa}100%{color:#22c55e}
-}
+@keyframes pulse-text-dark{0%{color:#22c55e}50%{color:#a78bfa}100%{color:#22c55e}}
 .status.loading{font-weight:bold}
-
-/* GRILLE 3x2 BOUTONS BAS */
 .bottom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.grid-btn{
-    background:var(--card);color:var(--tool-text);border:1px solid var(--card-border);
-    border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:5px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:var(--card-shadow);
-    transition:transform .12s ease,border-color .15s;min-height:68px;
-}
+.grid-btn{background:var(--card);color:var(--tool-text);border:1px solid var(--card-border);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:var(--card-shadow);transition:transform .12s ease,border-color .15s;min-height:68px}
 .grid-btn:active{transform:scale(.95)}
 .grid-btn:hover{border-color:var(--blue)}
 .grid-btn .g-ico{font-size:19px;line-height:1}
 body.dark-mode .grid-btn{color:#e2e8f0}
-
 footer{text-align:center;color:#dbeafe;padding:14px 0 4px;font-size:11px;line-height:1.6}
 body.dark-mode footer{color:#64748b}
 footer .creator-line{font-weight:700;color:#ffffff;margin-top:4px}
-#aboutLink{
-    display:inline-block;margin-top:6px;padding:6px 14px;
-    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
-    border-radius:20px;color:#fff;font-weight:700;font-size:12px;cursor:pointer;
-}
+#aboutLink{display:inline-block;margin-top:6px;padding:6px 14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:20px;color:#fff;font-weight:700;font-size:12px;cursor:pointer}
 #aboutLink:active{transform:scale(.96)}
-
-/* MODALES */
 .modal-overlay{position:fixed;inset:0;background:rgba(2,12,40,.7);display:none;justify-content:center;align-items:center;z-index:100;backdrop-filter:blur(3px);padding:12px}
 .modal-overlay.active{display:flex}
 .modal-content{background:var(--card);border:1px solid var(--card-border);border-radius:20px;width:100%;max-width:500px;padding:20px;max-height:84vh;display:flex;flex-direction:column;color:var(--text);box-shadow:0 16px 40px rgba(0,0,0,.35)}
@@ -377,115 +204,41 @@ body.dark-mode .pause-modal p{color:#cbd5e1}
 .btn-continue{background:var(--blue);color:#fff}
 .btn-rest{background:var(--input-bg);color:var(--label);border:1px solid var(--input-border)!important}
 body.dark-mode .btn-rest{color:#fff}
-
-/* FILTRES BIBLIOTHÈQUE */
 .library-filters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
 .lib-filter-btn{background:var(--input-bg);border:1px solid var(--input-border);color:var(--label);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
 .lib-filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-
-/* STATISTIQUES */
 .stats-list{margin-bottom:18px;font-size:15px;display:flex;flex-direction:column;gap:12px}
 .stats-list p{margin:0;display:flex;justify-content:space-between;padding:0 8px;color:var(--label)}
 .stats-list strong{color:var(--blue);font-size:18px}
 body.dark-mode .stats-list strong{color:#22c55e}
 
 /* MODAL À PROPOS / CRÉATEUR (BLEU-VIOLET JUNIOR) */
-.about-modal{
-  background:#fff;border-radius:24px;width:100%;max-width:460px;
-  max-height:88vh;display:flex;flex-direction:column;
-  box-shadow:0 20px 50px rgba(0,0,0,.45);
-  overflow:hidden;color:#0f172a;
-}
-.about-hero{
-  background:linear-gradient(135deg,#4f46e5,#7c3aed);
-  color:#fff;text-align:center;padding:18px 16px 14px;
-  flex-shrink:0;
-}
-.about-hero img{
-  width:64px;height:64px;border-radius:18px;
-  box-shadow:0 6px 18px rgba(0,0,0,.35);margin-bottom:6px;
-  border:2px solid rgba(255,255,255,.6);
-  object-fit:cover;
-}
+.about-modal{background:#fff;border-radius:24px;width:100%;max-width:460px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.45);overflow:hidden;color:#0f172a}
+.about-hero{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;text-align:center;padding:18px 16px 14px;flex-shrink:0}
+.about-hero img{width:64px;height:64px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.35);margin-bottom:6px;border:2px solid rgba(255,255,255,.6);object-fit:cover}
 .about-hero h2{margin:0;font-size:19px;letter-spacing:.5px}
 .about-hero p{margin:3px 0 0;font-size:12px;color:#ede9fe}
-.about-badges{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
-  margin-top:10px;
-}
-.about-badge{
-  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
-  color:#fff;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;
-}
-.about-body{
-  padding:16px 16px 14px;
-  overflow-y:auto;
-  flex:1 1 auto;
-  -webkit-overflow-scrolling:touch;
-}
-.about-body p{
-  margin:0 0 10px;font-size:13px;line-height:1.55;color:#334155;
-}
-.creator-card{
-  background:linear-gradient(180deg,#f5f3ff,#eef2ff);
-  border:1.5px solid #c7d2fe;border-radius:16px;
-  padding:12px;margin:10px 0;text-align:center;
-  box-shadow:0 4px 12px rgba(79,70,229,.08);
-}
-.creator-label{
-  font-size:10.5px;text-transform:uppercase;letter-spacing:1px;
-  color:#4338ca;font-weight:800;margin-bottom:4px;
-}
-.creator-name{
-  font-size:17px;font-weight:900;color:#0f172a;
-  margin-bottom:3px;line-height:1.25;
-}
-.creator-role{
-  font-size:12px;color:#475569;font-weight:600;
-}
-.creator-bio{
-  margin:8px 0 0;font-size:12px;line-height:1.5;color:#334155;
-  font-style:italic;
-}
-.creator-badge-ok{
-  display:inline-block;margin-top:8px;padding:4px 10px;
-  background:#dcfce7;color:#166534;border-radius:999px;
-  font-size:10.5px;font-weight:800;
-}
-.about-info-box{
-  background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;
-  padding:10px 12px;margin:10px 0;font-size:12px;line-height:1.5;color:#334155;
-}
+.about-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.about-badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.about-body{padding:16px 16px 14px;overflow-y:auto;flex:1 1 auto;-webkit-overflow-scrolling:touch}
+.about-body p{margin:0 0 10px;font-size:13px;line-height:1.55;color:#334155}
+.creator-card{background:linear-gradient(180deg,#f5f3ff,#eef2ff);border:1.5px solid #c7d2fe;border-radius:16px;padding:12px;margin:10px 0;text-align:center;box-shadow:0 4px 12px rgba(79,70,229,.08)}
+.creator-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:#4338ca;font-weight:800;margin-bottom:4px}
+.creator-name{font-size:17px;font-weight:900;color:#0f172a;margin-bottom:3px;line-height:1.25}
+.creator-role{font-size:12px;color:#475569;font-weight:600}
+.creator-bio{margin:8px 0 0;font-size:12px;line-height:1.5;color:#334155;font-style:italic}
+.creator-badge-ok{display:inline-block;margin-top:8px;padding:4px 10px;background:#dcfce7;color:#166534;border-radius:999px;font-size:10.5px;font-weight:800}
+.about-info-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:12px;line-height:1.5;color:#334155}
 .about-info-box strong{color:#0f172a}
-.about-strengths{
-  margin:8px 0 12px;padding-left:18px;font-size:12px;color:#475569;line-height:1.6;
-}
-.about-strengths li{margin-bottom:2px;}
-.about-links{
-  display:flex;flex-direction:column;gap:7px;margin:10px 0 6px;
-}
-.about-link-item{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;
-  padding:9px 11px;font-size:12.5px;color:#0f172a;text-decoration:none;
-  font-weight:600;word-break:break-word;
-}
+.about-strengths{margin:8px 0 12px;padding-left:18px;font-size:12px;color:#475569;line-height:1.6}
+.about-strengths li{margin-bottom:2px}
+.about-links{display:flex;flex-direction:column;gap:7px;margin:10px 0 6px}
+.about-link-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:9px 11px;font-size:12.5px;color:#0f172a;text-decoration:none;font-weight:600;word-break:break-word}
 .about-link-item span:last-child{color:#4338ca;font-weight:800;text-align:right}
-.about-version{
-  text-align:center;font-size:11px;color:#64748b;margin-top:8px;font-weight:600;
-}
-.about-footer{
-  padding:10px 16px 14px;background:#fff;flex-shrink:0;
-  border-top:1px solid #e2e8f0;
-}
-.about-close{
-  width:100%;padding:12px;border:none;border-radius:14px;
-  background:#4f46e5;color:#fff;font-weight:800;font-size:15px;
-  cursor:pointer;
-}
+.about-version{text-align:center;font-size:11px;color:#64748b;margin-top:8px;font-weight:600;line-height:1.5}
+.about-footer{padding:10px 16px 14px;background:#fff;flex-shrink:0;border-top:1px solid #e2e8f0}
+.about-close{width:100%;padding:12px;border:none;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
 .about-close:active{background:#4338ca}
-
-/* Mode sombre pour À propos */
 body.dark-mode .about-modal{background:#172337;color:#fff}
 body.dark-mode .about-body p{color:#cbd5e1}
 body.dark-mode .creator-card{background:#0b1220;border-color:#37465e;box-shadow:none}
@@ -503,34 +256,19 @@ body.dark-mode .about-footer{background:#172337;border-top-color:#293951}
 body.dark-mode .about-close{background:#7c3aed}
 body.dark-mode .about-close:active{background:#5b21b6}
 
-/* PLEIN ÉCRAN */
 body.fullscreen-mode header,body.fullscreen-mode #installContainer,body.fullscreen-mode #settingsPanel,body.fullscreen-mode .player-zone,body.fullscreen-mode .bottom-grid,body.fullscreen-mode footer,body.fullscreen-mode .boss-resume,body.fullscreen-mode .motivation-msg{display:none!important}
 body.fullscreen-mode .text-card-head{position:fixed;top:10px;left:10px;right:10px;z-index:1002;background:var(--card);padding:8px 12px;border-radius:14px;box-shadow:var(--card-shadow);margin:0}
 body.fullscreen-mode .panel{position:fixed;inset:10px;z-index:1001;margin:0;display:flex;flex-direction:column;padding-top:64px}
 body.fullscreen-mode .textarea-wrap{flex:1;display:flex}
 body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-layer{height:100%;min-height:0;resize:none}
-
-@media(max-width:360px){
-    h1{font-size:25px}
-    .settings-grid{gap:5px}
-    .field label{font-size:10px}
-    select{padding:9px 5px;font-size:12px}
-    .grid-btn{font-size:11px;padding:10px 4px}
-    .play-btn{width:68px;height:68px}
-    .dictate-center{width:72px;height:72px}
-}
+@media(max-width:360px){h1{font-size:25px}.settings-grid{gap:5px}.field label{font-size:10px}select{padding:9px 5px;font-size:12px}.grid-btn{font-size:11px;padding:10px 4px}.play-btn{width:68px;height:68px}.dictate-center{width:72px;height:72px}}
 </style>
 </head>
 <body>
-
 <button class="update-btn" id="updateAppBtn">🔄 Nouvelle version disponible ! Cliquez pour mettre à jour</button>
-
 <div class="container">
-
 <header>
-    <button class="eco-btn" id="ecoBtn" aria-label="Basculer mode clair/sombre">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-    </button>
+    <button class="eco-btn" id="ecoBtn" aria-label="Basculer mode clair/sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
     <button class="focus-btn" id="focusBtn" aria-label="Masquer/afficher les réglages">
         <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
         <svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
@@ -539,56 +277,20 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
     <h1>JUNIOR <span id="streakBadge" class="streak-badge" style="display:none;">🔥 1</span></h1>
     <p id="subtitle">Ton assistant de lecture vocale</p>
 </header>
-
-<div class="install-container" id="installContainer">
-    <button class="install-btn" id="installBtn">📲 Installer l'application</button>
-</div>
-
+<div class="install-container" id="installContainer"><button class="install-btn" id="installBtn">📲 Installer l'application</button></div>
 <div class="motivation-msg" id="motivationMsg"><span class="mot-text">Chargement...</span></div>
-
-<div class="boss-resume" id="bossResume">
-    <div class="boss-title" id="bossTitle">👋 Salut collègue ! On reprend où on s'est arrêté ?</div>
-    <div class="boss-list" id="bossList"></div>
-</div>
-
-<!-- CARTE RÉGLAGES + MICRO CENTRAL -->
+<div class="boss-resume" id="bossResume"><div class="boss-title" id="bossTitle">👋 Salut collègue ! On reprend où on s'est arrêté ?</div><div class="boss-list" id="bossList"></div></div>
 <div class="panel" id="settingsPanel">
-    <div class="mic-zone">
-        <button class="dictate-center" id="dictateBtn" type="button" aria-label="Dicter">
-            <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" /></svg>
-        </button>
-    </div>
-
+    <div class="mic-zone"><button class="dictate-center" id="dictateBtn" type="button" aria-label="Dicter"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" /></svg></button></div>
     <div id="settingsControls">
         <div class="settings-grid">
-            <div class="field">
-                <label id="languageLabel" for="language">🌐 Langue</label>
-                <select id="language"><option value="fr">Français</option><option value="en">English</option></select>
-            </div>
-            <div class="field">
-                <label id="voiceLabel" for="voice">👤 Voix</label>
-                <select id="voice"><option value="">⏳ Chargement des voix...</option></select>
-            </div>
-            <div class="field">
-                <label id="timerLabel" for="pauseTimer">⏱️ Minuteur</label>
-                <select id="pauseTimer">
-                    <option value="0">Désactivé</option>
-                    <option value="1">1 min</option>
-                    <option value="2">2 min</option>
-                    <option value="5">5 min</option>
-                </select>
-            </div>
+            <div class="field"><label id="languageLabel" for="language">🌐 Langue</label><select id="language"><option value="fr">Français</option><option value="en">English</option></select></div>
+            <div class="field"><label id="voiceLabel" for="voice">👤 Voix</label><select id="voice"><option value="">⏳ Chargement des voix...</option></select></div>
+            <div class="field"><label id="timerLabel" for="pauseTimer">⏱️ Minuteur</label><select id="pauseTimer"><option value="0">Désactivé</option><option value="1">1 min</option><option value="2">2 min</option><option value="5">5 min</option></select></div>
         </div>
-
-        <div class="pitch-row">
-            <label for="pitch"><span id="pitchLabel">🎚️ Tonalité</span></label>
-            <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
-            <span class="pitch-val" id="pitchValue">1.0</span>
-        </div>
+        <div class="pitch-row"><label for="pitch"><span id="pitchLabel">🎚️ Tonalité</span></label><input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1"><span class="pitch-val" id="pitchValue">1.0</span></div>
     </div>
 </div>
-
-<!-- CARTE TEXTE -->
 <div class="panel">
     <div class="text-card-head">
         <span class="text-card-title" id="textLabel">📝 Écris ou colle ton texte</span>
@@ -600,41 +302,26 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
         </div>
     </div>
     <input type="file" id="fileInput" accept=".txt" style="display:none">
-    <div class="textarea-wrap">
-        <div class="highlight-layer" id="highlightLayer" aria-hidden="true"></div>
-        <textarea id="textInput" maxlength="20000" placeholder="Tape ton texte..."></textarea>
-    </div>
+    <div class="textarea-wrap"><div class="highlight-layer" id="highlightLayer" aria-hidden="true"></div><textarea id="textInput" maxlength="20000" placeholder="Tape ton texte..."></textarea></div>
     <div class="estimated-time" id="estimatedTime"></div>
 </div>
-
-<!-- LECTEUR -->
 <div class="player-zone">
     <button class="play-btn" id="playBtn" type="button" aria-label="Lire">
         <svg class="icon-play" viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19" /></svg>
         <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
     </button>
-
     <div class="progress-wrap">
-        <div class="progress" id="progressBar" role="slider" tabindex="0" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="progress-track">
-                <div class="progress-fill" id="progressFill"></div>
-                <div class="progress-knob" id="progressKnob"></div>
-            </div>
-        </div>
+        <div class="progress" id="progressBar" role="slider" tabindex="0" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-track"><div class="progress-fill" id="progressFill"></div><div class="progress-knob" id="progressKnob"></div></div></div>
         <div class="time"><span id="timeCurrent">0:00</span><span id="timeTotal">0:00</span></div>
     </div>
-
     <div class="speed-bar">
         <button class="speed-btn" data-speed="0.5">0.5x</button>
         <button class="speed-btn active" data-speed="1">1x</button>
         <button class="speed-btn" data-speed="1.5">1.5x</button>
         <button class="speed-btn" data-speed="2">2x</button>
     </div>
-
     <div class="status" id="status" role="status" aria-live="polite">● Prêt</div>
 </div>
-
-<!-- GRILLE 6 BOUTONS -->
 <div class="bottom-grid">
     <button class="grid-btn" id="saveBtn"><span class="g-ico">💾</span><span>Sauver</span></button>
     <button class="grid-btn" id="importBtn"><span class="g-ico">📥</span><span>Importer</span></button>
@@ -643,39 +330,27 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
     <button class="grid-btn" id="shareAppBtn"><span class="g-ico">📤</span><span>Partager</span></button>
     <button class="grid-btn" id="schoolBtn"><span class="g-ico">🏫</span><span>École</span></button>
 </div>
-
 <footer>
     JUNIOR © 2026<br>
     Assistant personnel<br>
-    <div class="creator-line">Créé par SAVY Kokou Emmanuel Junior</div>
+    <div class="creator-line">Application créée par SAVY Kokou Emmanuel Junior</div>
     <span id="aboutLink">ℹ️ À propos / Créateur</span>
 </footer>
 </div>
 
-<!-- MODAL SAUVEGARDE -->
 <div class="modal-overlay" id="saveModal">
     <div class="modal-content">
         <h2 id="saveModalTitle">💾 Sauvegarder</h2>
         <label id="saveTitleLabel">Titre du cours :</label>
         <input type="text" id="saveTitleInput" placeholder="Ex: La Guerre Froide">
         <label id="saveSubjectLabel">Matière :</label>
-        <select id="saveSubjectInput">
-            <option value="Général">Général</option>
-            <option value="Maths">Mathématiques</option>
-            <option value="Philo">Philosophie</option>
-            <option value="Histoire-Géo">Histoire-Géo</option>
-            <option value="Français">Français</option>
-            <option value="Sciences">Sciences</option>
-            <option value="Langues">Langues</option>
-        </select>
+        <select id="saveSubjectInput"><option value="Général">Général</option><option value="Maths">Mathématiques</option><option value="Philo">Philosophie</option><option value="Histoire-Géo">Histoire-Géo</option><option value="Français">Français</option><option value="Sciences">Sciences</option><option value="Langues">Langues</option></select>
         <div style="display:flex; gap:10px; margin-top:15px;">
             <button class="modal-close btn-cancel" id="cancelSaveBtn">Annuler</button>
             <button class="modal-close" id="confirmSaveBtn">Sauvegarder</button>
         </div>
     </div>
 </div>
-
-<!-- MODAL BIBLIOTHÈQUE -->
 <div class="modal-overlay" id="libraryModal">
     <div class="modal-content">
         <h2 id="libraryTitle">📂 Mes cours</h2>
@@ -684,8 +359,6 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
         <button class="modal-close" id="closeLibraryBtn">Fermer</button>
     </div>
 </div>
-
-<!-- MODAL STATISTIQUES -->
 <div class="modal-overlay" id="statsModal">
     <div class="modal-content">
         <h2 id="statsModalTitle">📊 Mes Statistiques</h2>
@@ -698,8 +371,6 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
         <button class="modal-close" id="closeStatsBtn">Fermer</button>
     </div>
 </div>
-
-<!-- MODAL PAUSE -->
 <div class="modal-overlay" id="pauseModal">
     <div class="pause-modal">
         <h3 id="pauseModalTitle">☕ C'est l'heure de la pause !</h3>
@@ -724,37 +395,26 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
         <span class="about-badge">📴 Hors-ligne</span>
       </div>
     </div>
-
     <div class="about-body">
-      <p>
-        <strong>ASSISTANT JUNIOR</strong> est une application éducative gratuite qui lit à voix haute les cours et textes collés, accompagne la dictée, la traduction et la révision — même sans internet.
-      </p>
-
+      <p><strong>ASSISTANT JUNIOR</strong> est une application éducative gratuite qui lit à voix haute les cours et textes collés, accompagne la dictée, la traduction et la révision — même sans internet.</p>
       <ul class="about-strengths">
         <li>Vitesse <strong>0.5x à 2x</strong>, voix et tonalité réglables</li>
         <li>Surlignage du mot lu en temps réel</li>
         <li>Bibliothèque de cours et statistiques de révision</li>
       </ul>
-
       <div class="creator-card">
         <div class="creator-label">Créateur de l'application</div>
         <div class="creator-name">SAVY Kokou Emmanuel Junior</div>
         <div class="creator-role">Créateur d'applications éducatives & assistant vocal</div>
-        <p class="creator-bio">
-          Passionné de technologie et de langue anglaise, je conçois des outils simples pour aider les élèves à réviser autrement, même sans internet.
-        </p>
+        <p class="creator-bio">Passionné de technologie et de langue anglaise, je conçois des outils simples pour aider les élèves à réviser autrement, même sans internet.</p>
         <div class="creator-badge-ok">✅ Application originale</div>
       </div>
-
-      <div class="about-info-box">
-        <strong>🔒 Confidentialité :</strong> vos textes restent sur votre téléphone. Aucun compte obligatoire.
-      </div>
-
-      <div class="about-info-box">
-        <strong>💬 Aide & suggestions :</strong> une idée, une erreur, un cours à ajouter ? Écrivez-nous directement.
-      </div>
-
+      <div class="about-info-box"><strong>🔒 Confidentialité :</strong> vos textes restent sur votre téléphone. Aucun compte obligatoire.</div>
+      <div class="about-info-box"><strong>💬 Aide & suggestions :</strong> une idée, une erreur, un cours à ajouter ? Écrivez-nous directement.</div>
       <div class="about-links">
+        <a class="about-link-item" href="https://juniorjsk.github.io/Junior-Jsk.github.io/" target="_blank" rel="noopener">
+          <span>🌐 Site officiel</span><span>juniorjsk.github.io</span>
+        </a>
         <a class="about-link-item" href="https://wa.me/2290197262464" target="_blank" rel="noopener">
           <span>💬 WhatsApp</span><span>+229 01 97 26 24 64</span>
         </a>
@@ -762,44 +422,29 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
           <span>📧 Email</span><span>schoolconnect852005@gmail.com</span>
         </a>
       </div>
-
-      <div class="about-version">ASSISTANT JUNIOR • Version 48 • 100% gratuite</div>
+      <div class="about-version">ASSISTANT JUNIOR • Version 49 • 100% gratuite<br>© 2026 SAVY Kokou Emmanuel Junior • Application gratuite sans publicité</div>
     </div>
-
     <div class="about-footer">
       <button class="about-close" id="closeAboutBtn">Fermer</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL AIDE INSTALLATION -->
 <div class="modal-overlay" id="installHelpModal">
     <div class="modal-content">
         <h2>📲 Installer ASSISTANT JUNIOR</h2>
-        <p style="margin:0 0 10px;line-height:1.5;font-size:14px;">
-            <strong>Sur Android (Chrome) :</strong><br>
-            1. Appuie sur les 3 points <strong>⋮</strong> en haut à droite.<br>
-            2. Choisis <strong>« Installer l'application »</strong> (ou « Ajouter à l'écran d'accueil »).
-        </p>
-        <p style="margin:0 0 10px;line-height:1.5;font-size:14px;">
-            <strong>Sur iPhone (Safari) :</strong><br>
-            1. Appuie sur l'icône <strong>Partager</strong> (carré avec une flèche).<br>
-            2. Choisis <strong>« Sur l'écran d'accueil »</strong> puis <strong>Ajouter</strong>.
-        </p>
-        <p style="margin:0 0 14px;line-height:1.5;font-size:13px;color:var(--muted);">
-            Une fois installée, l'application s'ouvre en plein écran et fonctionne même sans internet.
-        </p>
+        <p style="margin:0 0 10px;line-height:1.5;font-size:14px;"><strong>Sur Android (Chrome) :</strong><br>1. Appuie sur les 3 points <strong>⋮</strong> en haut à droite.<br>2. Choisis <strong>« Installer l'application »</strong> (ou « Ajouter à l'écran d'accueil »).</p>
+        <p style="margin:0 0 10px;line-height:1.5;font-size:14px;"><strong>Sur iPhone (Safari) :</strong><br>1. Appuie sur l'icône <strong>Partager</strong> (carré avec une flèche).<br>2. Choisis <strong>« Sur l'écran d'accueil »</strong> puis <strong>Ajouter</strong>.</p>
+        <p style="margin:0 0 14px;line-height:1.5;font-size:13px;color:var(--muted);">Une fois installée, l'application s'ouvre en plein écran et fonctionne même sans internet.</p>
         <button class="modal-close" id="closeInstallHelpBtn">Fermer</button>
     </div>
 </div>
 
 <script>
-/* ===== BASE : helpers, textes, état global ===== */
 const $ = id => document.getElementById(id);
 const WELCOME_FR = "Salut collègue ! 👋 Je suis JUNIOR, ton ASSISTANT. Installe-toi, tu es ici chez toi. 🏡 Je suis là pour t'accompagner à ton rythme, sans pression. Colle ou écris ton cours ci-dessous, puis clique sur ▶️ et je te le lis à voix haute (même sans internet). Tu peux aussi me parler avec le micro 🎤. Je crois en toi, ensemble on va y arriver ! 💪";
 const WELCOME_EN = "Hey colleague! 👋 I'm JUNIOR, your ASSISTANT. Make yourself at home. 🏡 I'm here to support you at your own pace, without pressure. Paste or type your course below, then click ▶️ and I'll read it aloud (even without internet). You can also talk to me using the mic 🎤. I believe in you, together we'll make it! 💪";
 const isWelcome = v => { v = (v || "").trim(); return v === WELCOME_FR || v === WELCOME_EN || v.includes("Bienvenue sur JUNIOR") || v.includes("Welcome to JUNIOR"); };
-
 const translations = {
     fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "🌐 Langue", voiceLabel: "👤 Voix", timerLabel: "⏱️ Minuteur", pitchLabel: "🎚️ Tonalité", textLabel: "📝 Écris ou colle ton texte", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", loadingVoices: "⏳ Chargement...", save: "Sauver", import: "Importer", courses: "Cours", stats: "Stats", translate: "Traduire", share: "Partager", school: "École", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours", instBtn: "📲 Installer l'application", placeholder: "Tape ou colle ton texte ici..." },
     en: { subtitle: "Your voice reading assistant", languageLabel: "🌐 Language", voiceLabel: "👤 Voice", timerLabel: "⏱️ Timer", pitchLabel: "🎚️ Pitch", textLabel: "📝 Type or paste text", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", loadingVoices: "⏳ Loading...", save: "Save", import: "Import", courses: "Courses", stats: "Stats", translate: "Translate", share: "Share", school: "School", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My courses", instBtn: "📲 Install App", placeholder: "Type or paste your text here..." }
@@ -810,44 +455,19 @@ const L = (fr, en) => language() === "fr" ? fr : en;
 const safeGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const safeSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 const safeDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
-
 const bar = $("progressBar"), playBtn = $("playBtn"), dictateBtn = $("dictateBtn");
 const avatar = $("avatar"), highlightLayer = $("highlightLayer"), textarea = $("textInput");
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
 let library = []; try { library = JSON.parse(safeGet('junior_savvy_library') || '[]'); if (!Array.isArray(library)) library = []; } catch (e) { library = []; }
-let currentFilter = "Tout";
-let currentSpeed = 1.0, hasClearedWelcome = false, currentMsgIndex = 0, newWorker, deferredPrompt;
-let voices = [], chunks = [], chunkStarts = [], totalChars = 0;
-let chunkIndex = 0, chunkOffset = 0, lastBoundary = 0, session = 0;
-let isReading = false, isPaused = false, preparedText = "", estDuration = 0;
-let chunkStartTs = 0, rafId = 0, progress = 0, lastCurText = "", lastTotText = "";
-let wakeLock = null, highlightStart = -1, highlightEnd = -1;
-let timerInterval = null, timerStartTime = 0, timerPausedTime = 0, timerTargetDuration = 0, isPauseModalActive = false;
-let recognition = null, isDictating = false, dictationBase = "", dictationFinal = "", silenceTimer = null;
-let readingStartTime = 0;
-let voiceRetryCount = 0;
-
+let currentFilter = "Tout", currentSpeed = 1.0, hasClearedWelcome = false, currentMsgIndex = 0, newWorker, deferredPrompt;
+let voices = [], chunks = [], chunkStarts = [], totalChars = 0, chunkIndex = 0, chunkOffset = 0, lastBoundary = 0, session = 0;
+let isReading = false, isPaused = false, preparedText = "", estDuration = 0, chunkStartTs = 0, rafId = 0, progress = 0, lastCurText = "", lastTotText = "";
+let wakeLock = null, highlightStart = -1, highlightEnd = -1, timerInterval = null, timerStartTime = 0, timerPausedTime = 0, timerTargetDuration = 0, isPauseModalActive = false;
+let recognition = null, isDictating = false, dictationBase = "", dictationFinal = "", silenceTimer = null, readingStartTime = 0, voiceRetryCount = 0;
 function vibrate() { if (navigator.vibrate) navigator.vibrate(40); }
-
-function updateCharCounter() {
-    const el = $("charCounter");
-    if (el && textarea) el.textContent = textarea.value.length + " / 20000";
-}
-
-function saveStat(key, amount) {
-    let val = parseInt(safeGet('junior_stat_' + key) || '0');
-    safeSet('junior_stat_' + key, val + amount);
-}
-function addReadingTime() {
-    if (readingStartTime > 0) {
-        const elapsed = Math.round((Date.now() - readingStartTime) / 1000);
-        saveStat('time', elapsed);
-        readingStartTime = 0;
-    }
-}
-
-/* ===== MESSAGES MOTIVANTS ===== */
+function updateCharCounter() { const el = $("charCounter"); if (el && textarea) el.textContent = textarea.value.length + " / 20000"; }
+function saveStat(key, amount) { let val = parseInt(safeGet('junior_stat_' + key) || '0'); safeSet('junior_stat_' + key, val + amount); }
+function addReadingTime() { if (readingStartTime > 0) { const elapsed = Math.round((Date.now() - readingStartTime) / 1000); saveStat('time', elapsed); readingStartTime = 0; } }
 const motivationalMessages = {
     fr: [
         { text: "Ne compare pas ton chapitre 1 à leur chapitre 10. Avance à ton rythme.", color: "#0052cc", darkColor: "#93c5fd" },
@@ -889,8 +509,6 @@ function updateMotivationMessage() {
 }
 updateMotivationMessage();
 setInterval(() => { if (document.hidden) return; updateMotivationMessage(); }, 6000);
-
-/* ===== SERVICE WORKER ===== */
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then(reg => {
@@ -912,8 +530,6 @@ $('updateAppBtn').addEventListener('click', () => {
     if (!navigator.onLine) { alert(L("Veuillez vous connecter à internet pour télécharger la mise à jour.", "Please connect to the internet to download the update.")); return; }
     if (newWorker) newWorker.postMessage({ action: 'skipWaiting' }); else window.location.reload();
 });
-
-/* ===== SÉRIE (STREAK) ===== */
 function updateStreak() {
     const today = new Date().toLocaleDateString('en-CA');
     const last = safeGet('junior_savvy_last_day');
@@ -927,8 +543,6 @@ function updateStreak() {
     if (streak > 1) { badge.textContent = `🔥 ${streak}`; badge.style.display = "inline-flex"; } else badge.style.display = "none";
 }
 updateStreak();
-
-/* ===== ESTIMATION DU TEMPS ===== */
 function updateEstimatedTime() {
     const text = textarea.value.trim(), el = $("estimatedTime");
     if (!text || isWelcome(text)) { el.style.display = "none"; return; }
@@ -939,11 +553,7 @@ function updateEstimatedTime() {
         el.style.display = "block";
     } else el.style.display = "none";
 }
-
-/* ===== BIBLIOTHÈQUE / REPRISE ===== */
-function saveLibrary() {
-    if (!safeSet('junior_savvy_library', JSON.stringify(library))) alert(L("Stockage plein : impossible de sauvegarder.", "Storage full: cannot save."));
-}
+function saveLibrary() { if (!safeSet('junior_savvy_library', JSON.stringify(library))) alert(L("Stockage plein : impossible de sauvegarder.", "Storage full: cannot save.")); }
 function renderBossResume() {
     const c = $("bossResume"), l = $("bossList");
     if (!library.length) { c.classList.remove("active"); return; }
@@ -961,15 +571,11 @@ function renderBossResume() {
     });
 }
 function getSubjectColor(subject) {
-    const colors = {
-        "Maths": "#3b82f6", "Philo": "#a855f7", "Histoire-Géo": "#ef4444",
-        "Français": "#22c55e", "Sciences": "#06b6d4", "Langues": "#f59e0b", "Général": "#64748b"
-    };
+    const colors = { "Maths": "#3b82f6", "Philo": "#a855f7", "Histoire-Géo": "#ef4444", "Français": "#22c55e", "Sciences": "#06b6d4", "Langues": "#f59e0b", "Général": "#64748b" };
     return colors[subject] || "#64748b";
 }
 function renderLibrary() {
-    const filtersEl = $("libraryFilters");
-    filtersEl.innerHTML = "";
+    const filtersEl = $("libraryFilters"); filtersEl.innerHTML = "";
     const subjects = ["Tout", ...new Set(library.map(item => item.subject || "Général"))];
     subjects.forEach(sub => {
         const btn = document.createElement("button");
@@ -978,15 +584,12 @@ function renderLibrary() {
         btn.onclick = () => { currentFilter = sub; renderLibrary(); };
         filtersEl.appendChild(btn);
     });
-
     const list = $("libraryList"); list.innerHTML = "";
     const filtered = currentFilter === "Tout" ? library : library.filter(item => (item.subject || "Général") === currentFilter);
-
     if (!filtered.length) {
         const p = document.createElement("p"); p.style.cssText = "text-align:center;color:var(--muted)";
         p.textContent = L("Aucun cours sauvegardé.", "No courses saved yet."); list.appendChild(p); return;
     }
-
     filtered.forEach((item) => {
         const originalIndex = library.indexOf(item);
         const d = document.createElement("div"); d.className = "lib-item";
@@ -1002,25 +605,15 @@ function renderLibrary() {
         d.append(tx, ac); list.appendChild(d);
     });
 }
-function deleteCourse(i) {
-    vibrate();
-    if (confirm(L("Supprimer ce cours ?", "Delete this course?"))) { library.splice(i, 1); saveLibrary(); renderLibrary(); renderBossResume(); }
-}
+function deleteCourse(i) { vibrate(); if (confirm(L("Supprimer ce cours ?", "Delete this course?"))) { library.splice(i, 1); saveLibrary(); renderLibrary(); renderBossResume(); } }
 async function shareCourse(i) {
     vibrate(); const item = library[i];
-    try {
-        if (navigator.share) await navigator.share({ title: item.title, text: item.text });
-        else { await navigator.clipboard.writeText(item.text); alert(L("Texte copié !", "Text copied!")); }
-    } catch (err) {}
+    try { if (navigator.share) await navigator.share({ title: item.title, text: item.text }); else { await navigator.clipboard.writeText(item.text); alert(L("Texte copié !", "Text copied!")); } } catch (err) {}
 }
-
-/* SAUVEGARDE */
 $("saveBtn").addEventListener("click", () => {
-    vibrate();
-    const text = textarea.value.trim();
+    vibrate(); const text = textarea.value.trim();
     if (!text || isWelcome(text)) { alert(L("Le texte est vide !", "The text is empty!")); return; }
-    $("saveTitleInput").value = "";
-    $("saveSubjectInput").value = "Général";
+    $("saveTitleInput").value = ""; $("saveSubjectInput").value = "Général";
     $("saveModalTitle").textContent = `💾 ${t("save")}`;
     $("saveTitleLabel").textContent = L("Titre du cours :", "Course title:");
     $("saveSubjectLabel").textContent = L("Matière :", "Subject:");
@@ -1030,33 +623,24 @@ $("saveBtn").addEventListener("click", () => {
 });
 $("cancelSaveBtn").addEventListener("click", () => $("saveModal").classList.remove("active"));
 $("confirmSaveBtn").addEventListener("click", () => {
-    const title = $("saveTitleInput").value.trim();
-    const subject = $("saveSubjectInput").value;
+    const title = $("saveTitleInput").value.trim(), subject = $("saveSubjectInput").value;
     if (!title) { alert(L("Donne un nom au cours.", "Name the course.")); return; }
     const text = textarea.value.trim();
     library.unshift({ title, text, subject, date: new Date().toLocaleDateString(L('fr-FR', 'en-GB')) });
-    saveLibrary();
-    $("saveModal").classList.remove("active");
-    alert(L("Cours sauvegardé ! ✅", "Course saved! ✅"));
-    renderBossResume();
+    saveLibrary(); $("saveModal").classList.remove("active");
+    alert(L("Cours sauvegardé ! ✅", "Course saved! ✅")); renderBossResume();
 });
-
 $("libraryBtn").addEventListener("click", () => { vibrate(); currentFilter = "Tout"; renderLibrary(); $("libraryModal").classList.add("active"); });
 $("closeLibraryBtn").addEventListener("click", () => { vibrate(); $("libraryModal").classList.remove("active"); });
 document.addEventListener("keydown", e => {
     if (e.key === "Escape") {
-        $("libraryModal").classList.remove("active");
-        $("statsModal").classList.remove("active");
-        $("saveModal").classList.remove("active");
-        $("aboutModal").classList.remove("active");
+        $("libraryModal").classList.remove("active"); $("statsModal").classList.remove("active");
+        $("saveModal").classList.remove("active"); $("aboutModal").classList.remove("active");
         $("installHelpModal").classList.remove("active");
     }
 });
-
-/* STATISTIQUES */
 $("statsBtn").addEventListener("click", () => {
-    vibrate();
-    $("statCourses").textContent = library.length;
+    vibrate(); $("statCourses").textContent = library.length;
     $("statWords").textContent = safeGet('junior_stat_words') || '0';
     let timeSec = parseInt(safeGet('junior_stat_time') || '0');
     let timeStr = timeSec > 60 ? `${Math.floor(timeSec/60)}m ${timeSec%60}s` : `${timeSec}s`;
@@ -1065,124 +649,45 @@ $("statsBtn").addEventListener("click", () => {
     $("statsModal").classList.add("active");
 });
 $("closeStatsBtn").addEventListener("click", () => $("statsModal").classList.remove("active"));
-
-/* À PROPOS */
-$("aboutLink").addEventListener("click", () => {
-    vibrate();
-    $("aboutModal").classList.add("active");
-});
-$("closeAboutBtn").addEventListener("click", () => {
-    vibrate();
-    $("aboutModal").classList.remove("active");
-});
-$("aboutModal").addEventListener("click", e => {
-    if (e.target === $("aboutModal")) $("aboutModal").classList.remove("active");
-});
-
-/* ===== THÈME SOMBRE / CLAIR / FOCUS / PLEIN ÉCRAN / PARTAGE / ECOLE ===== */
-$("ecoBtn").addEventListener("click", () => {
-    vibrate();
-    const isDark = document.body.classList.toggle("dark-mode");
-    safeSet("junior_theme_dark", isDark ? "1" : "0");
-    updateMotivationMessage();
-});
-$("focusBtn").addEventListener("click", () => {
-    vibrate();
-    const hidden = $("settingsControls").classList.toggle("hidden");
-    $("eyeOpen").style.display = hidden ? "none" : "block";
-    $("eyeClosed").style.display = hidden ? "block" : "none";
-});
-$("expandBtn").addEventListener("click", () => {
-    vibrate();
-    const fs = document.body.classList.toggle("fullscreen-mode");
-    $("expandBtn").textContent = fs ? "✖" : "⛶";
-});
+$("aboutLink").addEventListener("click", () => { vibrate(); $("aboutModal").classList.add("active"); });
+$("closeAboutBtn").addEventListener("click", () => { vibrate(); $("aboutModal").classList.remove("active"); });
+$("aboutModal").addEventListener("click", e => { if (e.target === $("aboutModal")) $("aboutModal").classList.remove("active"); });
+$("ecoBtn").addEventListener("click", () => { vibrate(); const isDark = document.body.classList.toggle("dark-mode"); safeSet("junior_theme_dark", isDark ? "1" : "0"); updateMotivationMessage(); });
+$("focusBtn").addEventListener("click", () => { vibrate(); const hidden = $("settingsControls").classList.toggle("hidden"); $("eyeOpen").style.display = hidden ? "none" : "block"; $("eyeClosed").style.display = hidden ? "block" : "none"; });
+$("expandBtn").addEventListener("click", () => { vibrate(); const fs = document.body.classList.toggle("fullscreen-mode"); $("expandBtn").textContent = fs ? "✖" : "⛶"; });
 $("shareAppBtn").addEventListener("click", async () => {
     vibrate();
     const data = { title: 'JUNIOR', text: 'Découvre JUNIOR !', url: 'https://juniorjsk.github.io/Junior-Jsk.github.io/' };
     try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); alert(L("Lien copié !", "Link copied!")); } } catch (err) {}
 });
-
 $("schoolBtn").addEventListener("click", () => {
     vibrate();
-    if (!navigator.onLine) {
-        alert(L("Le site de l'école nécessite une connexion internet.", "The school website requires an internet connection."));
-        return;
-    }
-
-    const btn = $("schoolBtn");
-    const originalHTML = btn.innerHTML;
-    const originalStatus = $("status").textContent;
-    const originalStatusClass = $("status").className;
-
-    btn.disabled = true;
-    btn.style.opacity = "0.5";
+    if (!navigator.onLine) { alert(L("Le site de l'école nécessite une connexion internet.", "The school website requires an internet connection.")); return; }
+    const btn = $("schoolBtn"), originalHTML = btn.innerHTML, originalStatus = $("status").textContent, originalStatusClass = $("status").className;
+    btn.disabled = true; btn.style.opacity = "0.5";
     btn.innerHTML = `<span class="g-ico">⏳</span><span>Un instant...</span>`;
     $("status").textContent = L("● Ouverture du site dans un nouvel onglet... 🌐", "● Opening the website in a new tab... 🌐");
     $("status").classList.add("loading");
-
+    setTimeout(() => { window.open('https://epreuvesetcorriges.com', '_blank', 'noopener,noreferrer'); }, 3000);
     setTimeout(() => {
-        window.open('https://epreuvesetcorriges.com', '_blank', 'noopener,noreferrer');
-    }, 3000);
-
-    setTimeout(() => {
-        btn.disabled = false;
-        btn.style.opacity = "1";
-        btn.innerHTML = originalHTML;
-        $("status").textContent = originalStatus;
-        $("status").className = originalStatusClass;
+        btn.disabled = false; btn.style.opacity = "1"; btn.innerHTML = originalHTML;
+        $("status").textContent = originalStatus; $("status").className = originalStatusClass;
     }, 5000);
 });
-
-/* ===== INSTALLATION PWA ===== */
 const installContainer = $('installContainer');
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
-if (isStandalone) {
-    installContainer.style.display = 'none';
-} else {
-    installContainer.style.display = 'block';
-    window.addEventListener('beforeinstallprompt', e => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installContainer.style.display = 'block';
-    });
-}
-
+if (isStandalone) { installContainer.style.display = 'none'; }
+else { installContainer.style.display = 'block'; window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installContainer.style.display = 'block'; }); }
 $('installBtn').addEventListener('click', async () => {
     vibrate();
-    if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') installContainer.style.display = 'none';
-        deferredPrompt = null;
-    } else {
-        $('installHelpModal').classList.add('active');
-    }
+    if (deferredPrompt) { deferredPrompt.prompt(); const { outcome } = await deferredPrompt.userChoice; if (outcome === 'accepted') installContainer.style.display = 'none'; deferredPrompt = null; }
+    else { $('installHelpModal').classList.add('active'); }
 });
-
-$('closeInstallHelpBtn').addEventListener('click', () => {
-    $('installHelpModal').classList.remove('active');
-});
-
-window.addEventListener('appinstalled', () => {
-    installContainer.style.display = 'none';
-    $('installHelpModal').classList.remove('active');
-});
-
-/* ===== WAKE LOCK ===== */
-async function requestWakeLock() {
-    try {
-        if ('wakeLock' in navigator && !wakeLock) {
-            wakeLock = await navigator.wakeLock.request('screen');
-            wakeLock.addEventListener('release', () => { wakeLock = null; });
-        }
-    } catch (err) { wakeLock = null; }
-}
+$('closeInstallHelpBtn').addEventListener('click', () => $('installHelpModal').classList.remove('active'));
+window.addEventListener('appinstalled', () => { installContainer.style.display = 'none'; $('installHelpModal').classList.remove('active'); });
+async function requestWakeLock() { try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (err) { wakeLock = null; } }
 function releaseWakeLock() { if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; } }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && isReading && !isPaused) requestWakeLock(); });
-
-/* ===== MINUTEUR DE PAUSE ===== */
 function startPauseTimer(reset = false) {
     clearInterval(timerInterval);
     const pauseMin = parseInt($("pauseTimer").value);
@@ -1197,9 +702,7 @@ function startPauseTimer(reset = false) {
     }
 }
 function triggerPauseModal() {
-    pauseReading();
-    isPauseModalActive = true;
-    $("pauseModal").classList.add("active");
+    pauseReading(); isPauseModalActive = true; $("pauseModal").classList.add("active");
     if ("speechSynthesis" in window) {
         speechSynthesis.cancel();
         const utt = new SpeechSynthesisUtterance(t("pauseSpeech"));
@@ -1209,87 +712,42 @@ function triggerPauseModal() {
         speechSynthesis.speak(utt);
     }
 }
-$("btnContinue").addEventListener("click", () => {
-    vibrate(); isPauseModalActive = false; $("pauseModal").classList.remove("active");
-    timerPausedTime = 0; startPauseTimer(false); resumeReading();
-});
-$("btnRest").addEventListener("click", () => {
-    vibrate(); isPauseModalActive = false; $("pauseModal").classList.remove("active");
-    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-    $("status").textContent = L("● En pause...", "● On break...");
-});
-
-/* ===== AUTOSAVE / POSITION ===== */
-function autoSave() {
-    if (!isWelcome(textarea.value)) safeSet('junior_savvy_autosave', textarea.value);
-    updateEstimatedTime();
-    updateCharCounter();
-}
-function loadAutoSave() {
-    const saved = safeGet('junior_savvy_autosave');
-    if (saved && saved.trim().length > 0) { textarea.value = saved; hasClearedWelcome = true; }
-    updateEstimatedTime();
-    updateCharCounter();
-}
-function saveReadingPosition() {
-    if (preparedText) safeSet('junior_savvy_lastpos', JSON.stringify({ text: preparedText, chunkIndex, chunkOffset, progress }));
-}
+$("btnContinue").addEventListener("click", () => { vibrate(); isPauseModalActive = false; $("pauseModal").classList.remove("active"); timerPausedTime = 0; startPauseTimer(false); resumeReading(); });
+$("btnRest").addEventListener("click", () => { vibrate(); isPauseModalActive = false; $("pauseModal").classList.remove("active"); if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } $("status").textContent = L("● En pause...", "● On break..."); });
+function autoSave() { if (!isWelcome(textarea.value)) safeSet('junior_savvy_autosave', textarea.value); updateEstimatedTime(); updateCharCounter(); }
+function loadAutoSave() { const saved = safeGet('junior_savvy_autosave'); if (saved && saved.trim().length > 0) { textarea.value = saved; hasClearedWelcome = true; } updateEstimatedTime(); updateCharCounter(); }
+function saveReadingPosition() { if (preparedText) safeSet('junior_savvy_lastpos', JSON.stringify({ text: preparedText, chunkIndex, chunkOffset, progress })); }
 function restoreReadingPosition() {
     try {
-        const saved = safeGet('junior_savvy_lastpos');
-        if (!saved) return;
+        const saved = safeGet('junior_savvy_lastpos'); if (!saved) return;
         const pos = JSON.parse(saved);
         if (pos.text === textarea.value.trim() && prepareText()) {
             chunkIndex = Math.min(pos.chunkIndex || 0, chunks.length - 1); chunkOffset = pos.chunkOffset || 0;
-            setProgress(pos.progress);
-            $("status").textContent = L("● Prêt (Reprise auto)", "● Ready (Auto resume)");
+            setProgress(pos.progress); $("status").textContent = L("● Prêt (Reprise auto)", "● Ready (Auto resume)");
         }
     } catch (e) {}
 }
 setInterval(() => { if (isReading && !isPaused) saveReadingPosition(); }, 3000);
-
-/* ===== CHANGEMENT DE TEXTE ===== */
 function stopPlayback() {
-    session++;
-    addReadingTime();
+    session++; addReadingTime();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
-    stopProgressLoop();
-    clearInterval(timerInterval); timerInterval = null; timerPausedTime = 0;
+    stopProgressLoop(); clearInterval(timerInterval); timerInterval = null; timerPausedTime = 0;
     isReading = false; isPaused = false; chunkIndex = 0; chunkOffset = 0; lastBoundary = 0;
     clearHighlight(); releaseWakeLock();
 }
-function afterTextChange() {
-    stopPlayback();
-    preparedText = ""; chunks = []; chunkStarts = []; totalChars = 0; estDuration = 0;
-    setProgress(0); updateUI(); autoSave();
-}
-function openText(txt) {
-    textarea.value = txt; hasClearedWelcome = true;
-    afterTextChange(); prepareText(); setProgress(0); updateCharCounter();
-}
-
-/* ===== IMPORT ===== */
+function afterTextChange() { stopPlayback(); preparedText = ""; chunks = []; chunkStarts = []; totalChars = 0; estDuration = 0; setProgress(0); updateUI(); autoSave(); }
+function openText(txt) { textarea.value = txt; hasClearedWelcome = true; afterTextChange(); prepareText(); setProgress(0); updateCharCounter(); }
 $("importBtn").addEventListener("click", () => { vibrate(); $("fileInput").click(); });
 $("fileInput").addEventListener("change", e => {
-    const file = e.target.files[0];
-    if (!file) return;
+    const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
-    reader.onload = ev => {
-        openText(String(ev.target.result).slice(0, 20000));
-        $("status").textContent = L("● Fichier importé !", "● File imported!");
-    };
+    reader.onload = ev => { openText(String(ev.target.result).slice(0, 20000)); $("status").textContent = L("● Fichier importé !", "● File imported!"); };
     reader.readAsText(file); e.target.value = "";
 });
-
-/* ===== DICTÉE ===== */
 if (SpeechRecognition) {
     recognition = new SpeechRecognition();
     recognition.continuous = false; recognition.interimResults = true;
-    recognition.onstart = () => {
-        isDictating = true; dictateBtn.classList.add("recording");
-        $("status").textContent = L("● Micro actif...", "● Mic active...");
-        dictationBase = textarea.value; dictationFinal = ""; resetSilenceTimer();
-    };
+    recognition.onstart = () => { isDictating = true; dictateBtn.classList.add("recording"); $("status").textContent = L("● Micro actif...", "● Mic active..."); dictationBase = textarea.value; dictationFinal = ""; resetSilenceTimer(); };
     recognition.onresult = event => {
         resetSilenceTimer();
         let interim = '';
@@ -1308,19 +766,12 @@ if (SpeechRecognition) {
         if (event.error === 'not-allowed') alert(L("Veuillez autoriser le microphone.", "Please allow microphone access."));
         stopDictation();
     };
-    recognition.onend = () => {
-        if (isDictating) { try { recognition.start(); } catch (e) { setTimeout(() => { if (isDictating) { try { recognition.start(); } catch (e2) { stopDictation(); } } }, 100); } }
-        else stopDictation();
-    };
+    recognition.onend = () => { if (isDictating) { try { recognition.start(); } catch (e) { setTimeout(() => { if (isDictating) { try { recognition.start(); } catch (e2) { stopDictation(); } } }, 100); } } else stopDictation(); };
 }
 function resetSilenceTimer() {
     clearTimeout(silenceTimer);
     if (isDictating) silenceTimer = setTimeout(() => {
-        if (isDictating) {
-            isDictating = false; recognition.stop();
-            $("status").textContent = L("● Micro arrêté (silence)", "● Mic stopped (silence)");
-            dictateBtn.classList.remove("recording");
-        }
+        if (isDictating) { isDictating = false; recognition.stop(); $("status").textContent = L("● Micro arrêté (silence)", "● Mic stopped (silence)"); dictateBtn.classList.remove("recording"); }
     }, 10000);
 }
 function toggleDictation() {
@@ -1332,8 +783,6 @@ function toggleDictation() {
     try { recognition.start(); } catch (e) { setTimeout(() => { try { recognition.start(); } catch (e2) { stopDictation(); } }, 100); }
 }
 function stopDictation() { isDictating = false; dictateBtn.classList.remove("recording"); clearTimeout(silenceTimer); updateUI(); }
-
-/* ===== TRADUCTION ===== */
 $("translateBtn").addEventListener("click", async () => {
     vibrate();
     if (!navigator.onLine) { alert(L("La traduction nécessite internet.", "Translation requires internet.")); return; }
@@ -1354,29 +803,15 @@ $("translateBtn").addEventListener("click", async () => {
     } catch (err) { alert(L("Erreur de connexion.", "Connection error.")); updateUI(); }
     finally { $("translateBtn").style.opacity = "1"; $("translateBtn").disabled = false; updateCharCounter(); }
 });
-
-/* ===== LECTURE VOCALE ===== */
 function loadVoices() {
-    if (!("speechSynthesis" in window)) {
-        $("voice").innerHTML = `<option value="">${t("noVoice")}</option>`;
-        return;
-    }
+    if (!("speechSynthesis" in window)) { $("voice").innerHTML = `<option value="">${t("noVoice")}</option>`; return; }
     const previous = $("voice").value;
     voices = speechSynthesis.getVoices();
-
     if (voices.length === 0) {
-        if (voiceRetryCount < 40) {
-            voiceRetryCount++;
-            $("voice").innerHTML = `<option value="">${t("loadingVoices")}</option>`;
-            setTimeout(loadVoices, 500);
-            return;
-        } else {
-            $("voice").innerHTML = `<option value="">${t("noVoice")}</option>`;
-            return;
-        }
+        if (voiceRetryCount < 40) { voiceRetryCount++; $("voice").innerHTML = `<option value="">${t("loadingVoices")}</option>`; setTimeout(loadVoices, 500); return; }
+        else { $("voice").innerHTML = `<option value="">${t("noVoice")}</option>`; return; }
     }
     voiceRetryCount = 0;
-
     const filtered = voices.filter(v => v.lang.toLowerCase().startsWith(language()));
     $("voice").innerHTML = "";
     filtered.forEach(v => { const o = document.createElement("option"); o.value = v.voiceURI; o.textContent = v.name + " (" + v.lang + ")"; $("voice").appendChild(o); });
@@ -1385,7 +820,6 @@ function loadVoices() {
 }
 document.addEventListener("click", loadVoices, { once: true });
 document.addEventListener("touchstart", loadVoices, { once: true });
-
 function splitIntoChunks(text) {
     const clean = text.replace(/\s+/g, " ").trim();
     const sentences = clean.match(/.+?(?:[.!?…]+(?=\s|$)|$)\s*/g) || [clean];
@@ -1396,19 +830,15 @@ function splitIntoChunks(text) {
 }
 function estimateDuration(text, rate) { const words = text.trim().split(/\s+/).filter(Boolean).length; return Math.max(1, (words / 170) * 60 / Math.max(0.5, rate)); }
 function prepareText() {
-    const text = textarea.value.trim();
-    if (!text) return false;
+    const text = textarea.value.trim(); if (!text) return false;
     if (text === preparedText && chunks.length) return true;
-    preparedText = text;
-    chunks = splitIntoChunks(text); chunkStarts = []; let acc = 0;
+    preparedText = text; chunks = splitIntoChunks(text); chunkStarts = []; let acc = 0;
     for (const c of chunks) { chunkStarts.push(acc); acc += c.length; }
     totalChars = acc; chunkIndex = 0; chunkOffset = 0; lastBoundary = 0;
-    estDuration = estimateDuration(text, currentSpeed);
-    return true;
+    estDuration = estimateDuration(text, currentSpeed); return true;
 }
 function getWordBoundsAt(text, pos) {
-    pos = Math.max(0, Math.min(pos, text.length));
-    let p = pos;
+    pos = Math.max(0, Math.min(pos, text.length)); let p = pos;
     while (p < text.length && /\s/.test(text[p])) p++;
     if (p >= text.length) { p = text.length; while (p > 0 && /\s/.test(text[p - 1])) p--; if (p === 0) return { start: 0, end: 0 }; }
     let start = p; while (start > 0 && !/\s/.test(text[start - 1])) start--;
@@ -1416,12 +846,10 @@ function getWordBoundsAt(text, pos) {
     return { start, end };
 }
 function renderHighlight(absPos) {
-    const text = textarea.value;
-    if (!text) { clearHighlight(); return; }
+    const text = textarea.value; if (!text) { clearHighlight(); return; }
     const { start, end } = getWordBoundsAt(text, absPos);
     if (start === highlightStart && end === highlightEnd) return;
-    highlightStart = start; highlightEnd = end;
-    highlightLayer.textContent = "";
+    highlightStart = start; highlightEnd = end; highlightLayer.textContent = "";
     if (start >= end) return;
     const mark = document.createElement("mark"); mark.textContent = text.slice(start, end);
     highlightLayer.append(document.createTextNode(text.slice(0, start)), mark, document.createTextNode(text.slice(end)));
@@ -1430,7 +858,6 @@ function renderHighlight(absPos) {
 function clearHighlight() { if (highlightStart === -1 && highlightEnd === -1) return; highlightStart = -1; highlightEnd = -1; highlightLayer.textContent = ""; }
 function syncScroll() { highlightLayer.scrollTop = textarea.scrollTop; highlightLayer.scrollLeft = textarea.scrollLeft; }
 textarea.addEventListener("scroll", syncScroll);
-
 function formatTime(sec) { if (!isFinite(sec) || sec < 0) sec = 0; const total = Math.round(sec); return Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0"); }
 function setProgress(p) {
     progress = Math.max(0, Math.min(1, p || 0));
@@ -1467,7 +894,6 @@ function startProgressLoop() {
     rafId = requestAnimationFrame(tick);
 }
 function stopProgressLoop() { if (rafId) cancelAnimationFrame(rafId); rafId = 0; }
-
 function speakChunk(i, token) {
     if (token !== session) return;
     if (i >= chunks.length) { finishReading(); return; }
@@ -1506,8 +932,7 @@ function startReading() {
     estDuration = estimateDuration(preparedText, currentSpeed);
     const abs = chunkStarts[chunkIndex];
     setProgress(abs / totalChars); renderHighlight(abs); updateUI(); requestWakeLock();
-    startPauseTimer(true);
-    readingStartTime = Date.now();
+    startPauseTimer(true); readingStartTime = Date.now();
     const words = preparedText.trim().split(/\s+/).filter(Boolean).length;
     saveStat('words', words);
     const token = session, index = chunkIndex;
@@ -1515,8 +940,7 @@ function startReading() {
     else speakChunk(index, token);
 }
 function pauseReading() {
-    session++;
-    addReadingTime();
+    session++; addReadingTime();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     isPaused = true; stopProgressLoop();
     if (timerInterval) { timerPausedTime += (Date.now() - timerStartTime); clearInterval(timerInterval); timerInterval = null; }
@@ -1531,19 +955,13 @@ function resumeReading() {
     if (parseInt($("pauseTimer").value) > 0) startPauseTimer(false);
 }
 function finishReading() {
-    stopProgressLoop();
-    addReadingTime();
+    stopProgressLoop(); addReadingTime();
     isReading = false; isPaused = false; chunkIndex = 0; chunkOffset = 0; lastBoundary = 0;
     clearInterval(timerInterval); timerInterval = null; timerPausedTime = 0;
     clearHighlight(); setProgress(0); updateUI(); releaseWakeLock();
     safeDel('junior_savvy_lastpos');
 }
-function togglePlay() {
-    vibrate();
-    if (isReading && !isPaused) pauseReading();
-    else if (isReading && isPaused) resumeReading();
-    else startReading();
-}
+function togglePlay() { vibrate(); if (isReading && !isPaused) pauseReading(); else if (isReading && isPaused) resumeReading(); else startReading(); }
 function chunkForFraction(f) {
     if (!chunks.length) return 0;
     const target = Math.max(0, Math.min(1, f)) * totalChars;
@@ -1553,12 +971,9 @@ function chunkForFraction(f) {
 function seekToChunk(i, resume) {
     if (!prepareText()) return;
     i = Math.max(0, Math.min(chunks.length - 1, i));
-    session++;
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
-    stopProgressLoop();
-    chunkIndex = i; chunkOffset = 0; lastBoundary = 0;
-    const abs = chunkStarts[i];
-    setProgress(abs / totalChars); renderHighlight(abs);
+    session++; if ("speechSynthesis" in window) speechSynthesis.cancel();
+    stopProgressLoop(); chunkIndex = i; chunkOffset = 0; lastBoundary = 0;
+    const abs = chunkStarts[i]; setProgress(abs / totalChars); renderHighlight(abs);
     if (resume) {
         isReading = true; isPaused = false; updateUI();
         const token = session, index = i;
@@ -1566,14 +981,12 @@ function seekToChunk(i, resume) {
         if (parseInt($("pauseTimer").value) > 0 && !timerInterval) startPauseTimer(false);
     } else updateUI();
 }
-
 function fractionFromEvent(e) { const r = bar.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
 let dragging = false, resumeAfterDrag = false;
 bar.addEventListener("pointerdown", e => {
     if (!prepareText()) return;
     dragging = true; resumeAfterDrag = isReading && !isPaused;
-    bar.classList.add("dragging");
-    if (resumeAfterDrag) pauseReading();
+    bar.classList.add("dragging"); if (resumeAfterDrag) pauseReading();
     try { bar.setPointerCapture(e.pointerId); } catch (_) {}
     setProgress(fractionFromEvent(e));
 });
@@ -1592,30 +1005,21 @@ bar.addEventListener("keydown", e => {
     e.preventDefault();
     seekToChunk(chunkIndex + (e.key === "ArrowRight" ? 1 : -1), isReading && !isPaused);
 });
-
 document.querySelectorAll('.speed-btn').forEach(btn => btn.addEventListener('click', () => {
-    vibrate();
-    currentSpeed = parseFloat(btn.dataset.speed);
+    vibrate(); currentSpeed = parseFloat(btn.dataset.speed);
     document.querySelectorAll('.speed-btn').forEach(b => b.classList.toggle('active', b === btn));
     if (preparedText) { estDuration = estimateDuration(preparedText, currentSpeed); setProgress(progress); }
     updateEstimatedTime();
     if (isReading && !isPaused) { pauseReading(); setTimeout(() => { if (isReading && isPaused && !isPauseModalActive) resumeReading(); }, 80); }
 }));
-
-/* ===== EFFACER ===== */
 function clearText() {
-    vibrate();
-    const v = textarea.value.trim();
+    vibrate(); const v = textarea.value.trim();
     if (v && !isWelcome(v) && !confirm(L("Effacer tout le texte ?", "Clear all the text?"))) return;
     if (isDictating) { isDictating = false; recognition.stop(); }
-    stopPlayback();
-    chunks = []; chunkStarts = []; totalChars = 0; preparedText = ""; estDuration = 0;
-    textarea.value = "";
-    safeDel('junior_savvy_autosave'); safeDel('junior_savvy_lastpos');
+    stopPlayback(); chunks = []; chunkStarts = []; totalChars = 0; preparedText = ""; estDuration = 0;
+    textarea.value = ""; safeDel('junior_savvy_autosave'); safeDel('junior_savvy_lastpos');
     setProgress(0); updateUI(); updateEstimatedTime(); updateCharCounter();
 }
-
-/* ===== LANGUE ===== */
 function updateLanguage() {
     document.documentElement.lang = language();
     $("subtitle").textContent = t("subtitle");
@@ -1631,8 +1035,7 @@ function updateLanguage() {
     $("translateBtn").querySelector("span:last-child").textContent = t("translate");
     $("shareAppBtn").querySelector("span:last-child").textContent = t("share");
     $("schoolBtn").querySelector("span:last-child").textContent = t("school");
-    $("statsBtn").title = t("stats");
-    $("statsBtn").setAttribute("aria-label", t("stats"));
+    $("statsBtn").title = t("stats"); $("statsBtn").setAttribute("aria-label", t("stats"));
     $("closeLibraryBtn").textContent = t("close");
     $("pauseModalTitle").textContent = t("pauseTitle");
     $("pauseModalDesc").textContent = t("pauseDesc");
@@ -1645,26 +1048,18 @@ function updateLanguage() {
     loadVoices(); updateUI(); updateEstimatedTime(); renderBossResume(); renderLibrary();
     currentMsgIndex = 0; updateMotivationMessage();
 }
-
-/* ===== ÉVÉNEMENTS ===== */
 playBtn.addEventListener("click", togglePlay);
 dictateBtn.addEventListener("click", () => { vibrate(); toggleDictation(); });
 $("clearBtn").addEventListener("click", clearText);
 $("language").addEventListener("change", updateLanguage);
 $("pitch").addEventListener("input", () => { $("pitchValue").textContent = Number($("pitch").value).toFixed(1); });
-textarea.addEventListener("focus", () => {
-    if (!hasClearedWelcome && isWelcome(textarea.value)) {
-        textarea.value = ""; hasClearedWelcome = true; preparedText = ""; setProgress(0); updateEstimatedTime(); updateCharCounter();
-    }
-});
+textarea.addEventListener("focus", () => { if (!hasClearedWelcome && isWelcome(textarea.value)) { textarea.value = ""; hasClearedWelcome = true; preparedText = ""; setProgress(0); updateEstimatedTime(); updateCharCounter(); } });
 textarea.addEventListener("input", () => {
     if (isReading) return;
     preparedText = ""; chunks = []; chunkStarts = []; totalChars = 0;
     chunkIndex = 0; chunkOffset = 0; estDuration = 0;
     clearHighlight(); setProgress(0); updateUI(); autoSave();
 });
-
-/* ===== SUIVI DES NOUVEAUX UTILISATEURS ===== */
 function waitForGoatCounter(timeoutMs = 8000) {
     return new Promise(resolve => {
         const start = Date.now();
@@ -1678,21 +1073,16 @@ function waitForGoatCounter(timeoutMs = 8000) {
 }
 async function trackNewUser() {
     if (safeGet('assistant_junior_id')) return;
-    const ready = await waitForGoatCounter();
-    if (!ready) return;
+    const ready = await waitForGoatCounter(); if (!ready) return;
     window.goatcounter.count({ path: 'nouvel-utilisateur', title: 'Nouvel appareil', event: true });
     safeSet('assistant_junior_id', 'user-' + Math.random().toString(36).slice(2, 9));
 }
 window.addEventListener('load', trackNewUser);
-
-/* ===== INITIALISATION ===== */
 if (safeGet("junior_theme_dark") === "1") document.body.classList.add("dark-mode");
 textarea.value = L(WELCOME_FR, WELCOME_EN);
 if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
 updateLanguage(); setProgress(0); loadAutoSave(); restoreReadingPosition(); updateEstimatedTime(); updateCharCounter();
 </script>
-
 <script data-goatcounter="https://juniorjsk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-
 </body>
 </html>
