@@ -124,6 +124,13 @@ select:focus,input[type=text]:focus{border-color:var(--blue);outline:none}
 .pitch-row input[type=range]{flex:1;padding:0;margin:0;accent-color:var(--blue);min-width:0}
 .pitch-val{font-size:12px;font-weight:bold;color:var(--blue);min-width:28px;text-align:right}
 body.dark-mode .pitch-val{color:#22c55e}
+.settings-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.settings-action-btn{flex:1 1 140px;padding:10px 12px;border-radius:12px;border:none;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s}
+.settings-action-btn:active{transform:scale(.97)}
+.btn-test-voice{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;box-shadow:0 4px 10px rgba(14,165,233,.25)}
+.btn-reset-temp{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;box-shadow:0 4px 10px rgba(245,158,11,.25)}
+body.dark-mode .btn-test-voice{background:linear-gradient(135deg,#0ea5e9,#0369a1)}
+body.dark-mode .btn-reset-temp{background:linear-gradient(135deg,#f59e0b,#b45309)}
 .text-card-head{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .text-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .text-card-title{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--label)}
@@ -223,7 +230,6 @@ body.dark-mode .stats-list strong{color:#22c55e}
 .about-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
 .about-badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700}
 .about-body{padding:16px 16px 14px;overflow-y:auto;flex:1 1 auto;-webkit-overflow-scrolling:touch}
-.about-body p{margin:0 0 10px;font-size:13px;line-height:1.55;color:#334155}
 .creator-card{background:linear-gradient(180deg,#f5f3ff,#eef2ff);border:1.5px solid #c7d2fe;border-radius:16px;padding:12px;margin:10px 0;text-align:center;box-shadow:0 4px 12px rgba(79,70,229,.08)}
 .creator-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:#4338ca;font-weight:800;margin-bottom:4px}
 .creator-name{font-size:17px;font-weight:900;color:#0f172a;margin-bottom:3px;line-height:1.25}
@@ -232,7 +238,7 @@ body.dark-mode .stats-list strong{color:#22c55e}
 .creator-badge-ok{display:inline-block;margin-top:8px;padding:4px 10px;background:#dcfce7;color:#166534;border-radius:999px;font-size:10.5px;font-weight:800}
 .about-info-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:12px;line-height:1.5;color:#334155}
 .about-info-box strong{color:#0f172a}
-.about-strengths{margin:8px 0 12px;padding-left:18px;font-size:12px;color:#475569;line-height:1.6}
+.about-strengths{margin:0 0 12px;padding-left:18px;font-size:12px;color:#475569;line-height:1.6}
 .about-strengths li{margin-bottom:2px}
 .about-links{display:flex;flex-direction:column;gap:7px;margin:10px 0 6px}
 .about-link-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:9px 11px;font-size:12.5px;color:#0f172a;text-decoration:none;font-weight:600;word-break:break-word}
@@ -242,7 +248,6 @@ body.dark-mode .stats-list strong{color:#22c55e}
 .about-close{width:100%;padding:12px;border:none;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
 .about-close:active{background:#4338ca}
 body.dark-mode .about-modal{background:#172337;color:#fff}
-body.dark-mode .about-body p{color:#cbd5e1}
 body.dark-mode .creator-card{background:#0b1220;border-color:#37465e;box-shadow:none}
 body.dark-mode .creator-label{color:#a5b4fc}
 body.dark-mode .creator-name{color:#fff}
@@ -261,6 +266,11 @@ body.dark-mode .about-close:active{background:#5b21b6}
 .conseil-item:active{transform:scale(.98)}
 .conseil-item:hover{border-color:#0066ff}
 body.dark-mode .conseil-item{background:#0b1220;border-color:#37465e;color:#e2e8f0}
+.school-link-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;margin:8px 0;border:none;border-radius:14px;color:#fff;font-size:15px;font-weight:800;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.18);cursor:pointer;text-align:center;transition:transform .12s}
+.school-link-btn:active{transform:scale(.97)}
+.school-blue{background:linear-gradient(135deg,#0066ff,#0047b3)}
+.school-green{background:linear-gradient(135deg,#16a34a,#15803d)}
+.school-purple{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
 body.fullscreen-mode header,body.fullscreen-mode #installContainer,body.fullscreen-mode #settingsPanel,body.fullscreen-mode .player-zone,body.fullscreen-mode .bottom-grid,body.fullscreen-mode footer,body.fullscreen-mode .boss-resume,body.fullscreen-mode .motivation-msg{display:none!important}
 body.fullscreen-mode .text-card-head{position:fixed;top:10px;left:10px;right:10px;z-index:1002;background:var(--card);padding:8px 12px;border-radius:14px;box-shadow:var(--card-shadow);margin:0}
 body.fullscreen-mode .panel{position:fixed;inset:10px;z-index:1001;margin:0;display:flex;flex-direction:column;padding-top:64px}
@@ -294,6 +304,10 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
             <div class="field"><label id="timerLabel" for="pauseTimer">⏱️ Minuteur</label><select id="pauseTimer"><option value="0">Désactivé</option><option value="1">1 min</option><option value="2">2 min</option><option value="5">5 min</option></select></div>
         </div>
         <div class="pitch-row"><label for="pitch"><span id="pitchLabel">🎚️ Tonalité</span></label><input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1"><span class="pitch-val" id="pitchValue">1.0</span></div>
+        <div class="settings-actions">
+            <button class="settings-action-btn btn-test-voice" id="testVoiceBtn" type="button">🔊 Tester la voix</button>
+            <button class="settings-action-btn btn-reset-temp" id="resetTempBtn" type="button">🧹 Réinitialiser le texte temporaire</button>
+        </div>
     </div>
 </div>
 <div class="panel">
@@ -390,7 +404,6 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
     </div>
 </div>
 
-<!-- MODAL CONSEILS -->
 <div class="modal-overlay" id="conseilsModal">
     <div class="modal-content" style="max-width:460px">
         <h2 id="conseilsTitle">💡 Conseils pour réussir</h2>
@@ -399,20 +412,18 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
     </div>
 </div>
 
-<!-- MODAL ÉCOLE -->
 <div class="modal-overlay" id="schoolModal">
     <div class="modal-content" style="max-width:420px">
         <h2 id="schoolTitle">🏫 École</h2>
         <p class="small" id="schoolDesc" style="text-align:center;margin:0 0 12px">Choisis un site pour consulter des sujets et corrigés :</p>
-        <a class="btn" id="schoolAfrica" href="https://fomesoutra.com" target="_blank" rel="noopener noreferrer">📚 Annales Afrique</a>
-        <a class="btn green" id="schoolBurkina" href="https://sujetsbf.com" target="_blank" rel="noopener noreferrer">📚 Annales Burkina</a>
-        <a class="btn" id="schoolSujets" style="background:#334155" href="https://epreuvesetcorriges.com" target="_blank" rel="noopener noreferrer">📄 Sujets & Corrigés</a>
+        <a class="school-link-btn school-blue" id="schoolAfrica" href="https://fomesoutra.com" target="_blank" rel="noopener noreferrer">📚 Annales Afrique</a>
+        <a class="school-link-btn school-green" id="schoolBurkina" href="https://sujetsbf.com" target="_blank" rel="noopener noreferrer">📚 Annales Burkina</a>
+        <a class="school-link-btn school-purple" id="schoolSujets" href="https://epreuvesetcorriges.com" target="_blank" rel="noopener noreferrer">📄 Sujets & Corrigés</a>
         <div class="note" id="schoolNote" style="margin:10px 0 14px">💡 Ces sites sont externes et gratuits. En cas de publicités, ferme-les simplement pour accéder au contenu.</div>
         <button class="modal-close" id="closeSchoolBtn">Fermer</button>
     </div>
 </div>
 
-<!-- MODAL À PROPOS / CRÉATEUR -->
 <div class="modal-overlay" id="aboutModal">
   <div class="about-modal">
     <div class="about-hero">
@@ -426,7 +437,6 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
       </div>
     </div>
     <div class="about-body">
-      <p><strong>ASSISTANT JUNIOR</strong> est une application éducative gratuite qui lit à voix haute les cours et textes collés, accompagne la dictée, la traduction et la révision — même sans internet.</p>
       <ul class="about-strengths">
         <li>Vitesse <strong>0.5x à 2x</strong>, voix et tonalité réglables</li>
         <li>Surlignage du mot lu en temps réel</li>
@@ -452,7 +462,7 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
           <span>📧 Email</span><span>schoolconnect852005@gmail.com</span>
         </a>
       </div>
-      <div class="about-version">ASSISTANT JUNIOR • Version 50 • 100% gratuite<br>© 2026 SAVY Kokou Emmanuel Junior • Application gratuite sans publicité</div>
+      <div class="about-version">ASSISTANT JUNIOR • Version 51 • 100% gratuite<br>© 2026 SAVY Kokou Emmanuel Junior • Application gratuite sans publicité</div>
     </div>
     <div class="about-footer">
       <button class="about-close" id="closeAboutBtn">Fermer</button>
@@ -476,8 +486,8 @@ const WELCOME_FR = "Salut collègue ! 👋 Je suis JUNIOR, ton ASSISTANT. Instal
 const WELCOME_EN = "Hey colleague! 👋 I'm JUNIOR, your ASSISTANT. Make yourself at home. 🏡 I'm here to support you at your own pace, without pressure. Paste or type your course below, then click ▶️ and I'll read it aloud (even without internet). You can also talk to me using the mic 🎤. I believe in you, together we'll make it! 💪";
 const isWelcome = v => { v = (v || "").trim(); return v === WELCOME_FR || v === WELCOME_EN || v.includes("Bienvenue sur JUNIOR") || v.includes("Welcome to JUNIOR"); };
 const translations = {
-    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "🌐 Langue", voiceLabel: "👤 Voix", timerLabel: "⏱️ Minuteur", pitchLabel: "🎚️ Tonalité", textLabel: "📝 Écris ou colle ton texte", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", loadingVoices: "⏳ Chargement...", save: "Sauver", import: "Importer", courses: "Cours", stats: "Stats", translate: "Traduire", share: "Partager", school: "École", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours", instBtn: "📲 Installer l'application", placeholder: "Tape ou colle ton texte ici...", conseilsBtn: "💡 Conseils", conseilsTitle: "💡 Conseils pour réussir", schoolTitle: "🏫 École", schoolDesc: "Choisis un site pour consulter des sujets et corrigés :", schoolAfrica: "📚 Annales Afrique", schoolBurkina: "📚 Annales Burkina", schoolSujets: "📄 Sujets & Corrigés", schoolNote: "💡 Ces sites sont externes et gratuits. En cas de publicités, ferme-les simplement pour accéder au contenu." },
-    en: { subtitle: "Your voice reading assistant", languageLabel: "🌐 Language", voiceLabel: "👤 Voice", timerLabel: "⏱️ Timer", pitchLabel: "🎚️ Pitch", textLabel: "📝 Type or paste text", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", loadingVoices: "⏳ Loading...", save: "Save", import: "Import", courses: "Courses", stats: "Stats", translate: "Translate", share: "Share", school: "School", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My courses", instBtn: "📲 Install App", placeholder: "Type or paste your text here...", conseilsBtn: "💡 Tips", conseilsTitle: "💡 Tips for success", schoolTitle: "🏫 School", schoolDesc: "Choose a website to view past papers and answers:", schoolAfrica: "📚 Africa Past Papers", schoolBurkina: "📚 Burkina Past Papers", schoolSujets: "📄 Papers & Answers", schoolNote: "💡 These websites are external and free. If ads appear, simply close them to access the content." }
+    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "🌐 Langue", voiceLabel: "👤 Voix", timerLabel: "⏱️ Minuteur", pitchLabel: "🎚️ Tonalité", textLabel: "📝 Écris ou colle ton texte", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", loadingVoices: "⏳ Chargement...", save: "Sauver", import: "Importer", courses: "Cours", stats: "Stats", translate: "Traduire", share: "Partager", school: "École", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours", instBtn: "📲 Installer l'application", placeholder: "Tape ou colle ton texte ici...", conseilsBtn: "💡 Conseils", conseilsTitle: "💡 Conseils pour réussir", schoolTitle: "🏫 École", schoolDesc: "Choisis un site pour consulter des sujets et corrigés :", schoolAfrica: "📚 Annales Afrique", schoolBurkina: "📚 Annales Burkina", schoolSujets: "📄 Sujets & Corrigés", schoolNote: "💡 Ces sites sont externes et gratuits. En cas de publicités, ferme-les simplement pour accéder au contenu.", testVoiceBtn: "🔊 Tester la voix", testVoiceText: "Bonjour, je suis JUNIOR. Ma voix fonctionne bien.", resetBtn: "🧹 Réinitialiser le texte temporaire", resetConfirm: "Effacer le texte en cours et la reprise auto ?\n(Tes cours sauvegardés, statistiques et série sont conservés)", resetDone: "Texte temporaire effacé. Tes cours et ta série sont conservés." },
+    en: { subtitle: "Your voice reading assistant", languageLabel: "🌐 Language", voiceLabel: "👤 Voice", timerLabel: "⏱️ Timer", pitchLabel: "🎚️ Pitch", textLabel: "📝 Type or paste text", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", loadingVoices: "⏳ Loading...", save: "Save", import: "Import", courses: "Courses", stats: "Stats", translate: "Translate", share: "Share", school: "School", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My courses", instBtn: "📲 Install App", placeholder: "Type or paste your text here...", conseilsBtn: "💡 Tips", conseilsTitle: "💡 Tips for success", schoolTitle: "🏫 School", schoolDesc: "Choose a website to view past papers and answers:", schoolAfrica: "📚 Africa Past Papers", schoolBurkina: "📚 Burkina Past Papers", schoolSujets: "📄 Papers & Answers", schoolNote: "💡 These websites are external and free. If ads appear, simply close them to access the content.", testVoiceBtn: "🔊 Test voice", testVoiceText: "Hello, I am JUNIOR. My voice works well.", resetBtn: "🧹 Reset temporary text", resetConfirm: "Clear current text and auto-resume?\n(Your saved courses, stats and streak are kept)", resetDone: "Temporary text cleared. Your courses and streak are kept." }
 };
 const language = () => $("language").value;
 const t = key => translations[language()][key];
@@ -499,6 +509,40 @@ function vibrate() { if (navigator.vibrate) navigator.vibrate(40); }
 function updateCharCounter() { const el = $("charCounter"); if (el && textarea) el.textContent = textarea.value.length + " / 20000"; }
 function saveStat(key, amount) { let val = parseInt(safeGet('junior_stat_' + key) || '0'); safeSet('junior_stat_' + key, val + amount); }
 function addReadingTime() { if (readingStartTime > 0) { const elapsed = Math.round((Date.now() - readingStartTime) / 1000); saveStat('time', elapsed); readingStartTime = 0; } }
+
+/* ===== TESTER LA VOIX ===== */
+function testVoice() {
+    vibrate();
+    if (!("speechSynthesis" in window)) { alert(L("Synthèse vocale non supportée.", "Speech synthesis not supported.")); return; }
+    if (isReading && !isPaused) pauseReading();
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t("testVoiceText"));
+    const voice = voices.find(v => v.voiceURI === $("voice").value);
+    if (voice) u.voice = voice;
+    u.lang = L("fr-FR", "en-US");
+    u.rate = currentSpeed;
+    u.pitch = Number($("pitch").value);
+    const oldStatus = $("status").textContent;
+    $("status").textContent = L("🔊 Test de la voix...", "🔊 Testing voice...");
+    u.onend = () => { $("status").textContent = oldStatus; };
+    u.onerror = () => { $("status").textContent = oldStatus; };
+    speechSynthesis.speak(u);
+}
+
+/* ===== RÉINITIALISER LE TEXTE TEMPORAIRE (GARDE BIBLIOTHÈQUE, STATS, STREAK) ===== */
+function resetTempData() {
+    vibrate();
+    if (!confirm(t("resetConfirm"))) return;
+    if (isDictating) { isDictating = false; recognition.stop(); }
+    stopPlayback();
+    chunks = []; chunkStarts = []; totalChars = 0; preparedText = ""; estDuration = 0;
+    textarea.value = "";
+    safeDel('junior_savvy_autosave');
+    safeDel('junior_savvy_lastpos');
+    setProgress(0); updateUI(); updateEstimatedTime(); updateCharCounter();
+    $("status").textContent = t("resetDone");
+    setTimeout(() => { if (!isReading) updateUI(); }, 3000);
+}
 
 /* ===== CONSEILS ===== */
 const conseilsData = {
@@ -538,28 +582,13 @@ function choisirConseil(idx) {
     window.scrollTo({ top: 0, behavior: "smooth" });
     setTimeout(() => { if (!isReading) startReading(); }, 200);
 }
-$("conseilsBtn").addEventListener("click", () => {
-    vibrate();
-    renderConseils();
-    $("conseilsModal").classList.add("active");
-});
-$("closeConseilsBtn").addEventListener("click", () => {
-    vibrate();
-    $("conseilsModal").classList.remove("active");
-});
+$("conseilsBtn").addEventListener("click", () => { vibrate(); renderConseils(); $("conseilsModal").classList.add("active"); });
+$("closeConseilsBtn").addEventListener("click", () => { vibrate(); $("conseilsModal").classList.remove("active"); });
 
 /* ===== ÉCOLE ===== */
-$("schoolBtn").addEventListener("click", () => {
-    vibrate();
-    $("schoolModal").classList.add("active");
-});
-$("closeSchoolBtn").addEventListener("click", () => {
-    vibrate();
-    $("schoolModal").classList.remove("active");
-});
-$("schoolModal").addEventListener("click", e => {
-    if (e.target === $("schoolModal")) $("schoolModal").classList.remove("active");
-});
+$("schoolBtn").addEventListener("click", () => { vibrate(); $("schoolModal").classList.add("active"); });
+$("closeSchoolBtn").addEventListener("click", () => { vibrate(); $("schoolModal").classList.remove("active"); });
+$("schoolModal").addEventListener("click", e => { if (e.target === $("schoolModal")) $("schoolModal").classList.remove("active"); });
 
 /* ===== MESSAGES MOTIVANTS ===== */
 const motivationalMessages = {
@@ -1152,6 +1181,8 @@ function updateLanguage() {
     $("schoolBurkina").textContent = t("schoolBurkina");
     $("schoolSujets").textContent = t("schoolSujets");
     $("schoolNote").textContent = t("schoolNote");
+    $("testVoiceBtn").textContent = t("testVoiceBtn");
+    $("resetTempBtn").textContent = t("resetBtn");
     $("saveBtn").querySelector("span:last-child").textContent = t("save");
     $("importBtn").querySelector("span:last-child").textContent = t("import");
     $("libraryBtn").querySelector("span:last-child").textContent = t("courses");
@@ -1177,6 +1208,8 @@ function updateLanguage() {
 /* ===== ÉVÉNEMENTS ===== */
 playBtn.addEventListener("click", togglePlay);
 dictateBtn.addEventListener("click", () => { vibrate(); toggleDictation(); });
+$("testVoiceBtn").addEventListener("click", testVoice);
+$("resetTempBtn").addEventListener("click", resetTempData);
 $("clearBtn").addEventListener("click", clearText);
 $("language").addEventListener("change", updateLanguage);
 $("pitch").addEventListener("input", () => { $("pitchValue").textContent = Number($("pitch").value).toFixed(1); });
