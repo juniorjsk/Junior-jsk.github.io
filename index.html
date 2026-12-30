@@ -183,24 +183,10 @@ body.dark-mode .status.loading{animation:pulse-text-dark 1.5s infinite}
 .grid-btn:hover{border-color:var(--blue)}
 .grid-btn .g-ico{font-size:19px;line-height:1}
 body.dark-mode .grid-btn{color:#e2e8f0}
-
-/* BOUTON PLEINE LARGEUR JUNIOR ENGLISH */
-.english-btn{
-    display:flex;align-items:center;justify-content:center;gap:8px;
-    width:100%;margin-top:12px;padding:15px 14px;border-radius:16px;
-    background:linear-gradient(135deg,#1d4ed8,#0f172a 60%,#dc2626);
-    color:#ffffff;font-size:14px;font-weight:900;letter-spacing:.3px;
-    text-decoration:none;text-align:center;
-    box-shadow:0 8px 20px rgba(15,23,42,.35),0 0 0 2px rgba(255,255,255,.18) inset;
-    transition:transform .12s ease, box-shadow .2s ease;
-}
+.english-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:15px 14px;border-radius:16px;background:linear-gradient(135deg,#1d4ed8,#0f172a 60%,#dc2626);color:#ffffff;font-size:14px;font-weight:900;letter-spacing:.3px;text-decoration:none;text-align:center;box-shadow:0 8px 20px rgba(15,23,42,.35),0 0 0 2px rgba(255,255,255,.18) inset;transition:transform .12s ease, box-shadow .2s ease}
 .english-btn:active{transform:scale(.97)}
 .english-btn .uk-flag{font-size:18px;line-height:1}
-body.dark-mode .english-btn{
-    background:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#dc2626);
-    box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.12) inset;
-}
-
+body.dark-mode .english-btn{background:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#dc2626);box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.12) inset}
 footer{text-align:center;color:#dbeafe;padding:14px 0 4px;font-size:11px;line-height:1.6}
 body.dark-mode footer{color:#64748b}
 footer .creator-line{font-weight:700;color:#ffffff;margin-top:4px}
@@ -288,6 +274,7 @@ body.dark-mode .conseil-item{background:#0b1220;border-color:#37465e;color:#e2e8
 .school-link-btn:active{transform:scale(.97)}
 .school-blue{background:linear-gradient(135deg,#0066ff,#0047b3)}
 .school-green{background:linear-gradient(135deg,#16a34a,#15803d)}
+.school-orange{background:linear-gradient(135deg,#f59e0b,#d97706)}
 .school-purple{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
 body.fullscreen-mode header,body.fullscreen-mode #installContainer,body.fullscreen-mode #settingsPanel,body.fullscreen-mode .player-zone,body.fullscreen-mode .bottom-grid,body.fullscreen-mode .english-btn,body.fullscreen-mode footer,body.fullscreen-mode .boss-resume,body.fullscreen-mode .motivation-msg{display:none!important}
 body.fullscreen-mode .text-card-head{position:fixed;top:10px;left:10px;right:10px;z-index:1002;background:var(--card);padding:8px 12px;border-radius:14px;box-shadow:var(--card-shadow);margin:0}
@@ -441,6 +428,7 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
         <p class="small" id="schoolDesc" style="text-align:center;margin:0 0 12px">Choisis un site pour consulter des sujets et corrigés :</p>
         <a class="school-link-btn school-blue" id="schoolAfrica" href="https://fomesoutra.com" target="_blank" rel="noopener noreferrer">📚 Annales Afrique</a>
         <a class="school-link-btn school-green" id="schoolBurkina" href="https://sujetsbf.com" target="_blank" rel="noopener noreferrer">📚 Annales Burkina</a>
+        <a class="school-link-btn school-orange" id="schoolTchad" href="https://tchadeducation.com" target="_blank" rel="noopener noreferrer">📚 Annales Tchad</a>
         <a class="school-link-btn school-purple" id="schoolSujets" href="https://epreuvesetcorriges.com" target="_blank" rel="noopener noreferrer">📄 Sujets & Corrigés</a>
         <div class="note" id="schoolNote" style="margin:10px 0 14px">💡 Ces sites sont externes et gratuits. En cas de publicités, ferme-les simplement pour accéder au contenu.</div>
         <button class="modal-close" id="closeSchoolBtn">Fermer</button>
@@ -485,7 +473,7 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
           <span>📧 Email</span><span>schoolconnect852005@gmail.com</span>
         </a>
       </div>
-      <div class="about-version">ASSISTANT JUNIOR • Version 53 • 100% gratuite<br>© 2026 SAVY Kokou Emmanuel Junior • Application gratuite sans publicité</div>
+      <div class="about-version">ASSISTANT JUNIOR • Version 54 • 100% gratuite<br>© 2026 SAVY Kokou Emmanuel Junior • Application gratuite sans publicité</div>
     </div>
     <div class="about-footer">
       <button class="about-close" id="closeAboutBtn">Fermer</button>
@@ -509,8 +497,8 @@ const WELCOME_FR = "Salut collègue ! 👋 Je suis JUNIOR, ton ASSISTANT. Instal
 const WELCOME_EN = "Hey colleague! 👋 I'm JUNIOR, your ASSISTANT. Make yourself at home. 🏡 I'm here to support you at your own pace, without pressure. Paste or type your course below, then click ▶️ and I'll read it aloud (even without internet). You can also talk to me using the mic 🎤. I believe in you, together we'll make it! 💪";
 const isWelcome = v => { v = (v || "").trim(); return v === WELCOME_FR || v === WELCOME_EN || v.includes("Bienvenue sur JUNIOR") || v.includes("Welcome to JUNIOR"); };
 const translations = {
-    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "🌐 Langue", voiceLabel: "👤 Voix", timerLabel: "⏱️ Minuteur", pitchLabel: "🎚️ Tonalité", textLabel: "📝 Écris ou colle ton texte", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", loadingVoices: "⏳ Chargement...", save: "Sauver", import: "Importer", courses: "Cours", stats: "Stats", translate: "Traduire", share: "Partager", school: "École", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours", instBtn: "📲 Installer l'application", placeholder: "Tape ou colle ton texte ici...", conseilsBtn: "💡 Conseils", conseilsTitle: "💡 Conseils pour réussir", schoolTitle: "🏫 École", schoolDesc: "Choisis un site pour consulter des sujets et corrigés :", schoolAfrica: "📚 Annales Afrique", schoolBurkina: "📚 Annales Burkina", schoolSujets: "📄 Sujets & Corrigés", schoolNote: "💡 Ces sites sont externes et gratuits. En cas de publicités, ferme-les simplement pour accéder au contenu.", testVoiceBtn: "🔊 Tester la voix", testVoiceText: "Bonjour, je suis JUNIOR. Ma voix fonctionne bien.", resetBtn: "🧹 Réinitialiser le texte temporaire", resetConfirm: "Effacer le texte en cours et la reprise auto ?\n(Tes cours sauvegardés, statistiques et série sont conservés)", resetDone: "Texte temporaire effacé. Tes cours et ta série sont conservés.", voiceError: "● La voix n'a pas pu démarrer. Vérifie les voix installées dans ton téléphone.", replaceConfirm: "Remplacer le texte actuel par ce contenu ?\n(Le texte actuel ne sera pas sauvegardé)", noVoiceAvailable: "● Aucune voix disponible pour cette langue", englishBtn: "Apprendre l'anglais — JUNIOR ENGLISH" },
-    en: { subtitle: "Your voice reading assistant", languageLabel: "🌐 Language", voiceLabel: "👤 Voice", timerLabel: "⏱️ Timer", pitchLabel: "🎚️ Pitch", textLabel: "📝 Type or paste text", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", loadingVoices: "⏳ Loading...", save: "Save", import: "Import", courses: "Courses", stats: "Stats", translate: "Translate", share: "Share", school: "School", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My courses", instBtn: "📲 Install App", placeholder: "Type or paste your text here...", conseilsBtn: "💡 Tips", conseilsTitle: "💡 Tips for success", schoolTitle: "🏫 School", schoolDesc: "Choose a website to view past papers and answers:", schoolAfrica: "📚 Africa Past Papers", schoolBurkina: "📚 Burkina Past Papers", schoolSujets: "📄 Papers & Answers", schoolNote: "💡 These websites are external and free. If ads appear, simply close them to access the content.", testVoiceBtn: "🔊 Test voice", testVoiceText: "Hello, I am JUNIOR. My voice works well.", resetBtn: "🧹 Reset temporary text", resetConfirm: "Clear current text and auto-resume?\n(Your saved courses, stats and streak are kept)", resetDone: "Temporary text cleared. Your courses and streak are kept.", voiceError: "● Voice could not start. Check installed voices on your phone.", replaceConfirm: "Replace the current text with this content?\n(The current text won't be saved)", noVoiceAvailable: "● No voice available for this language", englishBtn: "Learn English — JUNIOR ENGLISH" }
+    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "🌐 Langue", voiceLabel: "👤 Voix", timerLabel: "⏱️ Minuteur", pitchLabel: "🎚️ Tonalité", textLabel: "📝 Écris ou colle ton texte", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", loadingVoices: "⏳ Chargement...", save: "Sauver", import: "Importer", courses: "Cours", stats: "Stats", translate: "Traduire", share: "Partager", school: "École", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours", instBtn: "📲 Installer l'application", placeholder: "Tape ou colle ton texte ici...", conseilsBtn: "💡 Conseils", conseilsTitle: "💡 Conseils pour réussir", schoolTitle: "🏫 École", schoolDesc: "Choisis un site pour consulter des sujets et corrigés :", schoolAfrica: "📚 Annales Afrique", schoolBurkina: "📚 Annales Burkina", schoolTchad: "📚 Annales Tchad", schoolSujets: "📄 Sujets & Corrigés", schoolNote: "💡 Ces sites sont externes et gratuits. En cas de publicités, ferme-les simplement pour accéder au contenu.", testVoiceBtn: "🔊 Tester la voix", testVoiceText: "Bonjour, je suis JUNIOR. Ma voix fonctionne bien.", resetBtn: "🧹 Réinitialiser le texte temporaire", resetConfirm: "Effacer le texte en cours et la reprise auto ?\n(Tes cours sauvegardés, statistiques et série sont conservés)", resetDone: "Texte temporaire effacé. Tes cours et ta série sont conservés.", voiceError: "● La voix n'a pas pu démarrer. Vérifie les voix installées dans ton téléphone.", replaceConfirm: "Remplacer le texte actuel par ce contenu ?\n(Le texte actuel ne sera pas sauvegardé)", noVoiceAvailable: "● Aucune voix disponible pour cette langue", englishBtn: "Apprendre l'anglais — JUNIOR ENGLISH" },
+    en: { subtitle: "Your voice reading assistant", languageLabel: "🌐 Language", voiceLabel: "👤 Voice", timerLabel: "⏱️ Timer", pitchLabel: "🎚️ Pitch", textLabel: "📝 Type or paste text", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", loadingVoices: "⏳ Loading...", save: "Save", import: "Import", courses: "Courses", stats: "Stats", translate: "Translate", share: "Share", school: "School", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My courses", instBtn: "📲 Install App", placeholder: "Type or paste your text here...", conseilsBtn: "💡 Tips", conseilsTitle: "💡 Tips for success", schoolTitle: "🏫 School", schoolDesc: "Choose a website to view past papers and answers:", schoolAfrica: "📚 Africa Past Papers", schoolBurkina: "📚 Burkina Past Papers", schoolTchad: "📚 Chad Past Papers", schoolSujets: "📄 Papers & Answers", schoolNote: "💡 These websites are external and free. If ads appear, simply close them to access the content.", testVoiceBtn: "🔊 Test voice", testVoiceText: "Hello, I am JUNIOR. My voice works well.", resetBtn: "🧹 Reset temporary text", resetConfirm: "Clear current text and auto-resume?\n(Your saved courses, stats and streak are kept)", resetDone: "Temporary text cleared. Your courses and streak are kept.", voiceError: "● Voice could not start. Check installed voices on your phone.", replaceConfirm: "Replace the current text with this content?\n(The current text won't be saved)", noVoiceAvailable: "● No voice available for this language", englishBtn: "Learn English — JUNIOR ENGLISH" }
 };
 const language = () => $("language").value;
 const t = key => translations[language()][key];
@@ -534,7 +522,6 @@ function updateCharCounter() { const el = $("charCounter"); if (el && textarea) 
 function saveStat(key, amount) { let val = parseInt(safeGet('junior_stat_' + key) || '0'); safeSet('junior_stat_' + key, val + amount); }
 function addReadingTime() { if (readingStartTime > 0) { const elapsed = Math.round((Date.now() - readingStartTime) / 1000); saveStat('time', elapsed); readingStartTime = 0; } }
 
-/* ===== TESTER LA VOIX ===== */
 function testVoice() {
     vibrate();
     if (!("speechSynthesis" in window)) { alert(L("Synthèse vocale non supportée.", "Speech synthesis not supported.")); return; }
@@ -553,7 +540,6 @@ function testVoice() {
     speechSynthesis.speak(u);
 }
 
-/* ===== RÉINITIALISER LE TEXTE TEMPORAIRE ===== */
 function resetTempData() {
     vibrate();
     if (!confirm(t("resetConfirm"))) return;
@@ -568,7 +554,6 @@ function resetTempData() {
     setTimeout(() => { if (!isReading) updateUI(); }, 3000);
 }
 
-/* ===== CONSEILS ===== */
 const conseilsData = {
     fr: [
         { emo: "📅", titre: "Comment organiser ses révisions", text: "📅 Comment organiser ses révisions\n\nRéviser un peu chaque jour vaut mieux que tout faire la veille de l'examen. Crée un planning simple : choisis 2 ou 3 matières par jour et travaille par sessions de 30 à 45 minutes. Entre chaque session, prends une pause de 5 à 10 minutes pour laisser ton cerveau respirer. Le soir, note ce que tu as révisé et prépare ton programme du lendemain. Tu avanceras sans stress et tu retiendras beaucoup mieux." },
@@ -610,12 +595,10 @@ function choisirConseil(idx) {
 $("conseilsBtn").addEventListener("click", () => { vibrate(); renderConseils(); $("conseilsModal").classList.add("active"); });
 $("closeConseilsBtn").addEventListener("click", () => { vibrate(); $("conseilsModal").classList.remove("active"); });
 
-/* ===== ÉCOLE ===== */
 $("schoolBtn").addEventListener("click", () => { vibrate(); $("schoolModal").classList.add("active"); });
 $("closeSchoolBtn").addEventListener("click", () => { vibrate(); $("schoolModal").classList.remove("active"); });
 $("schoolModal").addEventListener("click", e => { if (e.target === $("schoolModal")) $("schoolModal").classList.remove("active"); });
 
-/* ===== MESSAGES MOTIVANTS ===== */
 const motivationalMessages = {
     fr: [
         { text: "Ne compare pas ton chapitre 1 à leur chapitre 10. Avance à ton rythme.", color: "#0052cc", darkColor: "#93c5fd" },
@@ -658,7 +641,6 @@ function updateMotivationMessage() {
 updateMotivationMessage();
 setInterval(() => { if (document.hidden) return; updateMotivationMessage(); }, 6000);
 
-/* ===== SERVICE WORKER ===== */
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then(reg => {
@@ -681,7 +663,6 @@ $('updateAppBtn').addEventListener('click', () => {
     if (newWorker) newWorker.postMessage({ action: 'skipWaiting' }); else window.location.reload();
 });
 
-/* ===== SÉRIE (STREAK) ===== */
 function updateStreak() {
     const today = new Date().toLocaleDateString('en-CA');
     const last = safeGet('junior_savvy_last_day');
@@ -696,7 +677,6 @@ function updateStreak() {
 }
 updateStreak();
 
-/* ===== ESTIMATION DU TEMPS ===== */
 function updateEstimatedTime() {
     const text = textarea.value.trim(), el = $("estimatedTime");
     if (!text || isWelcome(text)) { el.style.display = "none"; return; }
@@ -708,7 +688,6 @@ function updateEstimatedTime() {
     } else el.style.display = "none";
 }
 
-/* ===== BIBLIOTHÈQUE / REPRISE ===== */
 function saveLibrary() { if (!safeSet('junior_savvy_library', JSON.stringify(library))) alert(L("Stockage plein : impossible de sauvegarder.", "Storage full: cannot save.")); }
 function renderBossResume() {
     const c = $("bossResume"), l = $("bossList");
@@ -767,7 +746,6 @@ async function shareCourse(i) {
     try { if (navigator.share) await navigator.share({ title: item.title, text: item.text }); else { await navigator.clipboard.writeText(item.text); alert(L("Texte copié !", "Text copied!")); } } catch (err) {}
 }
 
-/* SAUVEGARDE */
 $("saveBtn").addEventListener("click", () => {
     vibrate(); const text = textarea.value.trim();
     if (!text || isWelcome(text)) { alert(L("Le texte est vide !", "The text is empty!")); return; }
@@ -812,7 +790,6 @@ $("aboutLink").addEventListener("click", () => { vibrate(); $("aboutModal").clas
 $("closeAboutBtn").addEventListener("click", () => { vibrate(); $("aboutModal").classList.remove("active"); });
 $("aboutModal").addEventListener("click", e => { if (e.target === $("aboutModal")) $("aboutModal").classList.remove("active"); });
 
-/* ===== THÈME SOMBRE / CLAIR / FOCUS / PLEIN ÉCRAN / PARTAGE ===== */
 $("ecoBtn").addEventListener("click", () => { vibrate(); const isDark = document.body.classList.toggle("dark-mode"); safeSet("junior_theme_dark", isDark ? "1" : "0"); updateMotivationMessage(); });
 $("focusBtn").addEventListener("click", () => { vibrate(); const hidden = $("settingsControls").classList.toggle("hidden"); $("eyeOpen").style.display = hidden ? "none" : "block"; $("eyeClosed").style.display = hidden ? "block" : "none"; });
 $("expandBtn").addEventListener("click", () => { vibrate(); const fs = document.body.classList.toggle("fullscreen-mode"); $("expandBtn").textContent = fs ? "✖" : "⛶"; });
@@ -822,7 +799,6 @@ $("shareAppBtn").addEventListener("click", async () => {
     try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); alert(L("Lien copié !", "Link copied!")); } } catch (err) {}
 });
 
-/* ===== INSTALLATION PWA ===== */
 const installContainer = $('installContainer');
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 if (isStandalone) { installContainer.style.display = 'none'; }
@@ -835,12 +811,10 @@ $('installBtn').addEventListener('click', async () => {
 $('closeInstallHelpBtn').addEventListener('click', () => $('installHelpModal').classList.remove('active'));
 window.addEventListener('appinstalled', () => { installContainer.style.display = 'none'; $('installHelpModal').classList.remove('active'); });
 
-/* ===== WAKE LOCK ===== */
 async function requestWakeLock() { try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (err) { wakeLock = null; } }
 function releaseWakeLock() { if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; } }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && isReading && !isPaused) requestWakeLock(); });
 
-/* ===== MINUTEUR DE PAUSE ===== */
 function startPauseTimer(reset = false) {
     clearInterval(timerInterval);
     const pauseMin = parseInt($("pauseTimer").value);
@@ -868,7 +842,6 @@ function triggerPauseModal() {
 $("btnContinue").addEventListener("click", () => { vibrate(); isPauseModalActive = false; $("pauseModal").classList.remove("active"); timerPausedTime = 0; startPauseTimer(false); resumeReading(); });
 $("btnRest").addEventListener("click", () => { vibrate(); isPauseModalActive = false; $("pauseModal").classList.remove("active"); if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } timerPausedTime = 0; $("status").textContent = L("● En pause...", "● On break..."); });
 
-/* ===== AUTOSAVE / POSITION ===== */
 function autoSave() { if (!isWelcome(textarea.value)) safeSet('junior_savvy_autosave', textarea.value); updateEstimatedTime(); updateCharCounter(); }
 function loadAutoSave() { const saved = safeGet('junior_savvy_autosave'); if (saved && saved.trim().length > 0) { textarea.value = saved; hasClearedWelcome = true; } updateEstimatedTime(); updateCharCounter(); }
 function saveReadingPosition() { if (preparedText) safeSet('junior_savvy_lastpos', JSON.stringify({ text: preparedText, chunkIndex, chunkOffset, progress })); }
@@ -884,7 +857,6 @@ function restoreReadingPosition() {
 }
 setInterval(() => { if (isReading && !isPaused) saveReadingPosition(); }, 3000);
 
-/* ===== CHANGEMENT DE TEXTE ===== */
 function stopPlayback() {
     session++; addReadingTime();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
@@ -905,7 +877,6 @@ function openText(txt) {
     return true;
 }
 
-/* ===== IMPORT ===== */
 $("importBtn").addEventListener("click", () => { vibrate(); $("fileInput").click(); });
 $("fileInput").addEventListener("change", e => {
     const file = e.target.files[0]; if (!file) return;
@@ -914,7 +885,6 @@ $("fileInput").addEventListener("change", e => {
     reader.readAsText(file); e.target.value = "";
 });
 
-/* ===== DICTÉE ===== */
 if (SpeechRecognition) {
     recognition = new SpeechRecognition();
     recognition.continuous = false; recognition.interimResults = true;
@@ -955,7 +925,6 @@ function toggleDictation() {
 }
 function stopDictation() { isDictating = false; dictateBtn.classList.remove("recording"); clearTimeout(silenceTimer); updateUI(); }
 
-/* ===== TRADUCTION ===== */
 $("translateBtn").addEventListener("click", async () => {
     vibrate();
     if (!navigator.onLine) { alert(L("La traduction nécessite internet.", "Translation requires internet.")); return; }
@@ -977,7 +946,6 @@ $("translateBtn").addEventListener("click", async () => {
     finally { $("translateBtn").style.opacity = "1"; $("translateBtn").disabled = false; updateCharCounter(); }
 });
 
-/* ===== LECTURE VOCALE ===== */
 function loadVoices() {
     if (!("speechSynthesis" in window)) { $("voice").innerHTML = `<option value="">${t("noVoice")}</option>`; return; }
     const previous = $("voice").value;
@@ -1210,7 +1178,6 @@ document.querySelectorAll('.speed-btn').forEach(btn => btn.addEventListener('cli
     if (isReading && !isPaused) { pauseReading(); setTimeout(() => { if (isReading && isPaused && !isPauseModalActive) resumeReading(); }, 80); }
 }));
 
-/* ===== EFFACER ===== */
 function clearText() {
     vibrate(); const v = textarea.value.trim();
     if (v && !isWelcome(v) && !confirm(L("Effacer tout le texte ?", "Clear all the text?"))) return;
@@ -1220,7 +1187,6 @@ function clearText() {
     setProgress(0); updateUI(); updateEstimatedTime(); updateCharCounter();
 }
 
-/* ===== LANGUE ===== */
 function updateLanguage() {
     document.documentElement.lang = language();
     $("subtitle").textContent = t("subtitle");
@@ -1236,6 +1202,7 @@ function updateLanguage() {
     $("schoolDesc").textContent = t("schoolDesc");
     $("schoolAfrica").textContent = t("schoolAfrica");
     $("schoolBurkina").textContent = t("schoolBurkina");
+    $("schoolTchad").textContent = t("schoolTchad");
     $("schoolSujets").textContent = t("schoolSujets");
     $("schoolNote").textContent = t("schoolNote");
     $("testVoiceBtn").textContent = t("testVoiceBtn");
@@ -1263,7 +1230,6 @@ function updateLanguage() {
     currentMsgIndex = 0; updateMotivationMessage();
 }
 
-/* ===== ÉVÉNEMENTS ===== */
 playBtn.addEventListener("click", togglePlay);
 dictateBtn.addEventListener("click", () => { vibrate(); toggleDictation(); });
 $("testVoiceBtn").addEventListener("click", testVoice);
@@ -1281,7 +1247,6 @@ textarea.addEventListener("input", () => {
     autoSave();
 });
 
-/* ===== SUIVI DES NOUVEAUX UTILISATEURS ===== */
 function waitForGoatCounter(timeoutMs = 8000) {
     return new Promise(resolve => {
         const start = Date.now();
@@ -1301,7 +1266,6 @@ async function trackNewUser() {
 }
 window.addEventListener('load', trackNewUser);
 
-/* ===== INITIALISATION ===== */
 if (safeGet("junior_theme_dark") === "1") document.body.classList.add("dark-mode");
 textarea.value = L(WELCOME_FR, WELCOME_EN);
 if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
