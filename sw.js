@@ -1,14 +1,14 @@
-const CACHE_NAME = "assistant-junior-v51";
-const FILES_TO_CACHE = [  "./",  "./index.html",
+const CACHE_NAME = "assistant-junior-v53";
+
+const FILES_TO_CACHE = [
+  "./",
+  "./index.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-maskable-512.png"
 ];
 
-/* ============================================================
-   INSTALLATION
-   ============================================================ */
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -22,9 +22,6 @@ self.addEventListener("install", event => {
   })());
 });
 
-/* ============================================================
-   ACTIVATION + NETTOYAGE
-   ============================================================ */
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
@@ -37,18 +34,10 @@ self.addEventListener("activate", event => {
   })());
 });
 
-/* ============================================================
-   MESSAGE (Pour le bouton "Nouvelle version")
-   ============================================================ */
 self.addEventListener("message", event => {
-  if (event.data && event.data.action === "skipWaiting") {
-    self.skipWaiting();
-  }
+  if (event.data && event.data.action === "skipWaiting") self.skipWaiting();
 });
 
-/* ============================================================
-   FETCH
-   ============================================================ */
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -57,7 +46,6 @@ self.addEventListener("fetch", event => {
 
   const isHTML = request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
 
-  /* ---- HTML : network-first ---- */
   if (isHTML) {
     event.respondWith((async () => {
       try {
@@ -82,7 +70,6 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  /* ---- Autres fichiers : cache-first ---- */
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
