@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="./icon-512.png">
 <meta property="og:title" content="JUNIOR">
 <meta property="og:description" content="Ton assistant de lecture vocale.">
-<meta property="og:image" content="https://juniorjsk.github.io/Junior-Jsk.github.io/icon-512.png">
+<meta property="og:image" content="https://juniorjsk.github.io/Junior-jsk.github.io/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:type" content="website">
@@ -23,8 +23,8 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://juniorjsk.github.io/Junior-Jsk.github.io/#website",
-      "url": "https://juniorjsk.github.io/Junior-Jsk.github.io/",
+      "@id": "https://juniorjsk.github.io/Junior-jsk.github.io/#website",
+      "url": "https://juniorjsk.github.io/Junior-jsk.github.io/",
       "name": "JUNIOR",
       "alternateName": "ASSISTANT JUNIOR",
       "description": "Assistant de lecture vocale et d'apprentissage hors-ligne.",
@@ -32,11 +32,11 @@
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://juniorjsk.github.io/Junior-Jsk.github.io/#app",
+      "@id": "https://juniorjsk.github.io/Junior-jsk.github.io/#app",
       "name": "ASSISTANT JUNIOR",
       "operatingSystem": "Android, iOS, Windows",
       "applicationCategory": "EducationalApplication",
-      "url": "https://juniorjsk.github.io/Junior-Jsk.github.io/",
+      "url": "https://juniorjsk.github.io/Junior-jsk.github.io/",
       "description": "Créateur de l'application ASSISTANT JUNIOR",
       "author": { "@type": "Person", "name": "SAVY Kokou Emmanuel Junior", "url": "https://github.com/juniorjsk" },
       "creator": { "@type": "Person", "name": "SAVY Kokou Emmanuel Junior", "url": "https://github.com/juniorjsk" }
@@ -183,6 +183,24 @@ body.dark-mode .status.loading{animation:pulse-text-dark 1.5s infinite}
 .grid-btn:hover{border-color:var(--blue)}
 .grid-btn .g-ico{font-size:19px;line-height:1}
 body.dark-mode .grid-btn{color:#e2e8f0}
+
+/* BOUTON PLEINE LARGEUR JUNIOR ENGLISH */
+.english-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;margin-top:12px;padding:15px 14px;border-radius:16px;
+    background:linear-gradient(135deg,#1d4ed8,#0f172a 60%,#dc2626);
+    color:#ffffff;font-size:14px;font-weight:900;letter-spacing:.3px;
+    text-decoration:none;text-align:center;
+    box-shadow:0 8px 20px rgba(15,23,42,.35),0 0 0 2px rgba(255,255,255,.18) inset;
+    transition:transform .12s ease, box-shadow .2s ease;
+}
+.english-btn:active{transform:scale(.97)}
+.english-btn .uk-flag{font-size:18px;line-height:1}
+body.dark-mode .english-btn{
+    background:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#dc2626);
+    box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.12) inset;
+}
+
 footer{text-align:center;color:#dbeafe;padding:14px 0 4px;font-size:11px;line-height:1.6}
 body.dark-mode footer{color:#64748b}
 footer .creator-line{font-weight:700;color:#ffffff;margin-top:4px}
@@ -271,12 +289,12 @@ body.dark-mode .conseil-item{background:#0b1220;border-color:#37465e;color:#e2e8
 .school-blue{background:linear-gradient(135deg,#0066ff,#0047b3)}
 .school-green{background:linear-gradient(135deg,#16a34a,#15803d)}
 .school-purple{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
-body.fullscreen-mode header,body.fullscreen-mode #installContainer,body.fullscreen-mode #settingsPanel,body.fullscreen-mode .player-zone,body.fullscreen-mode .bottom-grid,body.fullscreen-mode footer,body.fullscreen-mode .boss-resume,body.fullscreen-mode .motivation-msg{display:none!important}
+body.fullscreen-mode header,body.fullscreen-mode #installContainer,body.fullscreen-mode #settingsPanel,body.fullscreen-mode .player-zone,body.fullscreen-mode .bottom-grid,body.fullscreen-mode .english-btn,body.fullscreen-mode footer,body.fullscreen-mode .boss-resume,body.fullscreen-mode .motivation-msg{display:none!important}
 body.fullscreen-mode .text-card-head{position:fixed;top:10px;left:10px;right:10px;z-index:1002;background:var(--card);padding:8px 12px;border-radius:14px;box-shadow:var(--card-shadow);margin:0}
 body.fullscreen-mode .panel{position:fixed;inset:10px;z-index:1001;margin:0;display:flex;flex-direction:column;padding-top:64px}
 body.fullscreen-mode .textarea-wrap{flex:1;display:flex}
 body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-layer{height:100%;min-height:0;resize:none}
-@media(max-width:360px){h1{font-size:25px}.settings-grid{gap:5px}.field label{font-size:10px}select{padding:9px 5px;font-size:12px}.grid-btn{font-size:11px;padding:10px 4px}.play-btn{width:68px;height:68px}.dictate-center{width:72px;height:72px}}
+@media(max-width:360px){h1{font-size:25px}.settings-grid{gap:5px}.field label{font-size:10px}select{padding:9px 5px;font-size:12px}.grid-btn{font-size:11px;padding:10px 4px}.play-btn{width:68px;height:68px}.dictate-center{width:72px;height:72px}.english-btn{font-size:12px;padding:13px 10px}}
 </style>
 </head>
 <body>
@@ -352,6 +370,11 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
     <button class="grid-btn" id="shareAppBtn"><span class="g-ico">📤</span><span>Partager</span></button>
     <button class="grid-btn" id="schoolBtn"><span class="g-ico">🏫</span><span>École</span></button>
 </div>
+
+<a class="english-btn" id="englishBtn" href="https://juniorenglish.github.io/" target="_blank" rel="noopener">
+    <span class="uk-flag">🇬🇧</span><span>Apprendre l'anglais — JUNIOR ENGLISH</span>
+</a>
+
 <footer>
     JUNIOR © 2026<br>
     Assistant personnel<br>
@@ -427,7 +450,7 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
 <div class="modal-overlay" id="aboutModal">
   <div class="about-modal">
     <div class="about-hero">
-      <img src="https://juniorjsk.github.io/Junior-Jsk.github.io/icon-192.png" alt="ASSISTANT JUNIOR" onerror="this.style.display='none'">
+      <img src="https://juniorjsk.github.io/Junior-jsk.github.io/icon-192.png" alt="ASSISTANT JUNIOR" onerror="this.style.display='none'">
       <h2>ASSISTANT JUNIOR</h2>
       <p>Lecture vocale & révision • Hors-ligne</p>
       <div class="about-badges">
@@ -452,7 +475,7 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
       <div class="about-info-box"><strong>🔒 Confidentialité :</strong> vos textes restent sur votre téléphone. Aucun compte obligatoire.</div>
       <div class="about-info-box"><strong>💬 Aide & suggestions :</strong> une idée, une erreur, un cours à ajouter ? Écrivez-nous directement.</div>
       <div class="about-links">
-        <a class="about-link-item" href="https://juniorjsk.github.io/Junior-Jsk.github.io/" target="_blank" rel="noopener">
+        <a class="about-link-item" href="https://juniorjsk.github.io/Junior-jsk.github.io/" target="_blank" rel="noopener">
           <span>🌐 Site officiel</span><span>juniorjsk.github.io</span>
         </a>
         <a class="about-link-item" href="https://wa.me/2290197262464" target="_blank" rel="noopener">
@@ -462,7 +485,7 @@ body.fullscreen-mode .textarea-wrap textarea,body.fullscreen-mode .highlight-lay
           <span>📧 Email</span><span>schoolconnect852005@gmail.com</span>
         </a>
       </div>
-      <div class="about-version">ASSISTANT JUNIOR • Version 51 • 100% gratuite<br>© 2026 SAVY Kokou Emmanuel Junior • Application gratuite sans publicité</div>
+      <div class="about-version">ASSISTANT JUNIOR • Version 53 • 100% gratuite<br>© 2026 SAVY Kokou Emmanuel Junior • Application gratuite sans publicité</div>
     </div>
     <div class="about-footer">
       <button class="about-close" id="closeAboutBtn">Fermer</button>
@@ -486,8 +509,8 @@ const WELCOME_FR = "Salut collègue ! 👋 Je suis JUNIOR, ton ASSISTANT. Instal
 const WELCOME_EN = "Hey colleague! 👋 I'm JUNIOR, your ASSISTANT. Make yourself at home. 🏡 I'm here to support you at your own pace, without pressure. Paste or type your course below, then click ▶️ and I'll read it aloud (even without internet). You can also talk to me using the mic 🎤. I believe in you, together we'll make it! 💪";
 const isWelcome = v => { v = (v || "").trim(); return v === WELCOME_FR || v === WELCOME_EN || v.includes("Bienvenue sur JUNIOR") || v.includes("Welcome to JUNIOR"); };
 const translations = {
-    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "🌐 Langue", voiceLabel: "👤 Voix", timerLabel: "⏱️ Minuteur", pitchLabel: "🎚️ Tonalité", textLabel: "📝 Écris ou colle ton texte", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", loadingVoices: "⏳ Chargement...", save: "Sauver", import: "Importer", courses: "Cours", stats: "Stats", translate: "Traduire", share: "Partager", school: "École", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours", instBtn: "📲 Installer l'application", placeholder: "Tape ou colle ton texte ici...", conseilsBtn: "💡 Conseils", conseilsTitle: "💡 Conseils pour réussir", schoolTitle: "🏫 École", schoolDesc: "Choisis un site pour consulter des sujets et corrigés :", schoolAfrica: "📚 Annales Afrique", schoolBurkina: "📚 Annales Burkina", schoolSujets: "📄 Sujets & Corrigés", schoolNote: "💡 Ces sites sont externes et gratuits. En cas de publicités, ferme-les simplement pour accéder au contenu.", testVoiceBtn: "🔊 Tester la voix", testVoiceText: "Bonjour, je suis JUNIOR. Ma voix fonctionne bien.", resetBtn: "🧹 Réinitialiser le texte temporaire", resetConfirm: "Effacer le texte en cours et la reprise auto ?\n(Tes cours sauvegardés, statistiques et série sont conservés)", resetDone: "Texte temporaire effacé. Tes cours et ta série sont conservés." },
-    en: { subtitle: "Your voice reading assistant", languageLabel: "🌐 Language", voiceLabel: "👤 Voice", timerLabel: "⏱️ Timer", pitchLabel: "🎚️ Pitch", textLabel: "📝 Type or paste text", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", loadingVoices: "⏳ Loading...", save: "Save", import: "Import", courses: "Courses", stats: "Stats", translate: "Translate", share: "Share", school: "School", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My courses", instBtn: "📲 Install App", placeholder: "Type or paste your text here...", conseilsBtn: "💡 Tips", conseilsTitle: "💡 Tips for success", schoolTitle: "🏫 School", schoolDesc: "Choose a website to view past papers and answers:", schoolAfrica: "📚 Africa Past Papers", schoolBurkina: "📚 Burkina Past Papers", schoolSujets: "📄 Papers & Answers", schoolNote: "💡 These websites are external and free. If ads appear, simply close them to access the content.", testVoiceBtn: "🔊 Test voice", testVoiceText: "Hello, I am JUNIOR. My voice works well.", resetBtn: "🧹 Reset temporary text", resetConfirm: "Clear current text and auto-resume?\n(Your saved courses, stats and streak are kept)", resetDone: "Temporary text cleared. Your courses and streak are kept." }
+    fr: { subtitle: "Ton assistant de lecture vocale", languageLabel: "🌐 Langue", voiceLabel: "👤 Voix", timerLabel: "⏱️ Minuteur", pitchLabel: "🎚️ Tonalité", textLabel: "📝 Écris ou colle ton texte", play: "Lire", pause: "Pause", resume: "Reprendre", ready: "● Prêt", reading: "● Lecture...", paused: "● En pause", noVoice: "Aucune voix", loadingVoices: "⏳ Chargement...", save: "Sauver", import: "Importer", courses: "Cours", stats: "Stats", translate: "Traduire", share: "Partager", school: "École", close: "Fermer", pauseTitle: "☕ C'est l'heure de la pause !", pauseDesc: "Cher collègue, le moment est venu de souffler un peu. Veux-tu faire une pause ou continuer ?", pauseSpeech: "Cher collègue, c'est l'heure de la pause ! Veux-tu faire une pause ou continuer ?", breakBtn: "Faire une pause", continueBtn: "Continuer", bossTitle: "👋 Salut collègue ! On reprend où on s'est arrêté ?", resumeBtn: "▶ Reprendre", libTitle: "📂 Mes cours", instBtn: "📲 Installer l'application", placeholder: "Tape ou colle ton texte ici...", conseilsBtn: "💡 Conseils", conseilsTitle: "💡 Conseils pour réussir", schoolTitle: "🏫 École", schoolDesc: "Choisis un site pour consulter des sujets et corrigés :", schoolAfrica: "📚 Annales Afrique", schoolBurkina: "📚 Annales Burkina", schoolSujets: "📄 Sujets & Corrigés", schoolNote: "💡 Ces sites sont externes et gratuits. En cas de publicités, ferme-les simplement pour accéder au contenu.", testVoiceBtn: "🔊 Tester la voix", testVoiceText: "Bonjour, je suis JUNIOR. Ma voix fonctionne bien.", resetBtn: "🧹 Réinitialiser le texte temporaire", resetConfirm: "Effacer le texte en cours et la reprise auto ?\n(Tes cours sauvegardés, statistiques et série sont conservés)", resetDone: "Texte temporaire effacé. Tes cours et ta série sont conservés.", voiceError: "● La voix n'a pas pu démarrer. Vérifie les voix installées dans ton téléphone.", replaceConfirm: "Remplacer le texte actuel par ce contenu ?\n(Le texte actuel ne sera pas sauvegardé)", noVoiceAvailable: "● Aucune voix disponible pour cette langue", englishBtn: "Apprendre l'anglais — JUNIOR ENGLISH" },
+    en: { subtitle: "Your voice reading assistant", languageLabel: "🌐 Language", voiceLabel: "👤 Voice", timerLabel: "⏱️ Timer", pitchLabel: "🎚️ Pitch", textLabel: "📝 Type or paste text", play: "Read", pause: "Pause", resume: "Resume", ready: "● Ready", reading: "● Reading...", paused: "● Paused", noVoice: "No voice", loadingVoices: "⏳ Loading...", save: "Save", import: "Import", courses: "Courses", stats: "Stats", translate: "Translate", share: "Share", school: "School", close: "Close", pauseTitle: "☕ It's break time!", pauseDesc: "Dear colleague, it's time to take a breather. Do you want to take a break or continue?", pauseSpeech: "Dear colleague, it's break time! Do you want to take a break or continue?", breakBtn: "Take a break", continueBtn: "Continue", bossTitle: "👋 Hi colleague! Let's pick up where we left off?", resumeBtn: "▶ Resume", libTitle: "📂 My courses", instBtn: "📲 Install App", placeholder: "Type or paste your text here...", conseilsBtn: "💡 Tips", conseilsTitle: "💡 Tips for success", schoolTitle: "🏫 School", schoolDesc: "Choose a website to view past papers and answers:", schoolAfrica: "📚 Africa Past Papers", schoolBurkina: "📚 Burkina Past Papers", schoolSujets: "📄 Papers & Answers", schoolNote: "💡 These websites are external and free. If ads appear, simply close them to access the content.", testVoiceBtn: "🔊 Test voice", testVoiceText: "Hello, I am JUNIOR. My voice works well.", resetBtn: "🧹 Reset temporary text", resetConfirm: "Clear current text and auto-resume?\n(Your saved courses, stats and streak are kept)", resetDone: "Temporary text cleared. Your courses and streak are kept.", voiceError: "● Voice could not start. Check installed voices on your phone.", replaceConfirm: "Replace the current text with this content?\n(The current text won't be saved)", noVoiceAvailable: "● No voice available for this language", englishBtn: "Learn English — JUNIOR ENGLISH" }
 };
 const language = () => $("language").value;
 const t = key => translations[language()][key];
@@ -504,6 +527,7 @@ let voices = [], chunks = [], chunkStarts = [], totalChars = 0, chunkIndex = 0, 
 let isReading = false, isPaused = false, preparedText = "", estDuration = 0, chunkStartTs = 0, rafId = 0, progress = 0, lastCurText = "", lastTotText = "";
 let wakeLock = null, highlightStart = -1, highlightEnd = -1, timerInterval = null, timerStartTime = 0, timerPausedTime = 0, timerTargetDuration = 0, isPauseModalActive = false;
 let recognition = null, isDictating = false, dictationBase = "", dictationFinal = "", silenceTimer = null, readingStartTime = 0, voiceRetryCount = 0;
+let sessionMaxChar = 0;
 
 function vibrate() { if (navigator.vibrate) navigator.vibrate(40); }
 function updateCharCounter() { const el = $("charCounter"); if (el && textarea) el.textContent = textarea.value.length + " / 20000"; }
@@ -529,7 +553,7 @@ function testVoice() {
     speechSynthesis.speak(u);
 }
 
-/* ===== RÉINITIALISER LE TEXTE TEMPORAIRE (GARDE BIBLIOTHÈQUE, STATS, STREAK) ===== */
+/* ===== RÉINITIALISER LE TEXTE TEMPORAIRE ===== */
 function resetTempData() {
     vibrate();
     if (!confirm(t("resetConfirm"))) return;
@@ -578,7 +602,8 @@ function choisirConseil(idx) {
     const c = items[idx];
     if (!c) return;
     $("conseilsModal").classList.remove("active");
-    openText(c.text);
+    const ok = openText(c.text);
+    if (ok === false) return;
     window.scrollTo({ top: 0, behavior: "smooth" });
     setTimeout(() => { if (!isReading) startReading(); }, 200);
 }
@@ -697,7 +722,7 @@ function renderBossResume() {
         w.append(a, b);
         const s = document.createElement("span"); s.style.color = "#0052cc"; s.style.fontWeight = "bold"; s.textContent = t("resumeBtn");
         d.append(w, s);
-        d.onclick = () => { vibrate(); openText(item.text); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        d.onclick = () => { vibrate(); const ok = openText(item.text); if (ok !== false) window.scrollTo({ top: 0, behavior: 'smooth' }); };
         l.appendChild(d);
     });
 }
@@ -793,7 +818,7 @@ $("focusBtn").addEventListener("click", () => { vibrate(); const hidden = $("set
 $("expandBtn").addEventListener("click", () => { vibrate(); const fs = document.body.classList.toggle("fullscreen-mode"); $("expandBtn").textContent = fs ? "✖" : "⛶"; });
 $("shareAppBtn").addEventListener("click", async () => {
     vibrate();
-    const data = { title: 'JUNIOR', text: 'Découvre JUNIOR !', url: 'https://juniorjsk.github.io/Junior-Jsk.github.io/' };
+    const data = { title: 'JUNIOR', text: 'Découvre JUNIOR !', url: 'https://juniorjsk.github.io/Junior-jsk.github.io/' };
     try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); alert(L("Lien copié !", "Link copied!")); } } catch (err) {}
 });
 
@@ -841,7 +866,7 @@ function triggerPauseModal() {
     }
 }
 $("btnContinue").addEventListener("click", () => { vibrate(); isPauseModalActive = false; $("pauseModal").classList.remove("active"); timerPausedTime = 0; startPauseTimer(false); resumeReading(); });
-$("btnRest").addEventListener("click", () => { vibrate(); isPauseModalActive = false; $("pauseModal").classList.remove("active"); if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } $("status").textContent = L("● En pause...", "● On break..."); });
+$("btnRest").addEventListener("click", () => { vibrate(); isPauseModalActive = false; $("pauseModal").classList.remove("active"); if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } timerPausedTime = 0; $("status").textContent = L("● En pause...", "● On break..."); });
 
 /* ===== AUTOSAVE / POSITION ===== */
 function autoSave() { if (!isWelcome(textarea.value)) safeSet('junior_savvy_autosave', textarea.value); updateEstimatedTime(); updateCharCounter(); }
@@ -865,10 +890,20 @@ function stopPlayback() {
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     stopProgressLoop(); clearInterval(timerInterval); timerInterval = null; timerPausedTime = 0;
     isReading = false; isPaused = false; chunkIndex = 0; chunkOffset = 0; lastBoundary = 0;
+    sessionMaxChar = 0;
     clearHighlight(); releaseWakeLock();
 }
 function afterTextChange() { stopPlayback(); preparedText = ""; chunks = []; chunkStarts = []; totalChars = 0; estDuration = 0; setProgress(0); updateUI(); autoSave(); }
-function openText(txt) { textarea.value = txt; hasClearedWelcome = true; afterTextChange(); prepareText(); setProgress(0); updateCharCounter(); }
+function openText(txt) {
+    const current = textarea.value.trim();
+    const txtTrim = (txt || "").trim();
+    if (current && !isWelcome(current) && current !== txtTrim && txtTrim) {
+        if (!confirm(t("replaceConfirm"))) return false;
+    }
+    textarea.value = txt; hasClearedWelcome = true;
+    afterTextChange(); prepareText(); setProgress(0); updateCharCounter();
+    return true;
+}
 
 /* ===== IMPORT ===== */
 $("importBtn").addEventListener("click", () => { vibrate(); $("fileInput").click(); });
@@ -1054,12 +1089,24 @@ function speakChunk(i, token) {
         if (pos <= lastBoundary) return;
         lastBoundary = pos;
         const abs = chunkStarts[i] + pos;
+        if (abs > sessionMaxChar) sessionMaxChar = abs;
         setProgress(abs / totalChars); renderHighlight(abs);
         const estPerChar = estDuration / totalChars;
         if (estPerChar > 0) chunkStartTs = performance.now() - (pos - chunkOffset) * estPerChar * 1000;
     };
-    u.onend = () => { if (token !== session) return; setProgress((chunkStarts[i] + chunkLen) / totalChars); chunkOffset = 0; lastBoundary = 0; speakChunk(i + 1, token); };
-    u.onerror = e => { if (token !== session) return; if (e.error === "interrupted" || e.error === "canceled") return; chunkOffset = 0; speakChunk(i + 1, token); };
+    u.onend = () => {
+        if (token !== session) return;
+        setProgress((chunkStarts[i] + chunkLen) / totalChars);
+        const absEnd = chunkStarts[i] + chunkLen;
+        if (absEnd > sessionMaxChar) sessionMaxChar = absEnd;
+        chunkOffset = 0; lastBoundary = 0; speakChunk(i + 1, token);
+    };
+    u.onerror = e => {
+        if (token !== session) return;
+        if (e.error === "interrupted" || e.error === "canceled") return;
+        $("status").textContent = t("voiceError");
+        chunkOffset = 0; speakChunk(i + 1, token);
+    };
     speechSynthesis.speak(u);
 }
 function startReading() {
@@ -1069,12 +1116,11 @@ function startReading() {
     if (isDictating) toggleDictation();
     session++; stopProgressLoop();
     isReading = true; isPaused = false; chunkOffset = 0; lastBoundary = 0;
+    sessionMaxChar = chunkStarts[chunkIndex] + chunkOffset;
     estDuration = estimateDuration(preparedText, currentSpeed);
     const abs = chunkStarts[chunkIndex];
     setProgress(abs / totalChars); renderHighlight(abs); updateUI(); requestWakeLock();
     startPauseTimer(true); readingStartTime = Date.now();
-    const words = preparedText.trim().split(/\s+/).filter(Boolean).length;
-    saveStat('words', words);
     const token = session, index = chunkIndex;
     if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(() => speakChunk(index, token), 80); }
     else speakChunk(index, token);
@@ -1086,6 +1132,10 @@ function pauseReading() {
     if (timerInterval) { timerPausedTime += (Date.now() - timerStartTime); clearInterval(timerInterval); timerInterval = null; }
     chunkOffset = Math.min(lastBoundary, chunks[chunkIndex] ? chunks[chunkIndex].length : 0);
     lastBoundary = chunkOffset; renderHighlight(chunkStarts[chunkIndex] + chunkOffset);
+    if (chunks[chunkIndex]) {
+        const absPos = chunkStarts[chunkIndex] + chunkOffset;
+        if (absPos > sessionMaxChar) sessionMaxChar = absPos;
+    }
     updateUI(); releaseWakeLock(); saveReadingPosition();
 }
 function resumeReading() {
@@ -1096,7 +1146,13 @@ function resumeReading() {
 }
 function finishReading() {
     stopProgressLoop(); addReadingTime();
+    if (preparedText && sessionMaxChar > 0) {
+        const read = preparedText.slice(0, sessionMaxChar);
+        const words = read.trim().split(/\s+/).filter(Boolean).length;
+        if (words > 0) saveStat('words', words);
+    }
     isReading = false; isPaused = false; chunkIndex = 0; chunkOffset = 0; lastBoundary = 0;
+    sessionMaxChar = 0;
     clearInterval(timerInterval); timerInterval = null; timerPausedTime = 0;
     clearHighlight(); setProgress(0); updateUI(); releaseWakeLock();
     safeDel('junior_savvy_lastpos');
@@ -1114,6 +1170,7 @@ function seekToChunk(i, resume) {
     session++; if ("speechSynthesis" in window) speechSynthesis.cancel();
     stopProgressLoop(); chunkIndex = i; chunkOffset = 0; lastBoundary = 0;
     const abs = chunkStarts[i]; setProgress(abs / totalChars); renderHighlight(abs);
+    if (abs > sessionMaxChar) sessionMaxChar = abs;
     if (resume) {
         isReading = true; isPaused = false; updateUI();
         const token = session, index = i;
@@ -1183,6 +1240,7 @@ function updateLanguage() {
     $("schoolNote").textContent = t("schoolNote");
     $("testVoiceBtn").textContent = t("testVoiceBtn");
     $("resetTempBtn").textContent = t("resetBtn");
+    $("englishBtn").querySelector("span:last-child").textContent = t("englishBtn");
     $("saveBtn").querySelector("span:last-child").textContent = t("save");
     $("importBtn").querySelector("span:last-child").textContent = t("import");
     $("libraryBtn").querySelector("span:last-child").textContent = t("courses");
@@ -1215,10 +1273,12 @@ $("language").addEventListener("change", updateLanguage);
 $("pitch").addEventListener("input", () => { $("pitchValue").textContent = Number($("pitch").value).toFixed(1); });
 textarea.addEventListener("focus", () => { if (!hasClearedWelcome && isWelcome(textarea.value)) { textarea.value = ""; hasClearedWelcome = true; preparedText = ""; setProgress(0); updateEstimatedTime(); updateCharCounter(); } });
 textarea.addEventListener("input", () => {
-    if (isReading) return;
-    preparedText = ""; chunks = []; chunkStarts = []; totalChars = 0;
-    chunkIndex = 0; chunkOffset = 0; estDuration = 0;
-    clearHighlight(); setProgress(0); updateUI(); autoSave();
+    if (!isReading) {
+        preparedText = ""; chunks = []; chunkStarts = []; totalChars = 0;
+        chunkIndex = 0; chunkOffset = 0; estDuration = 0;
+        clearHighlight(); setProgress(0); updateUI();
+    }
+    autoSave();
 });
 
 /* ===== SUIVI DES NOUVEAUX UTILISATEURS ===== */
